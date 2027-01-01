@@ -15,7 +15,10 @@ TOOLS = Path(__file__).parents[1] / "tools"
 REPO = Path(__file__).parents[3]
 NOTEBOOK = REPO / "evidence" / "ms02-l15c" / "colab_yolo_exploratory.ipynb"
 TEMPLATE = REPO / "evidence" / "ms02-l15c" / "qualification-yolo-exploratory.template.json"
-pytestmark = pytest.mark.skipif(not NOTEBOOK.exists(), reason="notebook not present in this checkout")
+pytestmark = pytest.mark.skipif(
+    not (NOTEBOOK.exists() and TEMPLATE.exists()),
+    reason="L15C evidence (notebook and qualification template) is not part of the delivery snapshot",
+)
 
 
 def load(name):
