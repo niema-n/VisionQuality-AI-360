@@ -1,0 +1,44 @@
+erDiagram
+    products ||--o{ versions : "produit"
+    versions ||--o{ approvals : approuvee
+    versions ||--o{ deployments : "model_id"
+    versions ||--o{ history : journal
+    products {
+        string code PK
+        string name
+        string mode "experimental ou diagnostic"
+        string origin "custom ou mvtec_ad"
+    }
+    versions {
+        string id PK
+        string name
+        int version
+        string product
+        string algorithm
+        string sha256
+        string status "REGISTERED a RETIRED"
+        int fixture
+    }
+    approvals {
+        string model_id PK
+        string environment PK
+        string actor
+        string reason
+        string at
+    }
+    deployments {
+        string product PK
+        string environment PK
+        int generation PK
+        string model_id FK
+        string previous_id FK
+        string actor
+        string kind
+    }
+    history {
+        int id PK
+        string model_id FK
+        string action
+        string actor
+        string reason
+    }

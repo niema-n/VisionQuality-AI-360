@@ -1,0 +1,54 @@
+erDiagram
+    images ||--o{ inspections : "sha256"
+    inspections ||--o{ reviews : "revisions"
+    inspections ||--o| heatmaps : "preuve visuelle"
+    video_sessions ||--o{ video_events : "evenements"
+    images {
+        string sha256 PK
+        string pixels_sha256
+        blob png
+    }
+    inspections {
+        string id PK
+        string owner
+        string request_key "unique avec owner"
+        string product
+        string source "operational ou qualification"
+        string sha256 FK
+        string result
+        real margin
+        int revision
+        string verdict
+    }
+    reviews {
+        string inspection_id PK
+        int revision PK
+        string reviewer
+        string payload
+    }
+    heatmaps {
+        string inspection_id PK
+        string model_sha256
+        int registry_version
+        blob png
+    }
+    video_sessions {
+        string owner PK
+        string session_id PK
+        string origin "simulation ou physical_unverified"
+        int frames_processed
+        int frames_dropped
+        int unique_tracks
+        string record_sha256
+        string chain_head
+        string detector_sha256
+        string tracker
+    }
+    video_events {
+        string owner PK
+        string session_id PK
+        int seq PK
+        string type
+        int track_id
+        string origin
+    }

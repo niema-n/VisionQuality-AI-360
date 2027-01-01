@@ -1,0 +1,32 @@
+%%{init: {"flowchart": {"rankSpacing": 40, "nodeSpacing": 25, "padding": 12}}}%%
+flowchart TB
+    subgraph TF["Terraform 1.17.3, fournisseurs verrouillés"]
+        TK["module kind-cluster"]
+        TN["module platform-namespace"]
+    end
+    subgraph KUS["Kustomize 5.8.1 : chaîne des surcouches"]
+        K0["base"] --> K1["light"]
+        K0 --> K2["full = base + services/full"]
+        K2 --> K3["full-assistant"]
+        K3 --> K4["full-orchestration"]
+        K4 --> K5["full-gateway"]
+    end
+    subgraph KIND["Cluster kind jetable, un nœud, détruit après chaque qualification (historique)"]
+        NS["Namespace vq360 : ResourceQuota, LimitRange, NetworkPolicy default-deny, DNS autorisé"]
+        LIGHT["Profil light : qualifié<br/>MS07 : StatefulSet PostgreSQL, Job de migration, Deployment API<br/>Portail : Deployment et Service"]
+        FULL["Profil full : qualifié partiellement, images net11 et net12 seulement<br/>MS01, MS02, MS04 (registre et MLflow), MS05, MS06 : Deployment, Service, PVC<br/>MS03 : StatefulSet PostgreSQL, MinIO, Job de migration, publisher HTTPS, Job DVC<br/>MS07 : autorité HTTPS et 8 identités techniques"]
+        SUR["Surcouches optionnelles, qualifiées séparément<br/>full-assistant : MS06 vers l'Ollama de l'hôte<br/>full-orchestration : serveur Prefect, worker, PVC prefect-home<br/>full-gateway : passerelle nginx TLS"]
+    end
+    HOTE["Ollama natif de l'hôte"]
+    NQ["Non qualifié dans Kubernetes : images net13 à net17, Prometheus et Grafana, Ingress, multi-nœuds, haute disponibilité, rendu Chrome via Kubernetes"]
+    NS --> LIGHT & FULL
+    FULL --> SUR
+    SUR --> HOTE
+    TF -->|"crée et détruit"| KIND
+    KUS -->|"kubectl apply -k, surcouche choisie"| KIND
+    classDef ok fill:#e6f4ea,stroke:#1e7e34,color:#0b2e13
+    classDef part fill:#fff4e0,stroke:#b26a00,color:#3d2500,stroke-dasharray:5 3
+    classDef nogo fill:#fde8e8,stroke:#b42318,color:#4a0d08,stroke-dasharray:2 3
+    class LIGHT ok
+    class FULL,SUR part
+    class NQ nogo

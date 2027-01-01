@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> REGISTERED
+    REGISTERED --> EVALUATED : évaluation liée
+    EVALUATED --> CANDIDATE : alias candidate
+    CANDIDATE --> APPROVED : approbation humaine avec motif
+    APPROVED --> DEPLOYED : sélection par un humain distinct
+    DEPLOYED --> APPROVED : remplacée ou retour arrière
+    EVALUATED --> RETIRED : retrait
+    CANDIDATE --> RETIRED : retrait
+    APPROVED --> RETIRED : retrait
+    DEPLOYED --> RETIRED : retrait, sélection effacée
+    RETIRED --> [*]

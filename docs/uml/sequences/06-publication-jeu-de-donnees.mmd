@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor E as Ingénieur données
+    participant P as Portail
+    participant G as Passerelle
+    participant PU as MS03 publisher HTTPS
+    participant DB as PostgreSQL
+    participant S3 as MinIO
+    E->>P: choisit un jeu et une version, Publier (datasets:write)
+    P->>G: POST /api/v1/catalogue/{id}/versions/{v}/publications
+    G->>PU: requête, certificat vérifié
+    PU->>DB: verrou consultatif par jeu de données
+    alt publication déjà en cours
+        PU-->>P: refus, publication déjà en cours
+    end
+    PU->>DB: enregistre publications, objets et références, contrôle d'immutabilité
+    alt opération déjà à l'état ready
+        PU-->>P: même opération, 0 objet renvoyé (idempotent)
+    else première tentative ou reprise
+        PU->>DB: opération transferring, tentatives plus un
+        loop pour chaque objet
+            PU->>S3: dépose l'objet et vérifie son SHA-256
+        end
+        alt transfert vérifié
+            PU->>DB: ready_at des publications, opération ready, événement published
+            PU-->>P: version publiée
+        else échec
+            PU->>DB: opération failed, reprise possible
+            PU-->>P: erreur
+        end
+    end
+    Note over G,PU: Sans publisher (profil optionnel) la route répond 503, fermée par défaut.

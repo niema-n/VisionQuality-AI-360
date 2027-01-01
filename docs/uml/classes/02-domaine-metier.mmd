@@ -1,0 +1,117 @@
+%%{init: {"class": {"nodeSpacing": 40, "rankSpacing": 60, "padding": 6}}}%%
+classDiagram
+    direction LR
+    namespace MS04_Gouvernance {
+        class Produit {
+            +string code
+            +string mode
+            +string origine
+        }
+        class VersionModele {
+            +string id
+            +int version
+            +string sha256
+            +string statut
+        }
+        class Approbation {
+            +string environnement
+            +string acteur
+            +string motif
+        }
+        class Deploiement {
+            +string environnement
+            +int generation
+            +string acteur
+        }
+    }
+    namespace MS01_Inspection {
+        class Image {
+            +string sha256
+        }
+        class Inspection {
+            +uuid id
+            +string source
+            +string resultat
+            +int revision
+            +string verdict
+        }
+        class CarteChaleur {
+            +string model_sha256
+            +int registry_version
+        }
+        class Revue {
+            +int revision
+            +string relecteur
+            +string verdict
+        }
+        class SessionVideo {
+            +string origine
+            +int frames_processed
+            +int unique_tracks
+            +string record_sha256
+        }
+        class EvenementVideo {
+            +int seq
+            +string type
+            +int track_id
+        }
+    }
+    namespace MS02_Vision {
+        class DecisionRoutage {
+            +string action
+            +string raison
+            +string resultat
+            +bool conformity_claimed
+        }
+    }
+    namespace MS03_Donnees {
+        class JeuDeDonnees {
+            +string id
+            +string nom
+            +string licence
+        }
+        class VersionJeu {
+            +string version
+            +string parent_version
+            +json provenance
+        }
+        class Publication {
+            +string couche
+            +json qualite
+        }
+        class OperationPublication {
+            +string etat
+            +int tentatives
+        }
+    }
+    namespace MS05_Qualite {
+        class EnregistrementQualite {
+            +string produit
+            +string source
+            +string verdict
+            +string decision
+        }
+        class Alerte {
+            +string type
+            +string severite
+            +string statut
+            +int occurrences
+        }
+    }
+    Produit "1" --> "*" VersionModele : produit
+    VersionModele "1" --> "*" Approbation
+    VersionModele "1" --> "*" Deploiement
+    Inspection "*" --> "1" Image : sha256
+    Inspection "1" --> "0..1" CarteChaleur
+    Inspection "1" --> "*" Revue
+    Inspection ..> VersionModele : version résolue
+    SessionVideo "1" --> "*" EvenementVideo
+    DecisionRoutage ..> Produit : modèle d'anomalie choisi
+    JeuDeDonnees "1" --> "*" VersionJeu
+    VersionJeu "1" --> "*" Publication : bronze, silver, gold
+    VersionJeu "1" --> "0..1" OperationPublication
+    Inspection ..> EnregistrementQualite : faits anonymes
+    Revue ..> EnregistrementQualite : label humain définitif
+    EnregistrementQualite ..> Alerte : dérive ou dégradation
+    note for DecisionRoutage "Expérimental : aucune décision conforme n'existe, conformity_claimed vaut toujours faux"
+    note for Alerte "Aucune action automatique : ni réentraînement, ni promotion, ni retour arrière"

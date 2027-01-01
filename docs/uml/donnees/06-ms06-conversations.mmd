@@ -1,0 +1,14 @@
+erDiagram
+    conversations ||--o{ turns : contient
+    conversations {
+        string id PK
+        string owner
+        string title
+        int revision
+    }
+    turns {
+        string conversation_id PK
+        int sequence PK
+        string message
+        string reply
+    }

@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    actor Q as Responsable qualité
+    participant M1 as MS01
+    participant M5 as MS05 Quality Intelligence
+    participant PF as Prefect
+    Q->>M1: GET /v1/active-learning/candidates
+    M1-->>Q: inspections à revoir
+    Q->>M1: POST /v1/inspections/{id}/reviews (inspections:review)
+    M1->>M1: verdict définitif defect, normal ou unresolved, révision incrémentée
+    PF->>M5: déclenche un cycle
+    M5->>M1: GET /v1/analytics/records (faits anonymes, sans image ni identité)
+    M1-->>M5: enregistrements avec verdicts
+    M5->>M5: dérive Evidently, matrice de confusion, précision, rappel, F1, FPR, couverture, abstentions
+    alt dérive ou dégradation détectée
+        M5->>M5: alerte persistante, automatic_action none
+    end
+    Q->>M5: POST /alerts/{id}/acknowledgements (quality:manage)
+    Note over M5: MS05 ne réentraîne, ne promeut, ne déploie et n'annule jamais un modèle.

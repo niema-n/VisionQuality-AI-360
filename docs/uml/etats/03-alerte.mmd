@@ -1,0 +1,7 @@
+stateDiagram-v2
+    direction LR
+    [*] --> open
+    open --> acknowledged : acquittement quality:manage
+    open --> resolved : condition disparue
+    acknowledged --> resolved : condition disparue
+    resolved --> [*]

@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant P as Portail
+    participant G as Passerelle
+    participant A as MS07 Authentication
+    participant S as Service métier
+    U->>P: identifiant et mot de passe
+    P->>G: POST /v1/auth/login
+    G->>A: POST /v1/auth/login
+    A->>A: vérifie le hachage, la limite d'essais, ouvre une session
+    A-->>P: jeton d'accès RS256 (300 s au plus) et jeton de rafraîchissement
+    U->>P: action métier
+    P->>G: requête avec Authorization Bearer
+    G->>S: requête
+    S->>S: valide signature, émetteur, audience, expiration via JWKS
+    alt jeton valide et permission présente
+        S-->>P: 200 résultat
+    else jeton invalide ou expiré
+        S-->>P: 401
+    else permission absente
+        S-->>P: 403
+    end
+    Note over P,A: Le rafraîchissement consomme un jeton à usage unique, la déconnexion révoque la session

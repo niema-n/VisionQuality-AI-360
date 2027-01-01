@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant M6 as MS06 Assistant
+    participant OL as Ollama
+    participant S as Service en aval
+    U->>M6: POST /v1/conversations/{id}/turns (question, image ou PDF), jeton d'audience diagnostics
+    M6->>M6: vérifie diagnostics:create, puis les jetons délégués (même utilisateur, type utilisateur)
+    M6->>OL: messages et schéma des seuls outils permis par les droits délégués
+    OL-->>M6: appel d'outil (trois au plus par tour)
+    M6->>M6: revérifie que l'outil est permis (audience et permission du jeton délégué)
+    M6->>S: lecture seule avec le jeton délégué de l'utilisateur
+    S-->>M6: JSON (le service revérifie audience et permission)
+    M6->>OL: résultat de l'outil
+    OL-->>M6: réponse
+    M6->>M6: cite endpoint, date et SHA-256 du JSON, observations en hypothèses
+    M6-->>U: réponse et citations (conversation privée, SQLite)
+    Note over M6,S: MS01 inspections, MS02 modèles de vision et analyse éphémère, MS03 catalogue, MS04 registre, MS05 indicateurs et alertes
+    Note over M6,OL: Refus et erreurs d'outil sont explicites. Les recommandations demandent une validation humaine.

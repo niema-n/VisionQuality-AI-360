@@ -1,0 +1,52 @@
+erDiagram
+    roles ||--o{ role_permissions : accorde
+    permissions ||--o{ role_permissions : concerne
+    roles ||--o{ accounts : porte
+    accounts ||--o{ login_sessions : ouvre
+    login_sessions ||--o{ refresh_credentials : contient
+    accounts ||--o{ api_keys : possede
+    accounts {
+        uuid id PK
+        string username UK
+        string password_hash
+        string kind
+        string role FK
+        string service_audience
+        json service_scopes
+        datetime disabled_at
+    }
+    login_sessions {
+        uuid id PK
+        uuid account_id FK
+        string audience
+        datetime expires_at
+        datetime revoked_at
+    }
+    refresh_credentials {
+        string fingerprint PK
+        uuid session_id FK
+        datetime consumed_at
+    }
+    api_keys {
+        uuid id PK
+        uuid account_id FK
+        string prefix
+        string fingerprint UK
+        json scopes
+        datetime expires_at
+        datetime revoked_at
+        uuid rotated_from
+    }
+    audit_events {
+        bigint id PK
+        datetime at
+        string event
+        uuid actor_id
+        uuid target_id
+        uuid session_id
+    }
+    login_buckets {
+        string key PK
+        datetime expires_at
+        int failures
+    }

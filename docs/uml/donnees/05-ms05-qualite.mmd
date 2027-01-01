@@ -1,0 +1,47 @@
+erDiagram
+    runs ||--o{ reports : produit
+    records {
+        string id PK
+        string product
+        string source
+        string verdict
+        string model
+        string model_version
+        int registry_version
+        real raw_score
+        real image_threshold
+        string decision
+    }
+    baselines {
+        string id PK
+        string product
+        string source
+        string record_ids
+    }
+    runs {
+        string id PK
+        string trigger
+        string status
+        string prefect_flow_run_id
+    }
+    reports {
+        string id PK
+        string run_id FK
+        string kind
+        string product
+        string status
+    }
+    alerts {
+        string id PK
+        string dedup_key
+        string kind
+        string severity
+        string status "open acknowledged resolved"
+        int occurrences
+    }
+    video_events_ms05 {
+        string origin PK
+        string session_id PK
+        int seq PK
+        string type
+    }

@@ -1,0 +1,25 @@
+flowchart TB
+    U["Utilisateur : jetons d'audience émis par MS07, un par service utilisé"]
+    subgraph M6["MS06 Assistant : permissions propres, jeton d'audience diagnostics"]
+        D1["diagnostics:read : lister et relire ses conversations. Rôles : admin, quality_manager, operator"]
+        D2["diagnostics:create : créer, poser une question, supprimer. Rôles : admin, quality_manager"]
+        DL["Jetons délégués : un en-tête par service, même utilisateur, type utilisateur obligatoire"]
+        PL["Outils exposés seulement si la permission aval est détenue, trois appels au plus par tour"]
+    end
+    subgraph OUT["Outils en lecture seule et services appelés"]
+        G1["inspections, inspection : inspections:read"] --> S1["MS01"]
+        G2["vision_models : inspections:read. Analyse d'image éphémère : inspections:create"] --> S2["MS02"]
+        G3["datasets : datasets:read"] --> S3["MS03"]
+        G4["models, products : models:read"] --> S4["MS04"]
+        G5["kpis, alerts, forecast : quality:read"] --> S5["MS05"]
+    end
+    NO["Aucun outil de revue, de publication, de déploiement ni d'écriture de données"]
+    U -->|"JWT audience diagnostics"| D1 & D2
+    U -->|"en-têtes x-service-authorization"| DL
+    D1 --> PL
+    D2 --> PL
+    DL --> PL
+    PL --> G1 & G2 & G3 & G4 & G5
+    S1 & S2 & S3 & S4 & S5 --> RV["Chaque service aval revérifie signature, audience et permission du jeton délégué"]
+    classDef hist fill:#eceff1,stroke:#546e7a,color:#1f2a30
+    class NO,RV hist

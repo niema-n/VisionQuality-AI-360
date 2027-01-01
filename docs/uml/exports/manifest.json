@@ -1,0 +1,174 @@
+{
+ "diagrams": {
+  "activite/01-inspection-image": {
+   "height": 1390,
+   "source_sha256": "8688addc188d80099c15f6c1057387a98c25fdf5575c0ed21d76b07879bc756d",
+   "svg_sha256": "fdaec3c6a1556dc1f6863644b93b8faecbb6794254c2d442749f71c4e13591b6",
+   "width": 1080
+  },
+  "activite/02-routage-multi-objets": {
+   "height": 1179,
+   "source_sha256": "f439314cedfedb2da0e29fcbeed8f6fba6f3f64aa959c6158fe2edbbdd1101af",
+   "svg_sha256": "345be3dde3c42d6d5acc2e978746f57aa0dff1235ab5801d390da91bc9820b47",
+   "width": 1969
+  },
+  "architecture/01-composants": {
+   "height": 1203,
+   "source_sha256": "1d22a0543bdef812dfc6a26433071e1a453c839a36b6d7c50e4c0d87fed78f60",
+   "svg_sha256": "a776a6b5268a816cca5112c73c9839e624c3c7a8a06ed817b4e1ade481c20a4e",
+   "width": 2516
+  },
+  "architecture/02-vue-globale": {
+   "height": 1377,
+   "source_sha256": "a45c3d160f1bf5db94fc6b86571a258560ce6781ce275589acbf7c121b3c9b53",
+   "svg_sha256": "81348f461f9474eef82b5f15b38a2adc557cb605fbc3e158e812a3d1cf186a15",
+   "width": 1962
+  },
+  "architecture/03-data-engineering-mlops": {
+   "height": 1197,
+   "source_sha256": "2a83b3bd9c02d1029945232685bc74af20dc85558d480ae9ef4d2cbf4d18c86d",
+   "svg_sha256": "9d0cd105d82efa4dee11098818a6963bdc93f930dc3c412221c96be32f8b28c1",
+   "width": 2207
+  },
+  "cas-utilisation/01-roles-et-permissions": {
+   "height": 1355,
+   "source_sha256": "fcd65ad6cba76c10ba8f50daef1599ec206c0ad0f5b24fd7d8f05a5dc15d3f72",
+   "svg_sha256": "b8abee3771da8640a0d5bb7093c22cc21a1bb96bdc22845ad2f6e44ca4935c6f",
+   "width": 551
+  },
+  "classes/01-authentification": {
+   "height": 716,
+   "source_sha256": "962b11aa73be322c7f601cd6c82ba3ac81ab8a41ed5d3c0ca07c97fa789e6c46",
+   "svg_sha256": "1135ca645036f1909b1a273b59f357e985cfc3b916a7492a8e7303457d5a84f7",
+   "width": 944
+  },
+  "classes/02-domaine-metier": {
+   "height": 1537,
+   "source_sha256": "9eff2a5e07805a51213f7e58531a81762ee303f4a70caf354ed8f43e9a621f15",
+   "svg_sha256": "340f2cb69ed118adceaae93253b770cfc2caf7b474da3af2ef45a5d533eefcff",
+   "width": 2686
+  },
+  "deploiement/01-docker-pile-principale": {
+   "height": 1100,
+   "source_sha256": "2f51bdd873a9ace345cf5286f8019ca999c3d2fda16c59448071500e93e31da4",
+   "svg_sha256": "b369c9d332abf2899334982964b8200a0935f8e1639020a85d5244cfe6fb8648",
+   "width": 2644
+  },
+  "deploiement/02-kubernetes-qualification": {
+   "height": 847,
+   "source_sha256": "3fcd811f1b716489448e9a597151c10522b820c19a670915e86f4009c94bc031",
+   "svg_sha256": "0cf99540e1f687e807fef20a522bacd5ca91b312d340cdc8adb8fe0d8c33b108",
+   "width": 1819
+  },
+  "donnees/01-ms07-comptes-securite": {
+   "height": 1356,
+   "source_sha256": "ada8f81984f46af86c54eebc10f93ab02d04f623dc3f93e4c868d7861bd45f70",
+   "svg_sha256": "a09de94dc187fe5d7f0a28997a198d4a78b432ae2be742452b35f7d4e92084f3",
+   "width": 1262
+  },
+  "donnees/02-ms01-inspections-video": {
+   "height": 1184,
+   "source_sha256": "1414b39b68cc5c2b15696f5bc993cc88a597fdd96c3ace63dd8a70f87034c7c7",
+   "svg_sha256": "74e783d5b605a8e420d8415e54a5adc10f36ff59dc9c73c5b8cb171638d24963",
+   "width": 1122
+  },
+  "donnees/03-ms03-catalogue": {
+   "height": 1320,
+   "source_sha256": "6b6710de70f28c1a4b50e9486074e8e4e061842e14c19adc71a01dc714cafd23",
+   "svg_sha256": "cb3978cd46120ab7174fe98c4111388bbab2bb726efa4fe6dd787b7aac9040ae",
+   "width": 1500
+  },
+  "donnees/04-ms04-gouvernance-modeles": {
+   "height": 1005,
+   "source_sha256": "443113cbc9e7470193365c080d6db85b6e4c31348a7afcb1c11497cda19bb74f",
+   "svg_sha256": "d520e59c55f9d8e73d63e047f8357cabe9cf72d8641318b8c28c1d86490e58ab",
+   "width": 987
+  },
+  "donnees/05-ms05-qualite": {
+   "height": 725,
+   "source_sha256": "6dbb98c8ef177a15e8374300b48e52a636e7aa3de0fcbe5ca7aafebde3c0c080",
+   "svg_sha256": "1eb7a506eba7200069ad267ef07d0b2838a16a18bd4367f5376fde423ef34403",
+   "width": 2039
+  },
+  "donnees/06-ms06-conversations": {
+   "height": 475,
+   "source_sha256": "b36f93ba7cc28146db7cf5271593522dcdf7113deee17412b9de0c44c9d98502",
+   "svg_sha256": "6429fe6480ad31357b2d98fc7f5e7a55097078d00e6b0615eee30e3eafe3422b",
+   "width": 278
+  },
+  "etats/01-version-de-modele": {
+   "height": 733,
+   "source_sha256": "1dccc0d7357c5406fec8a11e4cf35c1424098298ca2fa479c6758c2864c7d6e4",
+   "svg_sha256": "dbb5c2c362da0f9f9d8c5d6e4b9f6a7ad4d7b4c43a44338988a85b6bf5b4d84f",
+   "width": 561
+  },
+  "etats/02-operation-de-publication": {
+   "height": 164,
+   "source_sha256": "ce10e44318dd8982f39249b5af20ec8937004630f475a0369f4c6510fc8a9f58",
+   "svg_sha256": "7d4c04e0858e363de2088d0dc0f4b181a19bf69735c7ee5a4911cf231025108c",
+   "width": 491
+  },
+  "etats/03-alerte": {
+   "height": 108,
+   "source_sha256": "feb7693d64d25671bf8030a7e4c1f6288c30de6bbac5af5734b8b8361ecdccf9",
+   "svg_sha256": "5e90afa19aca40b84dd7cf4f618528f6b4b6e851e266a1924952e96a881f8bb8",
+   "width": 753
+  },
+  "securite/01-chemins-authentification": {
+   "height": 819,
+   "source_sha256": "43c4803abe30e368b916d93d50e778593fc116d7be2f21e24c7cd81f6e670fc7",
+   "svg_sha256": "b92ddea84d5575b9686592a39f4da26d87168ffe292ed8b3f833d063f95a127f",
+   "width": 2650
+  },
+  "securite/02-permissions-assistant": {
+   "height": 810,
+   "source_sha256": "1cfb2c7d58c5b384187ec918c6002d10ab57bd764ed4bbabc92ad25bb653f78c",
+   "svg_sha256": "0d4c5fb3e67bbab6b2d4afaad3de51f1c2d99996de385fe508682de1e0709e95",
+   "width": 1757
+  },
+  "sequences/01-connexion-jwt": {
+   "height": 951,
+   "source_sha256": "8990c9b2d60f17b5e49293af70f7d34aac35a56a8bac7ed87c991d7077d9332a",
+   "svg_sha256": "8a88e4b66559b52afe4b3c56d8d1e59051ab1a9308003730896cf2b5b2596fd4",
+   "width": 1666
+  },
+  "sequences/02-inspection-image": {
+   "height": 806,
+   "source_sha256": "4cc7f7e9b2ee419377049bac45b4c9607d68e2aff5faa2f1f45e7f23d15c4a5f",
+   "svg_sha256": "a5419615d4e68933f2f630e9facf3894439cfb32f0ac5c07d0e53750b9fc1805",
+   "width": 2317
+  },
+  "sequences/03-flux-video-suivi-revocation": {
+   "height": 1236,
+   "source_sha256": "6f8661f69ceff3ff8aa47800ad9e4299dcccc459fad43a0c918eda118fd19b17",
+   "svg_sha256": "d63a8eacde9fc24963c2d2642812c09d13255017e367789a8e3ede6b083f42ec",
+   "width": 2237
+  },
+  "sequences/04-modele-approbation-retour-arriere": {
+   "height": 792,
+   "source_sha256": "f4ff504e018fb3f46f450a32726e1e82d0ebfef227d41b8138b6ab25a4c8f0bd",
+   "svg_sha256": "064e9eb442645753911ac0d93d2797db6f981c1f7ee329b12e0b0220aa08bd91",
+   "width": 1592
+  },
+  "sequences/05-revue-labels-evaluation": {
+   "height": 833,
+   "source_sha256": "4484eedcce04443e9aa332601b61acd420145e84c5442aa96fabb677f93e1013",
+   "svg_sha256": "e97c13833b8a462bb9287990258434445e8d066fdfe3f7f8cf8cd8acbd0f5623",
+   "width": 1633
+  },
+  "sequences/06-publication-jeu-de-donnees": {
+   "height": 1100,
+   "source_sha256": "6f74d7a3e919826dc64e2ad2cd5ecfa0820f61d31b82f259187ce28649f6a7c2",
+   "svg_sha256": "0dc310efc6f9c356339e389491e5fe31c12457606f0f6f917cb3075919a797f2",
+   "width": 2197
+  },
+  "sequences/07-assistant-tool-calling": {
+   "height": 839,
+   "source_sha256": "2c772a932e059f30c31a12cecdfc1cf7392ec30dfdbc7c99504c9b8fa8210117",
+   "svg_sha256": "a1e04b783539ce8d05419dfcefe53565b58145f8bdeb53b41721191601bef37d",
+   "width": 2019
+  }
+ },
+ "mermaid": "11.17.2",
+ "scale": 2
+}

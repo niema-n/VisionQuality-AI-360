@@ -1,0 +1,35 @@
+%%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 25, "padding": 6}}}%%
+flowchart TB
+    subgraph P1["1. Détection et filtres sur l'objet"]
+        direction LR
+        A(["Image, produit déclaré facultatif"]) --> B["Détecteur YOLO26n, par confiance décroissante"]
+        B --> G1{"Huit objets au plus ?"}
+        G1 -->|"oui"| G2{"Classe connue ?"}
+        G2 -->|"oui"| G3{"Confiance et taille ?"}
+        G1 -->|"non"| X1["abstention : too_many_objects"]
+        G2 -->|"non"| X2["abstention : unknown_detector_class"]
+        G3 -->|"non"| X3["abstention : low_detection_confidence ou crop_too_small"]
+    end
+    subgraph P2["2. Identité de la pièce et modèle disponible"]
+        direction LR
+        G4{"Nut ou Screw ?"} -->|"oui"| G5{"Produit déclaré ?"}
+        G5 -->|"oui"| G6{"Modèle qualifié ?"}
+        G6 -->|"oui"| G7{"Cadrage ?"}
+        G4 -->|"non"| X4["abstention : no_anomaly_model, Bolt et Washer"]
+        G5 -->|"non"| X5["abstention : part_identity_unconfirmed ou declared_product_mismatch"]
+        G6 -->|"non"| X6["abstention : model_unavailable ou model_not_qualified"]
+        G7 -->|"non"| X7["abstention : framing_mismatch, plusieurs objets ou objet trop petit"]
+    end
+    subgraph P3["3. Analyse et rapport"]
+        direction LR
+        K["Analyse de l'image entière par le modèle du produit"] --> L{"Analyse réussie ?"}
+        L -->|"oui"| M["human_review_required, anomaly_suspected ou no_anomaly_signal_experimental"]
+        L -->|"non"| X8["abstention : analysis_failed"]
+        M --> S["Rapport : objets analysés et abstentions, policy l15c3-1, conformity_claimed faux"]
+        X8 --> S
+        S --> Z(["Aucune pièce n'est déclarée conforme"])
+    end
+    P1 -->|"objet éligible"| P2
+    P2 -->|"cadrage admis"| P3
+    classDef abst fill:#fff4e0,stroke:#b26a00,color:#3d2500,stroke-dasharray:5 3
+    class X1,X2,X3,X4,X5,X6,X7,X8 abst

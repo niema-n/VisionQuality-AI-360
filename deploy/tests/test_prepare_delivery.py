@@ -53,3 +53,37 @@ def test_mvtec_derived_images_are_not_delivered_and_the_provenance_says_so():
     derived = [t for t in tracked if "mvtec_ad" in t]
     if derived:
         assert covered and all(Path(pd.REPO, t).as_posix() in covered for t in derived)
+
+
+def test_anomalib_vestiges_are_never_delivered(tmp_path):
+    for name in ("third_party", "third-party-programs.txt", "docker/ms02-base/run_library_tests.sh"):
+        assert name in pd.NOT_DELIVERED and name in pd.FORBIDDEN
+    (tmp_path / "third_party" / "anomalib").mkdir(parents=True)
+    (tmp_path / "src" / "anomalib").mkdir(parents=True)
+    (tmp_path / "third_party" / "anomalib" / "t.py").write_text("x")
+    assert pd.residues(tmp_path) == ["src/anomalib", "third_party"]
+    pd.remove(tmp_path / "third_party")
+    pd.remove(tmp_path / "src")
+    assert pd.residues(tmp_path) == []
+
+
+def check_edits_against_sources():
+    for name, pairs in pd.DELIVERY_EDITS.items():
+        text = Path(pd.REPO, name).read_text(encoding="utf-8").replace("\r\n", "\n")
+        assert all(text.count(old) == 1 for old, _ in pairs), name
+
+
+def test_delivery_edits_apply_to_the_tracked_files_and_stop_when_they_drift(tmp_path):
+    if Path(
+        pd.REPO, "third_party"
+    ).is_dir():  # a snapshot already carries the edits: only the working repository checks them
+        check_edits_against_sources()
+    (tmp_path / "f.txt").write_text("one two", encoding="utf-8")
+    pd.apply_delivery_edits(tmp_path, {"f.txt": [("one", "1")]})
+    assert (tmp_path / "f.txt").read_text(encoding="utf-8") == "1 two"
+    try:
+        pd.apply_delivery_edits(tmp_path, {"f.txt": [("absent", "x")]})
+    except SystemExit as error:
+        assert "no longer applies" in str(error)
+    else:
+        raise AssertionError("a stale edit must stop the preparation")

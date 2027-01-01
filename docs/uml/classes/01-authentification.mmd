@@ -1,0 +1,45 @@
+classDiagram
+    class Role {
+        +string name
+    }
+    class Permission {
+        +string name
+    }
+    class Account {
+        +uuid id
+        +string username
+        +string kind
+        +string service_audience
+        +json service_scopes
+        +datetime disabled_at
+    }
+    class LoginSession {
+        +uuid id
+        +string audience
+        +datetime expires_at
+        +datetime revoked_at
+    }
+    class RefreshCredential {
+        +string fingerprint
+        +datetime consumed_at
+    }
+    class ApiKey {
+        +uuid id
+        +string prefix
+        +string fingerprint
+        +json scopes
+        +datetime expires_at
+        +datetime revoked_at
+        +uuid rotated_from
+    }
+    class AuditEvent {
+        +bigint id
+        +string event
+        +datetime at
+    }
+    Role "1" --> "*" Permission : accorde
+    Account "*" --> "0..1" Role : humain
+    Account "1" --> "*" LoginSession : ouvre
+    LoginSession "1" --> "*" RefreshCredential : rotation
+    Account "1" --> "*" ApiKey : identité technique
+    Account "1" --> "*" AuditEvent : acteur

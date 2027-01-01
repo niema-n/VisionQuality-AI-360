@@ -1,0 +1,50 @@
+%%{init: {"flowchart": {"rankSpacing": 45, "nodeSpacing": 15, "padding": 6}}}%%
+flowchart TB
+    subgraph ACC["Accès"]
+        U["Six rôles : admin, quality_manager, operator, data_engineer, ml_engineer, viewer"]
+        NAV["Navigateur, TLS strict"]
+        GW["Passerelle nginx : liste blanche de routes, limitation de débit"]
+        FE["Portail React, 11 pages, Data Studio et ML Studio"]
+    end
+    subgraph MET["Sept microservices FastAPI"]
+        MS07["MS07 Authentication : JWT RS256, RBAC, clés d'API, audit, JWKS et introspection pour les six autres (opérationnel)"]
+        MS01["MS01 Inspection : inspections, revue humaine, vidéo persistée (opérationnel)"]
+        subgraph MS02["MS02 Computer Vision"]
+            PC["PatchCore Bottle et Metal Nut (expérimental)"]
+            SC["PatchCore Screw (NO-GO, revue humaine obligatoire)"]
+            YO["Détecteur YOLO26n OpenVINO (expérimental)"]
+            RT["Routage avec abstention : Bolt et Washer s'abstiennent"]
+        end
+        MS03["MS03 Data Engineering : Bronze, Silver, Gold, catalogue (opérationnel)"]
+        MS04["MS04 ML Lifecycle : MLflow, registre, gouvernance (opérationnel, aucun modèle promu)"]
+        subgraph MS05["MS05 Quality Intelligence"]
+            KP["KPI, dérive, évaluation sur labels, alertes (opérationnel)"]
+            PR["Qualité prédictive, données synthétiques (NO-GO exploratoire)"]
+        end
+        MS06["MS06 Assistant : Qwen3-VL 2B, Tool Calling en lecture seule (opérationnel)"]
+    end
+    subgraph DAT["Données"]
+        SQ[("SQLite : MS01, MS04, MS05, MS06")]
+        PG[("PostgreSQL 17 : MS03, MS07")]
+        MI[("MinIO : objets des jeux de données")]
+    end
+    subgraph TRV["Transverse"]
+        OBS["Prometheus, Alertmanager, Grafana (profil optionnel)"]
+        CI["GitHub Actions : validation seule, aucun déploiement"]
+    end
+    U --> NAV --> GW --> FE
+    GW -->|"routes autorisées"| MET
+    MS01 --> MS02
+    MS02 --> MS04
+    MS05 -->|"faits anonymes"| MS01
+    MS06 -->|"lecture seule, jetons délégués, MS01 à MS05"| MS01
+    MS01 & MS04 & MS05 & MS06 --> SQ
+    MS03 & MS07 --> PG
+    MS03 --> MI
+    OBS -.->|"scrape authentifié des sept services"| MET
+    classDef ok fill:#e6f4ea,stroke:#1e7e34,color:#0b2e13
+    classDef exp fill:#fff4e0,stroke:#b26a00,color:#3d2500,stroke-dasharray:5 3
+    classDef nogo fill:#fde8e8,stroke:#b42318,color:#4a0d08,stroke-dasharray:2 3
+    class MS07,MS01,MS03,MS04,MS06,KP ok
+    class PC,YO,RT exp
+    class SC,PR nogo

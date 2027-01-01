@@ -14,6 +14,7 @@ Document de synthèse (L17.B.1). Il décrit **ce qui est réellement implément�
 | 6 | [Assistant, vidéo, prédictif](06-assistant-video-predictif.md) | MS06 et Tool Calling, détecteur, ByteTrack, flux, qualité prédictive |
 | 7 | [Sécurité et infrastructure](07-securite-infrastructure.md) | JWT/RBAC, Docker, Kubernetes, Terraform, GitHub Actions, observabilité |
 | 8 | [Catalogue des preuves](08-catalogue-des-preuves.md) | invariants, rapports, tests, commits, statuts |
+| 9 | [UML et modélisation](09-uml-et-modelisation.md) | cas d'utilisation, composants, architecture globale, Data Engineering/MLOps, déploiements Docker et Kubernetes, séquences, classes, états, activités, sécurité, modèles de données ; sources et exports dans [`docs/uml/`](../uml/README.md) (L17.B.2, L17.B.2bis) |
 
 ## Légende des statuts
 

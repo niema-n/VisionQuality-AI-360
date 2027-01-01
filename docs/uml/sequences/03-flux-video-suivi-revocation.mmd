@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor O as Opérateur
+    participant P as Portail
+    participant M2 as MS02
+    participant A as MS07
+    participant M1 as MS01
+    O->>P: démarre un flux, source simulation
+    P->>A: demande un jeton neuf
+    A-->>P: jeton court
+    P->>M2: WebSocket /v1/live/tracking avec jeton (origine autorisée, inspections:create)
+    loop à chaque image, cadence cible 8 images par seconde
+        P->>M2: image
+        M2->>M2: détecteur YOLO26n OpenVINO, ByteTrack, comptage
+        M2-->>P: boîtes, identifiants de piste, événements, images abandonnées
+        opt toutes les 2 s
+            P->>A: renouvelle le jeton
+            P->>M2: jeton neuf sur le flux
+        end
+    end
+    alt session révoquée côté MS07
+        M2--xP: coupure du flux en 4,1 à 4,2 s (code 4401)
+    else arrêt normal
+        P->>M2: fin de session
+    end
+    M2-->>P: identifiant de session fermée (16 caractères)
+    P->>M1: POST /v1/video-sessions avec l'identifiant
+    M1->>M2: GET /v1/video-sessions/{id} (identité de service)
+    M2-->>M1: enregistrement avec chaîne de hachage
+    M1->>M1: vérifie SHA-256, propriétaire, aucune conformité déclarée, portée expérimentale
+    M1-->>P: 201 à la première persistance, 200 ensuite (idempotent)
+    Note over M2,M1: Un client ne peut pas forger un enregistrement : MS01 le récupère lui-même chez MS02. Au plus 3 flux et 2 analyses simultanés, aucune file d'attente.

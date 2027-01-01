@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    actor Q as Responsable qualité
+    actor D as Administrateur
+    participant R as MS04 Registre gouverné
+    participant F as MLflow Registry
+    participant M2 as MS02
+    Q->>R: POST /v1/models/{id}/approvals avec motif (models:publish)
+    R->>R: seule une version CANDIDATE devient APPROVED, historique
+    D->>R: POST /v1/deployments/{env}/{produit} avec génération attendue (models:deploy)
+    R->>R: refuse si même humain, contrôle optimiste sur la génération
+    R-->>D: version APPROVED devient DEPLOYED
+    M2->>R: GET /v1/resolution/{env}/{produit} (bail de 30 s renouvelé)
+    R->>F: lit version et étiquettes
+    R-->>M2: identité, version, SHA-256
+    D->>R: POST /v1/deployments/{env}/{produit}/rollbacks
+    R->>R: cible : déploiement précédent encore éligible
+    R-->>D: nouvelle génération, version précédente DEPLOYED
+    Note over M2,R: Si MS04 ou MLflow est indisponible après expiration du cache, MS02 échoue fermé.

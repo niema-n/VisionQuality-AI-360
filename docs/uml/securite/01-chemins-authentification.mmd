@@ -1,0 +1,37 @@
+%%{init: {"flowchart": {"rankSpacing": 55, "nodeSpacing": 30, "padding": 10, "subGraphTitleMargin": {"top": 6, "bottom": 34}}}}%%
+flowchart TB
+    subgraph ID["Identités"]
+        H["Personne, six rôles"]
+        T["Identité technique provisionnée : compte de type service"]
+        P["Prometheus"]
+    end
+    subgraph M7["MS07 Authentication"]
+        LG["/auth/login et /auth/refresh"]
+        ST["/auth/service-tokens"]
+        AK["/auth/api-key-tokens : 60 échanges par minute"]
+        AD["/api-keys : création, rotation, révocation par l'administrateur"]
+        IN["Autorité de session : introspection"]
+    end
+    subgraph TK["Jetons"]
+        JU["JWT utilisateur RS256, 300 s au plus, audience"]
+        JS["JWT de service : audience unique, portées bornées"]
+        SC["Jeton de scrape"]
+    end
+    subgraph SV["Services MS01 à MS06"]
+        API["API REST : signature, émetteur, audience, expiration, permission"]
+        WS["WebSocket MS02 : JWT utilisateur, revalidation périodique"]
+        MET["/metrics : jeton de scrape obligatoire"]
+        HL["/health/live et /health/ready : sans authentification"]
+    end
+    NOTE["Aucun microservice métier n'accepte une clé d'API : seule MS07 l'échange contre un JWT court"]
+    H -->|"identifiant et mot de passe"| LG --> JU
+    T -->|"identifiant et secret"| ST --> JS
+    T -->|"clé d'API"| AK --> JS
+    AD -.->|"secret montré une fois, empreinte seule stockée"| AK
+    JU --> API & WS
+    JS --> API
+    P --> SC --> MET
+    API -->|"écritures sensibles : session active ?"| IN
+    NOTE -.-> AK
+    classDef hist fill:#eceff1,stroke:#546e7a,color:#1f2a30
+    class NOTE hist

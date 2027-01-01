@@ -1,0 +1,52 @@
+erDiagram
+    categories ||--o{ datasets : classe
+    datasets ||--o{ dataset_versions : versions
+    dataset_versions ||--o{ dataset_versions : "parent_version"
+    dataset_versions ||--o{ publications : "bronze silver gold"
+    dataset_versions ||--o| operations : "transfert"
+    publications ||--o{ object_references : contient
+    objects ||--o{ object_references : "sha256"
+    operations ||--o{ operation_events : journal
+    datasets {
+        string id PK
+        string name
+        string category FK
+        text license
+    }
+    dataset_versions {
+        string dataset_id PK
+        string version PK "SHA-256 de 64 caractères"
+        string parent_version
+        json provenance
+    }
+    publications {
+        string dataset_id PK
+        string version PK
+        string layer PK "bronze silver ou gold"
+        json quality
+        datetime ready_at
+    }
+    objects {
+        string sha256 PK
+        bigint size_bytes
+    }
+    object_references {
+        string dataset_id PK
+        string version PK
+        string layer PK
+        text relative_path PK
+        string sha256 FK
+        string kind
+    }
+    operations {
+        uuid id PK
+        string dataset_id
+        string version
+        string state "transferring failed ready"
+        bigint attempts
+    }
+    operation_events {
+        bigint id PK
+        uuid operation_id FK
+        string event
+    }

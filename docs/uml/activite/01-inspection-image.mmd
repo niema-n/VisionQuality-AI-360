@@ -1,0 +1,34 @@
+%%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 25, "padding": 6}}}%%
+flowchart TB
+    subgraph E1["1. Accès et idempotence"]
+        direction LR
+        A(["Image PNG et produit choisi"]) --> B{"Droit d'analyse ?"}
+        B -->|"oui"| C{"Clé de requête connue ?"}
+        B -->|"non"| B1(["401 ou 403"])
+        C -->|"oui"| C1(["Inspection existante renvoyée"])
+    end
+    subgraph E2["2. Résolution du modèle et inférence"]
+        direction LR
+        D["MS01 : jeton de service. MS02 : résolution du modèle auprès de MS04"] --> F{"SHA-256 conforme ?"}
+        F -->|"oui"| G["MS02 : inférence CPU PatchCore, score brut et carte"]
+        F -->|"non"| F1(["Refus, échec fermé"])
+    end
+    subgraph E3["3. Décision, jamais conforme"]
+        direction LR
+        H{"Screw ?"} -->|"oui"| H1["human_review_required"]
+        H -->|"non"| I{"Score au-dessus du seuil gelé ?"}
+        I -->|"oui"| I1["experimental_anomaly"]
+        I -->|"non"| I2["experimental_no_anomaly"]
+    end
+    subgraph E4["4. Enregistrement et revue humaine"]
+        direction LR
+        J["MS01 : contrôle la version, enregistre, répond 201"] --> M{"Revue humaine ?"}
+        M -->|"oui"| M1["Verdict définitif : label pour MS05"]
+        M -->|"non"| N(["Fin"])
+        M1 --> N
+    end
+    E1 -->|"clé inconnue"| E2
+    E2 -->|"poids vérifiés"| E3
+    E3 --> E4
+    classDef stop fill:#fff4e0,stroke:#b26a00,color:#3d2500,stroke-dasharray:5 3
+    class B1,C1,F1 stop

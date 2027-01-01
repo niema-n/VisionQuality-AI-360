@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor O as Opérateur
+    participant P as Portail
+    participant M1 as MS01 Inspection
+    participant A as MS07
+    participant M2 as MS02 Computer Vision
+    participant M4 as MS04 Registre
+    O->>P: dépose une image PNG et choisit un produit
+    P->>M1: POST /v1/inspections (permission inspections:create)
+    M1->>A: POST /v1/auth/service-tokens (identité de service)
+    A-->>M1: jeton de service, audience MS02
+    M1->>M2: POST /v1/products/{produit}/analyses
+    M2->>M4: GET /v1/resolution/{environnement}/{produit}
+    M4-->>M2: identité, version et SHA-256 des poids
+    M2->>M2: vérifie le SHA-256 des poids, inférence CPU PatchCore
+    M2-->>M1: score brut, décision, carte de chaleur
+    M1->>M4: valide que le modèle correspond à la version résolue
+    M1->>M1: enregistre inspection, image, carte (idempotence par clé de requête)
+    M1-->>P: 201 avec décision et statut de qualification
+    Note over M1,M2: Screw répond toujours human_review_required. Une pièce détectée n'est jamais déclarée conforme.

@@ -1,0 +1,38 @@
+flowchart LR
+    OP([Opérateur])
+    QM([Responsable qualité])
+    DE([Ingénieur données])
+    ML([Ingénieur ML])
+    AD([Administrateur])
+    VW([Lecteur])
+
+    subgraph INS["Inspection (MS01, MS02)"]
+        U1(["Analyser une image"])
+        U2(["Lancer un flux vidéo"])
+        U3(["Consulter l'historique"])
+        U4(["Revoir une inspection"])
+        U5(["Exporter les annotations"])
+    end
+    subgraph DAT["Données (MS03)"]
+        U6(["Consulter le catalogue"])
+        U7(["Publier une version"])
+    end
+    subgraph MOD["Modèles (MS04)"]
+        U8(["Consulter les modèles"])
+        U9(["Approuver ou retirer"])
+        U10(["Sélectionner le déploiement"])
+    end
+    subgraph QUA["Qualité (MS05)"]
+        U11(["Consulter KPI et dérive"])
+        U12(["Acquitter une alerte"])
+    end
+    subgraph ADM["Administration (MS07)"]
+        U13(["Gérer comptes, sessions, clés API"])
+    end
+
+    OP --> U1 & U2 & U3
+    VW --> U3
+    QM --> U3 & U4 & U5 & U8 & U9 & U11 & U12
+    DE --> U6 & U7
+    ML --> U6 & U8 & U11
+    AD --> U1 & U2 & U3 & U4 & U5 & U6 & U7 & U8 & U9 & U10 & U11 & U12 & U13

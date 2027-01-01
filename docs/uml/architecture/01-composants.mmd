@@ -1,0 +1,57 @@
+%%{init: {"flowchart": {"rankSpacing": 50, "nodeSpacing": 18, "padding": 6}}}%%
+flowchart TB
+    subgraph CLIENT["Poste utilisateur"]
+        NAV["Navigateur, CA local approuvée"]
+    end
+    subgraph EDGE["Passerelle nginx TLS 1.2 et 1.3"]
+        GW["Liste blanche de routes et limitation de débit"]
+    end
+    subgraph UI["Portail"]
+        FE["Portail React et TypeScript"]
+        ST["Workbench Data Studio et ML Studio"]
+    end
+    subgraph SVC["Sept microservices FastAPI"]
+        MS01["MS01 Inspection"]
+        MS02["MS02 Computer Vision"]
+        MS03["MS03 Data Engineering"]
+        MS04["MS04 ML Lifecycle"]
+        MS05["MS05 Quality Intelligence"]
+        MS06["MS06 Assistant"]
+        MS07["MS07 Authentication"]
+    end
+    subgraph LIB["Bibliothèques partagées"]
+        JWT["vq360-jwt-contract, utilisé par les sept services"]
+        ANO["Anomalib 2.9.0 externe, OpenVINO et ByteTrack"]
+    end
+    subgraph STO["Magasins"]
+        SQ[("SQLite : MS01, MS04, MS05, MS06")]
+        PG[("PostgreSQL 17 : MS03, MS07")]
+        MI[("MinIO")]
+        ML[("MLflow Tracking et Registry")]
+    end
+    subgraph OBS["Observabilité, profil optionnel"]
+        PRO["Prometheus"]
+        ALM["Alertmanager"]
+        GRA["Grafana"]
+    end
+    OLL["Ollama hôte : Qwen3-VL 2B"]
+
+    NAV --> GW --> FE
+    FE --> ST
+    GW --> MS01 & MS03 & MS04 & MS05 & MS06 & MS02
+    MS01 -->|"inférence, identité de service"| MS02
+    MS02 -->|"résolution du modèle"| MS04
+    MS01 -->|"validation du résultat"| MS04
+    MS05 -->|"faits anonymes"| MS01
+    MS06 -->|"Tool Calling lecture seule, jetons délégués"| MS01
+    MS06 --> MS02 & MS03 & MS04 & MS05
+    MS06 --> OLL
+    MS02 -.-> ANO
+    MS03 --> PG & MI
+    MS04 --> ML & SQ
+    MS01 & MS05 & MS06 --> SQ
+    MS07 --> PG
+    MS01 -.->|"JWKS et introspection"| MS07
+    MS02 & MS03 & MS04 & MS05 & MS06 -.-> MS07
+    PRO -.->|"scrape authentifié des sept services"| SVC
+    PRO --> ALM & GRA

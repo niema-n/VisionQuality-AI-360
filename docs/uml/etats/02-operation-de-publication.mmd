@@ -1,0 +1,7 @@
+stateDiagram-v2
+    direction LR
+    [*] --> transferring
+    transferring --> ready : transfert complet
+    transferring --> failed : échec
+    failed --> transferring : reprise, événement transfer_resumed
+    ready --> [*]
