@@ -137,8 +137,12 @@ def test_pass_assisted_audit_failure_and_provenance_are_scored_and_never_indepen
 
 
 built = te.built
+needs_evidence = pytest.mark.skipif(
+    not te.TEMPLATE.exists(), reason="L15C evidence (qualification template) is not part of the delivery snapshot"
+)
 
 
+@needs_evidence
 def test_the_preflight_refuses_pass_assisted_until_the_owner_adopts_the_protocol(built, tmp_path, monkeypatch):
     out, *_ = built
     pf_spec = importlib.util.spec_from_file_location(
@@ -212,6 +216,7 @@ def test_the_ai_delegated_arbitration_has_its_own_status_and_is_never_a_human_or
     assert pending["verdict"] == "AI_DELEGATED_PENDING_OWNER_ACCEPTANCE"
 
 
+@needs_evidence
 def test_the_preflight_accepts_the_delegated_status_for_an_exploratory_receipt_only(built, tmp_path):
     out, *_ = built
     pf_spec = importlib.util.spec_from_file_location(

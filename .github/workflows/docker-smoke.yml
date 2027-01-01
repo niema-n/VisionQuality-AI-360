@@ -28,6 +28,7 @@ jobs:
       contents: read
     env:
       VQ360_PREFIX: vq360ci
+      VQ360_IMAGE_TAG: net4 # the tag written by docker/net4/net4.py build, which the next step runs without rebuilding
       VQ360_SUBNET_BASE: 10.231.77
       VQ360_PORT_PORTAL: "9643"
     steps:
