@@ -1,5 +1,8 @@
 # L15C.4C - Déploiement et clôture vidéo (net9 dans la pile principale; simulation; NO-GO scientifiques maintenus)
 
+> **Mise à jour (L17.B.1bis) :** les mentions d'une fenêtre de révocation WebSocket de 90 s décrivent l'état de cette phase. Depuis DEP.3A.2 le flux présente un jeton renouvelé toutes les 2 s et une révocation de session le coupe en 4,1 à 4,2 s (`docs/refactoring/dep3a2-report.md`, T5). Le reste du document est inchangé.
+
+
 La pile principale tourne maintenant avec **MS01, MS02, MS05 et le portail en `:net9`** (MS02 et le portail étaient en `:net8`, MS01 et MS05 en `:net7`). Volumes, comptes, secrets et données préservés. Aucun entraînement, push, cloud, promotion ni sous-agent; aucun autre projet touché. Screw reste `predictive_no_go`, aucune conformité n'est jamais déclarée. Tout reste de la simulation: validation physique en attente.
 
 ## T1 - Sauvegarde, restauration, rollback

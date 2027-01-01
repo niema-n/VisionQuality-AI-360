@@ -2,7 +2,7 @@
 
 Plateforme d'inspection visuelle industrielle à sept microservices, avec un portail web, une gouvernance des modèles et une revue humaine obligatoire pour les décisions à risque. Projet académique.
 
-> **État honnête du projet.** Les fonctions marquées « opérationnel » ont été qualifiées sur le poste de l'auteur (Windows 11, Docker Desktop, CPU). La pile principale tourne sur des images `:net7` construites depuis les fichiers suivis. Les profils `demo` et `full` ont été démarrés depuis un **clone vierge sous Windows** ; Linux, la validation TLS stricte du navigateur et l'entraînement du détecteur de fixations restent à qualifier (voir [Limites](#limites-et-état-de-validation)).
+> **État honnête du projet.** Les fonctions marquées « opérationnel » ont été qualifiées sur le poste de l'auteur (Windows 11, Docker Desktop, CPU). La pile principale tourne sur des images `:net11` à `:net17` selon le service (portail `:net17`, détail dans [`docs/technical/`](docs/technical/01-architecture.md)) construites depuis les fichiers suivis. Les profils `demo` et `full` ont été démarrés depuis un **clone vierge sous Windows** ; Ubuntu 24.04 sous WSL2 et la validation TLS stricte du navigateur sont qualifiés ; l'entraînement du détecteur de fixations est **exploratoire** et non qualifié scientifiquement ; Linux natif et macOS ne sont pas validés (voir [Limites](#limites-et-état-de-validation)).
 
 ## Vue d'ensemble
 
@@ -37,8 +37,8 @@ flowchart LR
 
 ## Ce qui est expérimental ou prévu
 
-- **Expérimental:** détecteur de fixations Bolt/Nut/Screw/Washer (YOLO26n, CPU) — aucun entraînement n'a eu lieu, les validations humaines de qualification ne sont pas signées ; flux webcam réel (seul le mode Simulation a été testé).
-- **Prévu:** qualification sous Linux et validation TLS stricte avec le CA local approuvé (DEP.3).
+- **Expérimental:** détecteur de fixations Bolt/Nut/Screw/Washer (YOLO26n, CPU) — un entraînement exploratoire de 10 époques a eu lieu (mAP50 0,947 sur la validation du projet, **NO-GO scientifique**, aucun test indépendant, modèle non promu), les validations humaines de qualification ne sont pas signées ; flux webcam réel (seul le mode Simulation a été testé).
+- **Qualifié depuis DEP.3 :** TLS strict avec le CA local approuvé (`docs/refactoring/dep3a3-report.md`) ; Ubuntu 24.04 sous WSL2 (`docs/linux-wsl.md`). Linux natif et macOS : non validés.
 - **Restriction scientifique inchangée:** pour Screw, la qualification prédictive reste NO-GO et la revue humaine est obligatoire.
 
 ## Contributions originales
@@ -174,7 +174,7 @@ python tools/ci/service_tests.py ms05                                 # tests d'
 python tools/ci/check_workflows.py                                    # politique des workflows GitHub Actions
 ```
 
-Intégration continue : `docs/ci-cd.md` (workflows prêts, jamais exécutés sur GitHub). Kubernetes, kind et Terraform : `docs/kubernetes.md`.
+Intégration continue : `docs/ci-cd.md` (six workflows, exécutés sur GitHub dans le dépôt privé de livraison : `docs/refactoring/l17a2-github-ci-qualification.md`). Kubernetes, kind et Terraform : `docs/kubernetes.md`.
 
 ## Résolution des erreurs courantes
 
@@ -202,10 +202,12 @@ Conteneurs: 1,7 Gio de RAM; lanceur: 4 Go libres exigés (profil full: 6 Go), 15
 
 - **Validé (Windows 11, Docker Desktop, CPU)** : profils `demo` et `full` démarrés depuis un clone vierge local avec artefacts importés ; 7 microservices, MLflow, Prefect, DVC, rollback positif sur un produit de qualification, assistant MS06 avec Qwen3-VL ; inspections Bottle/Metal Nut avec provenance du registre, Screw en revue humaine ; 150 scores de référence identiques à chaque migration. Détail : `docs/refactoring/dep2b-report.md`.
 - **Non validé** : Linux natif et macOS (seul Ubuntu 24.04 sous WSL2 est qualifié), catalogue MS03 peuplé avec des données réelles, livraison à un tiers (les poids PatchCore dérivés de MVTec AD ne sont pas redistribuables tant que MVTec n'a pas répondu).
-- Aucune reconnaissance mécanique qualifiée ; l'entraînement du détecteur de fixations est exploratoire et académique (arbitrage Bolt/Screw par IA, non indépendant) ; les workflows GitHub Actions sont écrits et validés localement mais n'ont pas encore été exécutés sur GitHub (`docs/ci-cd.md`) ; Kubernetes, kind et Terraform ont été qualifiés avec réserves documentées (profil léger, puis profil complet par étapes : `docs/kubernetes.md`, `docs/refactoring/dep3b2c-report.md`) ; Feast n'est pas réalisé ; Prometheus, Alertmanager et Grafana sont déployés en option dans la pile principale (`docs/observability/README.md`, Grafana sur `http://127.0.0.1:3300`, démarrage portable avec `--with-observability`) ; matrice : `docs/pedagogical-compliance.md`.
+- Aucune reconnaissance mécanique qualifiée ; l'entraînement du détecteur de fixations est exploratoire et académique (arbitrage Bolt/Screw par IA, non indépendant) ; les workflows GitHub Actions ont été exécutés sur GitHub (dépôt privé de livraison) : `ci`, `security`, `docker-smoke`, `ci-heavy` et `release-manual` verts après correction de défauts de portabilité, `postgres-candidate` rouge à dessein (CVE `gosu` corrigeable, non exempté) (`docs/ci-cd.md`) ; Kubernetes, kind et Terraform ont été qualifiés avec réserves documentées (profil léger, puis profil complet par étapes : `docs/kubernetes.md`, `docs/refactoring/dep3b2c-report.md`) ; Feast n'est pas réalisé ; Prometheus, Alertmanager et Grafana sont déployés en option dans la pile principale (`docs/observability/README.md`, Grafana sur `http://127.0.0.1:3300`, démarrage portable avec `--with-observability`) ; matrice : `docs/pedagogical-compliance.md`.
 - **Matériel tiers dans le dépôt** : `third_party/anomalib/` (tests de compatibilité d'Anomalib, Apache-2.0) est isolé du produit ; voir [NOTICE](NOTICE).
 
 ## Documentation
+
+**Documentation technique consolidée : [`docs/technical/`](docs/technical/README.md)** (architecture, microservices, données, modèles, MLOps, sécurité, preuves).
 
 Migration de la pile principale : `docs/refactoring/net6-migration-report.md` ; conformité pédagogique : `docs/pedagogical-compliance.md`.
 

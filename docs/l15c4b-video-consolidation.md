@@ -1,5 +1,8 @@
 # L15C.4B - Consolidation du module vidéo (exploratoire, simulation, qualifié en pile isolée net9)
 
+> **Mise à jour (L17.B.1bis) :** les mentions d'une fenêtre de révocation WebSocket de 90 s décrivent l'état de cette phase. Depuis DEP.3A.2 le flux présente un jeton renouvelé toutes les 2 s et une révocation de session le coupe en 4,1 à 4,2 s (`docs/refactoring/dep3a2-report.md`, T5). Le reste du document est inchangé.
+
+
 Développé et testé **dans la pile isolée** (`vq360-net4-*`, images `:net9` pour MS01, MS02 et le portail). **La pile principale n'est ni modifiée ni recréée.** Aucun entraînement, aucune promotion, aucun push, aucun cloud. Les NO-GO sont préservés: Screw n'est jamais analysé, aucun modèle non qualifié ne parle, `conformity_claimed` vaut toujours `false`.
 Verdicts: **technique GO en pile isolée** (déploiement principal en attente de votre GO); **validation physique: en attente** (tout reste de la simulation); **qualification scientifique: NO-GO**.
 

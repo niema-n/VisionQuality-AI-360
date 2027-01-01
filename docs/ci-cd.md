@@ -1,7 +1,7 @@
 # CI/CD GitHub Actions (L16.2)
 
-Cinq workflows et une configuration Dependabot, tous dans `.github/`. **Aucun n'a encore été exécuté sur GitHub** : le dépôt n'a jamais été
-poussé depuis ces ajouts. Ce document sépare donc strictement ce qui est **validé localement** de ce qui sera **vérifié à la première exécution réelle**.
+Six workflows (les cinq d'origine et `postgres-candidate.yml`, ajouté en L17.A.2) et une configuration Dependabot, tous dans `.github/`.
+**Mise à jour L17.A.2 (2027-01-01) :** ils ont été exécutés sur GitHub dans le dépôt privé de livraison ; les résultats réels, les défauts corrigés et les liens des exécutions sont dans `docs/refactoring/l17a2-github-ci-qualification.md`. La section « Ce qui est validé localement » ci-dessous décrit l'état avant cette exécution et reste valable pour la validation locale.
 
 ## Les workflows
 

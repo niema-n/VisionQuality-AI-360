@@ -2,7 +2,7 @@
 
 Périmètre : un cluster **kind** jetable (un nœud, Kubernetes 1.37), créé et détruit par **Terraform**, dans lequel le **profil léger**
 (MS07 avec PostgreSQL, et le portail) a été déployé et qualifié. Le profil complet est écrit mais **n'a pas été démarré**.
-Rien n'a été publié ni poussé, la pile Docker principale (`net11`) n'a pas été touchée, et aucun service cloud n'est utilisé.
+Rien n'a été publié ni poussé, la pile Docker principale (`net11` à l'époque de L16.3) n'a pas été touchée, et aucun service cloud n'est utilisé.
 
 ## Ce qui est qualifié, et ce qui ne l'est pas
 
@@ -21,6 +21,18 @@ Rien n'a été publié ni poussé, la pile Docker principale (`net11`) n'a pas �
 
 Le **JWT n'est donc validé de bout en bout que par MS07 lui-même** (émission, JWKS, contrôle d'accès par rôle). La validation par un
 second service dans Kubernetes n'a pas été démontrée (MS01 et MS03 demandent des éléments non traduits).
+
+## Configurations testées et pile Docker déployée (mise à jour L17.B.1bis)
+
+Les deux ne sont pas alignées :
+
+| | Pile Docker principale (déployée, état gelé) | Manifestes Kubernetes (`deploy/k8s`) |
+|---|---|---|
+| Étiquettes d'images | portail `net17`, MS02 et MS06 `net16`, MS05 `net13`, MS07 `net12`, MS01, MS03 et registre MS04 `net11`, workbench `net18` | `net11` et `net12` seulement (MS07, MS02 et portail en `net12`, les autres en `net11`) |
+| Vérification | 24 conteneurs sains, 11 cibles Prometheus, 150 scores, recette navigateur | qualifié dans des clusters kind **jetables**, détruits après qualification (DEP.3B.2, 2B, 2C) ; profil complet jamais conservé |
+| Observabilité, vidéo, qualité prédictive, module de labels (MS05 `net13`), correctifs de L16.F | présents | **non qualifiés dans Kubernetes** : les manifestes n'ont pas été mis à jour vers ces étiquettes |
+
+Aucune qualification Kubernetes ne couvre donc les images `net13` à `net17`. Relancer la qualification exigerait de mettre à jour les étiquettes puis de rejouer les étapes DEP.3B.2.
 
 ## Outils (installés dans `.tools/`, ignoré par Git, sans installation système)
 
