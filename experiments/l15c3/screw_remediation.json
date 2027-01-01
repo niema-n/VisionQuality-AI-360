@@ -1,0 +1,258 @@
+{
+  "id": "l15c3-screw-remediation",
+  "status": "PREREGISTERED_2026-12-26 (L15C.3B): approved by the owner for E1-E5, max 4 h CPU, wide_resnet50_2 download only; EfficientAD NOT approved",
+  "reference": {
+    "model": "patchcore",
+    "backbone": "resnet18",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "coreset_sampling_ratio": 0.005,
+    "neighbors": 1,
+    "size": 256,
+    "source": "services/ms02-computer-vision/benchmark/config.json (L07), frozen in evidence/ms04-l08/scientific-lock.json",
+    "l08_official": {
+      "auroc": 0.894,
+      "recall": 0.555,
+      "fpr": 0.0,
+      "tp_tn_fp_fn": "66/41/0/53"
+    }
+  },
+  "data": {
+    "train": "MVTec Screw train/good via Gold 5bc7f382... (256 images; scientific_split=train)",
+    "validation": "Gold validation (64 normals) - operating threshold only",
+    "dev": "experiments/l15c3/screw_dev_confirm_split.json: dev (82 images: 61 anomalous, 21 good) - variant choice and threshold policy",
+    "confirm": "same file: confirm (78 images: 58 anomalous, 20 good) - ONE pre-registered look at the end",
+    "disclosure": "post hoc: every official test image was already scored by the frozen model in L08; neither half is blind. A genuine confirmation needs the independent physical Screw cohort (lots, dates, angles) of docs/l15c3-anomaly-specialisation.md.",
+    "forbidden": [
+      "selecting a variant or a threshold on confirm",
+      "using the official test for training or augmentation",
+      "any claim of qualification from this cohort alone"
+    ]
+  },
+  "experiments": [
+    {
+      "id": "E0",
+      "name": "frozen reference replay",
+      "change": "none",
+      "compute": "none (saved L08 scores restricted to dev)",
+      "approval": false
+    },
+    {
+      "id": "E1",
+      "name": "orientation-augmented memory bank",
+      "change": "train images + 90/180/270 deg rotations and flips (train only)",
+      "hypothesis": "screws lie at arbitrary angles; a bank built from one orientation under-covers normal patches",
+      "est_fit_x": "4-8x of 197 s",
+      "approval": true,
+      "parameters": {
+        "augment": "rot4",
+        "size": 256,
+        "backbone": "resnet18",
+        "layers": [
+          "layer2",
+          "layer3"
+        ],
+        "coreset_sampling_ratio": 0.005,
+        "neighbors": 1,
+        "why_no_flips": "a mirrored thread has the opposite handedness: flips could teach the bank that a wrong thread is normal"
+      }
+    },
+    {
+      "id": "E2a",
+      "name": "resolution 384",
+      "change": "size 384",
+      "hypothesis": "defects are 0.1-0.5 % of a 1024 px image: at 256 px they are ~10-17 px",
+      "est_fit_x": "2.25x pixels",
+      "approval": true,
+      "parameters": {
+        "augment": "none",
+        "size": 384,
+        "backbone": "resnet18",
+        "layers": [
+          "layer2",
+          "layer3"
+        ],
+        "coreset_sampling_ratio": 0.005,
+        "neighbors": 1
+      }
+    },
+    {
+      "id": "E2b",
+      "name": "resolution 512",
+      "change": "size 512",
+      "est_fit_x": "4x pixels; memory risk beyond the 8 GiB worker limit: probe one image first",
+      "approval": true,
+      "parameters": {
+        "augment": "none",
+        "size": 512,
+        "backbone": "resnet18",
+        "layers": [
+          "layer2",
+          "layer3"
+        ],
+        "coreset_sampling_ratio": 0.005,
+        "neighbors": 1
+      }
+    },
+    {
+      "id": "E3",
+      "name": "denser coreset",
+      "change": "coreset_sampling_ratio 0.05",
+      "hypothesis": "0.5 % bank misses rare normal patches or blurs thin defects",
+      "approval": true,
+      "parameters": {
+        "augment": "none",
+        "size": 256,
+        "backbone": "resnet18",
+        "layers": [
+          "layer2",
+          "layer3"
+        ],
+        "coreset_sampling_ratio": 0.05,
+        "neighbors": 1
+      }
+    },
+    {
+      "id": "E4",
+      "name": "wide_resnet50_2 layer2+layer3",
+      "change": "backbone",
+      "needs": "torchvision weights download (~0.14 GB), not present: owner approval for the download",
+      "approval": true,
+      "parameters": {
+        "augment": "none",
+        "size": 256,
+        "backbone": "wide_resnet50_2",
+        "layers": [
+          "layer2",
+          "layer3"
+        ],
+        "coreset_sampling_ratio": 0.005,
+        "neighbors": 1,
+        "weights": "wide_resnet50_2-95faca4d.pth"
+      }
+    },
+    {
+      "id": "E5",
+      "name": "best combination of E1-E4 on dev",
+      "change": "combine only factors that improved dev AUROC by >= 0.02",
+      "approval": true
+    },
+    {
+      "id": "E6",
+      "name": "PaDiM reference",
+      "change": "model",
+      "note": "L08: PaDiM 0.618 AUROC on Screw, below PatchCore 0.894; kept as a comparator only",
+      "approval": false
+    },
+    {
+      "id": "E7",
+      "name": "EfficientAD",
+      "change": "model",
+      "needs": "~1.56 GB auxiliary archive + teacher weights (L07 efficientad-feasibility.log); CPU training time NOT measured",
+      "approval": true,
+      "gated": "run a 20-step speed probe first; no full run without a measured time estimate and approval"
+    }
+  ],
+  "threshold_policy": {
+    "current": "0.95 quantile of validation normals (3/64 false alerts on validation)",
+    "candidates": [
+      "0.95 (reference)",
+      "0.99",
+      "dev-selected: smallest threshold with FPR <= 0.10 on validation normals+dev normals (Wilson 95 %)"
+    ],
+    "rule": "pre-register before looking at dev defects; apply once to confirm"
+  },
+  "selection_rule": "maximise recall on dev at FPR <= 0.10 (Wilson 95 % upper bound reported), then lower p95 latency; require AUROC gain >= 0.03 over E0 on dev to continue past E1-E3",
+  "drop_rules": {
+    "p95_latency_ms_gt": 2000,
+    "peak_rss_gb_gt": 8,
+    "fit_seconds_gt": 3600
+  },
+  "stop_rules": [
+    "E1-E3 all improve dev AUROC by < 0.03: stop, the bottleneck is acquisition (resolution/optics), not the model",
+    "any run that touches confirm before the pre-registered look"
+  ],
+  "metrics": "services/ms04-ml-lifecycle/evaluation/metrics.py (L08): image AUROC/AP, recall/precision/FPR with Wilson CI, pixel AUROC, AUPRO, latency; per defect type and per defect-area tertile",
+  "mlflow": {
+    "tracking": "MS04 MLflow (L07 setup) or local sqlite as in L15C.2",
+    "experiment": "l15c3-screw-remediation",
+    "tags": {
+      "stage": "exploratory",
+      "cohort": "dev",
+      "promotion": "none",
+      "qualification": "false",
+      "protocol": "experiments/l15c3/screw_remediation.json"
+    },
+    "log": [
+      "params",
+      "dataset gold_version + split sha256",
+      "metrics per defect type",
+      "threshold + policy",
+      "model sha256",
+      "fit/inference seconds",
+      "peak rss"
+    ]
+  },
+  "resource_budget": {
+    "basis": "L07 measured: PatchCore Screw fit 197 s, p50 150 ms, peak RSS 2.06 GB at 256 px, 256 images (4 CPU, 8 GiB worker)",
+    "scaling_assumption": "time and memory grow with pixels and with augmentation factor (assumption, to be measured on the first run)",
+    "cap_cpu_hours_proposed": 4,
+    "machine": "i7-1365U 12 threads, 32 GB, no GPU; do not run with Chrome open or the 8 GB free-RAM floor is lost"
+  },
+  "approvals": {
+    "owner_must_approve_before_any_run": [
+      "the experiment list and CPU budget",
+      "E4 weights download",
+      "E7 downloads and probe",
+      "that results stay exploratory (Screw stays predictive_no_go and human_review_required)"
+    ]
+  },
+  "execution": {
+    "order": [
+      "E1",
+      "E2a",
+      "E2b",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "E5_rule": "combine ONLY the factors whose dev AUROC gain over E0 is >= 0.02 (E1 rotation, best resolution, E3 coreset, E4 backbone); skipped when none qualifies",
+    "clarification_of_stop_rule": "E1-E4 all run (all approved); the stop rule below applies to E5 and to any further work: if no experiment gains >= 0.03 dev AUROC, E5 is skipped and the bottleneck is declared to be acquisition, not the model",
+    "one_run_at_a_time": true,
+    "per_experiment_timeout_s": 3600,
+    "total_budget_s": 14400,
+    "container": {
+      "image": "vq360-ms02:net8",
+      "cpus": 4,
+      "memory_gb": 7,
+      "network": "none",
+      "torch_threads": 4,
+      "seed": 42
+    }
+  },
+  "selection": {
+    "primary_operating_policy": "val_q95 = 0.95 quantile (method higher) of the 64 validation normals, the L07/L08 policy",
+    "reported_only": [
+      "val_q99 = 0.99 quantile of validation normals",
+      "norm_q90 = 0.90 quantile of validation + dev normals (no defect labels used)"
+    ],
+    "rank_by": [
+      "dev recall at val_q95 with dev FPR <= 0.10 (point estimate; Wilson interval reported)",
+      "dev AUROC",
+      "p95 latency"
+    ],
+    "must_not": [
+      "change policy, rule or order after seeing a dev score",
+      "read any confirm image before the lock",
+      "recalibrate any threshold on confirm"
+    ],
+    "confirm": "ONE evaluation of the selected candidate with its pre-registered val_q95 threshold; the L08 PatchCore scores are replayed from evidence (no re-inference); no second look"
+  },
+  "leak_controls": [
+    "every test image read is logged; a run aborts if a confirm id is read before the lock",
+    "train = Gold train (256 normals) only, validation = Gold validation (64 normals) only; test images never enter fit or augmentation",
+    "dev/confirm split fixed in screw_dev_confirm_split.json (sha256 in the ledger)"
+  ]
+}

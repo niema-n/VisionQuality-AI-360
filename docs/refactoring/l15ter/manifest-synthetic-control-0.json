@@ -1,0 +1,42 @@
+{
+ "dataset": "synthetic-control-0",
+ "origin": "synthetic",
+ "rows": 12956,
+ "eligible_rows": 10999,
+ "events": 86263,
+ "prevalence_observable": 0.0486407855259569,
+ "prevalence_oracle": 0.0,
+ "by_split": {
+  "train": {
+   "rows": 7582,
+   "eligible": 6580,
+   "positives": 382
+  },
+  "validation": {
+   "rows": 2400,
+   "eligible": 2020,
+   "positives": 68
+  },
+  "test": {
+   "rows": 2590,
+   "eligible": 2074,
+   "positives": 84
+  },
+  "embargo": {
+   "rows": 384,
+   "eligible": 325,
+   "positives": 1
+  }
+ },
+ "horizon_h": 24,
+ "tau": 0.12,
+ "features": 31,
+ "excluded_products": [
+  "screw"
+ ],
+ "files": {
+  "panel.parquet": "1df9ea72d99e5f14f227fc8967ce6af925e2604719735e3cccfc1dafbee28603",
+  "splits.parquet": "4a5daacbd89d59fb5ac2216d8b0fc75430fa0ea4024e751b6f4f8bcc0d81d112"
+ },
+ "simulator": "l15ter-sim-1"
+}

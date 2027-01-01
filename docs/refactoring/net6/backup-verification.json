@@ -1,0 +1,103 @@
+{
+ "sha256_mismatches": [],
+ "archives": {
+  "vq360-l15b-verify-ms06_history.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  },
+  "vq360-l15b-verify-ms07_database_data.tgz": {
+   "rc": 0,
+   "files": "files=1301",
+   "stderr": ""
+  },
+  "vq360-l15b-verify-portal_studio.tgz": {
+   "rc": 0,
+   "files": "files=163",
+   "stderr": ""
+  },
+  "vq360-l15c-bundle-ms04_artifacts.tgz": {
+   "rc": 0,
+   "files": "files=328",
+   "stderr": ""
+  },
+  "vq360-l15c-bundle-ms04_governance.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  },
+  "vq360-l15c-bundle-ms04_tracking.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  },
+  "vq360-l15c-ms01_inspections.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  },
+  "vq360-l15c-ms03_catalogue.tgz": {
+   "rc": 0,
+   "files": "files=1299",
+   "stderr": ""
+  },
+  "vq360-l15c-ms03_objects.tgz": {
+   "rc": 0,
+   "files": "files=34",
+   "stderr": ""
+  },
+  "vq360-l15c-ms05_prefect.tgz": {
+   "rc": 0,
+   "files": "files=2",
+   "stderr": ""
+  },
+  "vq360-l15c-ms05_quality.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  }
+ },
+ "sqlite_integrity": {
+  "vq360-l15b-verify-ms06_history.tgz": {
+   "assistant.db": "ok"
+  },
+  "vq360-l15c-bundle-ms04_governance.tgz": {
+   "registry.db": "ok"
+  },
+  "vq360-l15c-bundle-ms04_tracking.tgz": {
+   "mlflow.db": "ok"
+  },
+  "vq360-l15c-ms01_inspections.tgz": {
+   "workflow.db": "ok"
+  },
+  "vq360-l15c-ms05_prefect.tgz": {
+   "prefect.db": "ok"
+  },
+  "vq360-l15c-ms05_quality.tgz": {
+   "quality.db": "ok"
+  }
+ },
+ "postgres_restore": {
+  "ms03": {
+   "restore_rc": 0,
+   "public_tables": [
+    "9"
+   ],
+   "stderr": ""
+  },
+  "ms07": {
+   "restore_rc": 0,
+   "public_tables": [
+    "9"
+   ],
+   "stderr": ""
+  }
+ },
+ "ms04_artifacts": {
+  "manifest_files": 316,
+  "files_in_backup": 328,
+  "missing": [],
+  "different": []
+ },
+ "ok": true
+}

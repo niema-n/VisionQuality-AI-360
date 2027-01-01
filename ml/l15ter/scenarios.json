@@ -1,0 +1,34 @@
+{
+  "version": "l15ter-sim-1",
+  "note": "SYNTHETIC. Parameters are NOT fitted to any real MS01 data and must never be: the simulator exists to test the pipeline and the protocol, not to estimate real performance.",
+  "common": {
+    "start": "2026-01-01T00:00:00+00:00", "products": ["bottle", "metal_nut", "screw"], "arrivals_per_hour_day": 7.0, "arrivals_per_hour_night": 1.5, "base_defect_rate": 0.03,
+    "margin": {"normal_mean": -0.55, "defect_mean": 0.65, "sd": 0.38}, "acquisition": {"brightness_mean": 100.0, "brightness_sd": 8.0, "contrast_mean": 40.0, "contrast_sd": 6.0, "rgb_mean": [102.0, 99.0, 97.0], "rgb_sd": 7.0},
+    "inference_ms": {"median": 140.0, "sigma": 0.25}, "review": {"fraction": 0.25, "uncertainty_bias": 0.8, "mean_delay_h": 36.0, "max_delay_h": 96.0, "label_noise": 0.02}
+  },
+  "datasets": {
+    "campaign-A": {
+      "seed": 20260101, "days": 270,
+      "events": [
+        {"type": "gradual_degradation", "product": "bottle", "start_day": 20, "duration_days": 16, "magnitude": 0.14},
+        {"type": "nuisance_drift", "product": "bottle", "start_day": 70, "duration_days": 12, "magnitude": 1.2},
+        {"type": "step_degradation", "product": "metal_nut", "start_day": 95, "duration_days": 9, "magnitude": 0.16},
+        {"type": "intermittent", "product": "bottle", "start_day": 125, "duration_days": 30, "magnitude": 0.13, "episodes": 4},
+        {"type": "gradual_degradation", "product": "metal_nut", "start_day": 165, "duration_days": 18, "magnitude": 0.15},
+        {"type": "nuisance_drift", "product": "metal_nut", "start_day": 190, "duration_days": 10, "magnitude": 1.4},
+        {"type": "step_degradation", "product": "bottle", "start_day": 215, "duration_days": 8, "magnitude": 0.18},
+        {"type": "intermittent", "product": "metal_nut", "start_day": 235, "duration_days": 28, "magnitude": 0.12, "episodes": 3}
+      ]
+    },
+    "control-0": {"seed": 20260202, "days": 270, "events": [], "note": "negative control: no degradation at all; a sound pipeline must NOT find a signal (PR-AUC about the prevalence)"},
+    "stress-B": {
+      "seed": 20260303, "days": 270, "overrides": {"arrivals_per_hour_day": 4.0, "base_defect_rate": 0.045, "margin": {"normal_mean": -0.45, "defect_mean": 0.5, "sd": 0.5}, "review": {"fraction": 0.18, "mean_delay_h": 52.0}},
+      "events": [
+        {"type": "gradual_degradation", "product": "bottle", "start_day": 40, "duration_days": 20, "magnitude": 0.12},
+        {"type": "nuisance_drift", "product": "metal_nut", "start_day": 90, "duration_days": 15, "magnitude": 1.6},
+        {"type": "step_degradation", "product": "metal_nut", "start_day": 140, "duration_days": 10, "magnitude": 0.14},
+        {"type": "intermittent", "product": "bottle", "start_day": 190, "duration_days": 40, "magnitude": 0.12, "episodes": 5}
+      ], "note": "out-of-distribution stress set (other seed, rarer and noisier signal, lower volume): used only for a final robustness look, never for tuning"
+    }
+  }
+}

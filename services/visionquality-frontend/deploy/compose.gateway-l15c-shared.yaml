@@ -1,0 +1,7 @@
+services:
+  gateway:
+    networks: !override [edge, auth, l15c-services]
+networks:
+  l15c-services:
+    external: true
+    name: vq360-l15c-services

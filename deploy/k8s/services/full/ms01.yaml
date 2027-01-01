@@ -1,0 +1,90 @@
+# MS01 inspection (FULL profile only). The CA of the MS07 authority listener and the technical-identity credentials
+# svc-ms01-* are mounted at /run/workflow from the secrets ms07-session-tls and ms07-service-credentials (DEP.3B.2).
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: ms01-excluded, namespace: vq360}
+data:
+  # MS01 refuses an empty exclusion file. The real list is an untracked local evidence file; this single line is the
+  # SHA-256 of a fixed string that matches no image, so it excludes nothing (light profile, qualification disabled).
+  sha256.txt: "22018b7f52f9843414fc9afc516c65e3d824f0666b8da956e0c9f9755ebda773\n"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: ms01-data, namespace: vq360}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ms01-inspection, namespace: vq360}
+spec:
+  selector: {app: ms01}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ms01, namespace: vq360}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: ms01}}
+  template:
+    metadata: {labels: {app: ms01, tier: app}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10011
+        runAsGroup: 10011
+        fsGroup: 10011
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: inspections
+          image: vq360-ms01:net11
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "ms01_inspection.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--no-proxy-headers", "--limit-concurrency", "32"]
+          env:
+            - {name: MS01_ISSUER, value: "http://127.0.0.1:9234"}
+            - {name: MS01_QUALIFICATION, value: "false"}
+          ports: [{name: http, containerPort: 8000}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "2", memory: 512Mi}
+          startupProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 3
+            failureThreshold: 40
+          readinessProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health/live, port: http}
+            periodSeconds: 15
+            failureThreshold: 4
+          volumeMounts:
+            - {name: data, mountPath: /inspections}
+            - {name: excluded, mountPath: /run/excluded, readOnly: true}
+            - {name: authority, mountPath: /run/workflow, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: ms01-data}
+        - name: excluded
+          configMap: {name: ms01-excluded}
+        - name: authority
+          projected:
+            defaultMode: 0440
+            sources:
+              - secret: {name: ms07-session-tls, items: [{key: ca.pem, path: ca.pem}]}
+              - secret:
+                  name: ms07-service-credentials
+                  items:
+                    - {key: svc-ms01-models, path: svc-ms01-models}
+                    - {key: svc-ms01-vision, path: svc-ms01-vision}
+                    - {key: svc-ms01-workflow, path: svc-ms01-workflow}
+        - {name: tmp, emptyDir: {sizeLimit: 32Mi}}

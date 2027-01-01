@@ -1,0 +1,24 @@
+{
+ "made_at": "2026-12-27T16:27:53+00:00",
+ "reference_dev": {
+  "recall": 0.5573770491803278,
+  "auroc": 0.8641686182669789,
+  "fpr": 0.0
+ },
+ "ranking": [
+  {
+   "experiment": "E2a",
+   "dev_recall": 0.9344262295081968,
+   "dev_auroc": 0.985167837626854,
+   "p95_ms": 376.5
+  },
+  {
+   "experiment": "E5",
+   "dev_recall": 0.9344262295081968,
+   "dev_auroc": 0.985167837626854,
+   "p95_ms": 1221.2
+  }
+ ],
+ "candidate": "E2a",
+ "decision": "E2a selected for the single confirm look"
+}

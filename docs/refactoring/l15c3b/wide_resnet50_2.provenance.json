@@ -1,0 +1,8 @@
+{
+ "url": "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth",
+ "final_url": "https://download-r2.pytorch.org/models/wide_resnet50_2-95faca4d.pth",
+ "bytes": 138223492,
+ "sha256": "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8",
+ "filename_hash_prefix_ok": true,
+ "downloaded_utc": "2026-12-26T23:36:55+00:00"
+}

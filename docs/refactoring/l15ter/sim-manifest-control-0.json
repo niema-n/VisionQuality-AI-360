@@ -1,0 +1,16 @@
+{
+ "origin": "synthetic",
+ "real_data_used": false,
+ "simulator_version": "l15ter-sim-1",
+ "dataset": "control-0",
+ "seed": 20260202,
+ "days": 270,
+ "events": 86263,
+ "scenario_events": [],
+ "files": {
+  "events.parquet": "ec82abaf270f641a274d96a1765f282324d4821d5b7efd61609dd2c7e6f34168",
+  "truth.parquet": "5bb9868dc4d2068d33c1241df16cafe6b41bfb2c14e4f20c3da945511f6feb92"
+ },
+ "scenarios_sha256": "6accb8260cd0bd4b51de967d7fb78e1445ac9eb511d3d49f9ffe3e0063fb819f",
+ "note": "SYNTHETIC: tests the pipeline and the protocol; says nothing about real performance. Latent truth is in truth.parquet only."
+}

@@ -1,0 +1,21 @@
+{
+  "dataset_name": "mvtec_ad",
+  "product_category": "screw",
+  "mask_suffix": "_mask",
+  "expected_counts": {
+    "train/good": 320,
+    "test/good": 41,
+    "test/manipulated_front": 24,
+    "test/scratch_head": 24,
+    "test/scratch_neck": 25,
+    "test/thread_side": 23,
+    "test/thread_top": 23,
+    "ground_truth": 119
+  },
+  "previously_seen_demo": [],
+  "license_files": ["license.txt"],
+  "license_required": true,
+  "allowed_splits": ["train", "test"],
+  "allowed_defect_types": ["good", "manipulated_front", "scratch_head", "scratch_neck", "thread_side", "thread_top"],
+  "allowed_train_defect_types": ["good"]
+}

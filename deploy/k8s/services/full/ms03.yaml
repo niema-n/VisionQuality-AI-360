@@ -1,0 +1,114 @@
+# MS03 data engineering (FULL profile, NOT qualified in Kubernetes): PostgreSQL and the API. MinIO, the migration and
+# bucket Jobs, the optional publisher and the DVC tool are in ms03-storage.yaml (DEP.3B.1); the first real start is DEP.3B.2.
+apiVersion: v1
+kind: Service
+metadata: {name: ms03-db, namespace: vq360, labels: {app: ms03-db}}
+spec:
+  clusterIP: None
+  selector: {app: ms03-db}
+  ports: [{name: pg, port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: ms03-db, namespace: vq360}
+spec:
+  serviceName: ms03-db
+  replicas: 1
+  selector: {matchLabels: {app: ms03-db}}
+  template:
+    metadata: {labels: {app: ms03-db, tier: database}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: postgres
+          image: postgres:17-bookworm
+          args: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=24"]
+          env:
+            - {name: POSTGRES_USER, value: postgres}
+            - {name: POSTGRES_PASSWORD_FILE, value: /run/secrets/db-admin-password}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          ports: [{name: pg, containerPort: 5432}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources: {requests: {cpu: 100m, memory: 160Mi}, limits: {cpu: "1", memory: 384Mi}}
+          readinessProbe: {exec: {command: [pg_isready, -q, -h, 127.0.0.1]}, periodSeconds: 5, initialDelaySeconds: 10}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: initdb, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+            - {name: run, mountPath: /var/run/postgresql}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: secrets
+          secret: {secretName: ms03-secrets}
+        - name: initdb
+          configMap: {name: ms03-initdb, defaultMode: 0555}
+        - {name: run, emptyDir: {}}
+        - {name: tmp, emptyDir: {}}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ms03-catalogue, namespace: vq360}
+spec:
+  selector: {app: ms03-api}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ms03-api, namespace: vq360}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: ms03-api}}
+  template:
+    metadata: {labels: {app: ms03-api, tier: app}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: visionquality360-data-engineering:net11
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "ms03_data_engineering.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+          env:
+            - {name: MS03_DB_HOST, value: ms03-db}
+            - {name: MS03_JWKS_URL, value: "http://ms07-auth:8000/.well-known/jwks.json"}
+            - {name: MS03_JWT_ISSUER, value: "http://127.0.0.1:9234"}
+            - {name: MS03_CONFIG_DIR, value: /app/config}
+            - {name: MS03_DATASETS_ROOT, value: /data/datasets}
+            - {name: MS03_REPORTS_ROOT, value: /data/reports}
+          ports: [{name: http, containerPort: 8000}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources: {requests: {cpu: 100m, memory: 192Mi}, limits: {cpu: "2", memory: 768Mi}}
+          readinessProbe: {httpGet: {path: /health/ready, port: http}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /health/live, port: http}, periodSeconds: 15, failureThreshold: 4}
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tracked, mountPath: /data/datasets, subPath: datasets, readOnly: true}
+            - {name: tracked, mountPath: /app/config, subPath: config, readOnly: true}
+            - {name: tracked, mountPath: /data/reports, subPath: reports, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: secrets
+          secret: {secretName: ms03-secrets}
+        - {name: tracked, persistentVolumeClaim: {claimName: ms03-data, readOnly: true}}
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}

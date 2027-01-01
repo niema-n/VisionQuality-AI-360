@@ -1,0 +1,19 @@
+services:
+  mlflow:
+    ports: !override
+      - "127.0.0.1:${MS04_TRACKING_PORT:-5505}:5000"
+    networks: !override [default, l15c-services]
+networks:
+  default:
+    name: ${MS04_TRACKING_NETWORK:-vq360-l15c-ms04-tracking}
+    ipam: {config: [{subnet: "${L15C_SUBNET_BASE:-10.239.42}.176/28"}]}
+  l15c-services:
+    external: true
+    name: vq360-l15c-services
+volumes:
+  tracking:
+    external: true
+    name: vq360-l15c-bundle-ms04_tracking
+  artifacts:
+    external: true
+    name: vq360-l15c-bundle-ms04_artifacts

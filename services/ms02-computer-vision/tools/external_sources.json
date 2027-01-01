@@ -1,0 +1,207 @@
+{
+  "canonical_classes": [
+    "Bolt",
+    "Nut",
+    "Screw",
+    "Washer"
+  ],
+  "sources": {
+    "mvtec_screws": {
+      "name": "MVTec Screws",
+      "tier": "A-research-only",
+      "license": "CC BY-NC-SA 4.0",
+      "commercial_use": false,
+      "page": "https://www.mvtec.com/company/research/datasets/mvtec-screws",
+      "download": "https://mvtec-datasets.com/datasets/mvtec_screws/v1.1/mvtec_screws_v1.1.tar.gz",
+      "expected": {
+        "size_bytes": 1361650265,
+        "sha256": "cfcdfb0e571ce6079e0c05d060cfb86d6e10563a50ee7aa289a9dd8aa8895add",
+        "images": 384,
+        "boxes": 4427,
+        "image_size": [
+          1920,
+          1440
+        ],
+        "categories": 13
+      },
+      "citation": "Ulrich, Follmann, Neudeck: A comparison of shape-based matching with deep-learning-based object detection, Technisches Messen, 2019, DOI 10.1515/teme-2019-0076",
+      "format": "coco_obb",
+      "class_mapping": {
+        "type_001": "Screw",
+        "type_002": "Screw",
+        "type_003": "Screw",
+        "type_004": "Screw",
+        "type_005": "Screw",
+        "type_006": "Screw",
+        "type_007": "Nut",
+        "type_008": "Screw",
+        "type_009": "Nut",
+        "type_010": "Nut",
+        "type_011": "Nut",
+        "type_012": "Screw",
+        "type_013": "Screw"
+      },
+      "mapping_status": "verified visually on v1.1 (6 instances per type, then 18 more of type_008) on 2026-12-21/22; v1.1 renamed the categories to type_001..type_013",
+      "notes": "No washer and no unambiguous bolt. Boxes are oriented (row, col, width, height, phi radians, counter-clockwise from the column axis); axis-aligned boxes around rotated parts are looser. ShareAlike: derived datasets stay CC BY-NC-SA 4.0.",
+      "version": "1.1 (January 2026)",
+      "taxonomy_notes": {
+        "type_001..006": "wood / chipboard screws with countersunk drive heads and pointed tips (brass, grey, stainless, black oxide)",
+        "type_007,009,010,011": "hexagon nuts of four sizes or finishes",
+        "type_008": "DECIDED Screw (2026-12-22), after visual check of 18 instances: black flanged button head with a hexagon-socket recess, fully threaded shank, blunt end, never paired with a nut; ISO 7380-2 hexagon socket button head screw with collar. The older README name 'bolt' is not followed: thread length is not the criterion, head and drive are",
+        "type_012,013": "small pan-head machine screws (slotted or Phillips)",
+        "bolt": "no hexagon-head bolt, no carriage bolt and no washer exists in this dataset"
+      },
+      "intended_use": "academic non-commercial research (decision recorded 2026-12-22)",
+      "decision": {
+        "status": "GO_ACADEMIC",
+        "scope": "train only; academic non-commercial; Nut and Screw only",
+        "date": "2026-12-22"
+      }
+    },
+    "mendeley_bolts": {
+      "name": "Mendeley kg6gc5sx7y, bolts in steel connections (BEAM_BOLT_ARTICLE v4)",
+      "tier": "A-academic",
+      "license": "CC BY 4.0",
+      "commercial_use": true,
+      "page": "https://data.mendeley.com/datasets/kg6gc5sx7y/1",
+      "download": "manual download in a browser (Cloudflare); archive exported from Roboflow Universe (ricardo-carvalho-z4xpd/beam_bolt_article v4)",
+      "expected": {
+        "size_bytes": 35172022,
+        "sha256": "c267fca27282b353536b98e967ef5fa46eec752b7a530ce2fb97aff1b12a03e3",
+        "images": 778,
+        "boxes": 1776
+      },
+      "citation": "Correia, R.; Carvalho, R. Annotated Image Dataset for Vision-Based Bolt Detection in Steel Connections for Robotic Deconstruction. Mendeley Data, V1, 2026. DOI 10.17632/kg6gc5sx7y.1",
+      "format": "yolo",
+      "class_mapping": {
+        "bolt": "Bolt"
+      },
+      "mapping_status": "verified 2026-12-22: data.yaml names ['Bolt'] only; 24 boxes viewed: hexagon-head bolts, product photos and small bolt heads in a steel beam connection",
+      "notes": "Roboflow v4: 640x640 letterbox, train holds 3 augmented copies (flip, 90 degree turn) of each source photo, valid and test are not augmented. 99 label rows are polygons (box derived as their enclosing rectangle). Boxes are often very small (bolt head in a connection).",
+      "decision": {
+        "status": "GO",
+        "scope": "train only, group copies of one source photo; the only verified Bolt source",
+        "date": "2026-12-22"
+      }
+    },
+    "zenodo_mechanical_parts": {
+      "name": "Zenodo 7504801, Mechanical Parts Dataset 2022",
+      "tier": "B-scraped",
+      "license": "CC BY-NC-SA 4.0 (stated in every _annotations.coco.json; the record text says CC BY 4.0, the stricter applies); images scraped from internet shops and platforms",
+      "commercial_use": false,
+      "page": "https://doi.org/10.5281/zenodo.7504801",
+      "download": "https://zenodo.org/records/7504801 (file Mechanical Parts_coco_json.rar, manual download)",
+      "expected": {
+        "size_bytes": 92749519,
+        "sha256": "60c79280287826d90587b81bda50f694a50878a51aa4466246b45edd9ecf5482",
+        "images": 2250,
+        "boxes": 10599
+      },
+      "citation": "Cakir, M. M. Mechanical Parts Dataset 2022. Zenodo, 2022. DOI 10.5281/zenodo.7504801",
+      "format": "coco_splits",
+      "class_mapping": {
+        "bolt": "AMBIGUOUS",
+        "nut": "Nut",
+        "bearing": null,
+        "gear": null
+      },
+      "exclude_images_with_classes": [
+        "bearing",
+        "gear"
+      ],
+      "mapping_status": "verified 2026-12-22 from the COCO files: categories Bearing, Bolt, Gear, Nut (id 0 is an empty duplicate 'Bearing'). 'Bolt' contains socket-head cap, button-head, countersunk and machine screws that the project decision list calls Screw: AMBIGUOUS",
+      "notes": "Roboflow export, 640x640, train holds augmented copies. Photos of piles show many nuts with a single box (missing annotations); no washer class, washers appear unlabelled. Product photos with seller watermarks (rights chain unclear).",
+      "decision": {
+        "status": "NO_GO",
+        "scope": "rights chain unclear and non-commercial share-alike, bolt class contradicts the taxonomy, missing nut boxes. Kept only for a human review in CVAT",
+        "date": "2026-12-22"
+      }
+    },
+    "roboflow_fastener_object_detection": {
+      "name": "Roboflow Universe, Fastener Object Detection (automated-disassembly)",
+      "tier": "B-community",
+      "license": "CC BY 4.0 (README.dataset.txt and data.yaml of the export); uploader-declared, images look scraped from shops",
+      "commercial_use": null,
+      "page": "https://universe.roboflow.com/automated-disassembly/fastener-object-detection",
+      "download": "manual download in a browser (Roboflow Universe, automated-disassembly/fastener-object-detection v1)",
+      "expected": {
+        "size_bytes": 122678332,
+        "sha256": "7da90044c03814654c77caecc225d9f2882400845e9dcf0b28e3caa2f2118e81",
+        "images": 1901
+      },
+      "citation": "to be copied from the Roboflow page after login",
+      "format": "yolo",
+      "class_mapping": {
+        "hex-bolt": "Bolt",
+        "combo-screw": "Screw",
+        "flat-screw": "Screw",
+        "hex-screw": "Screw",
+        "phillips-screw": "Screw",
+        "square-screw": "Screw",
+        "undefined": "AMBIGUOUS"
+      },
+      "mapping_status": "verified 2026-12-22: names are combo-screw, flat-screw, hex-bolt, hex-screw, phillips-screw, square-screw, undefined; there is NO hex-nut and NO hex-washer class in this export. 'undefined' (1,352 of 1,505 boxes) holds screws, bolt heads, nuts and screw heads at random: AMBIGUOUS, images that contain one are quarantined",
+      "notes": "640x640 stretched (aspect ratio distorted), shop and stock photos, no augmentation, some watermarked.",
+      "decision": {
+        "status": "NO_GO",
+        "scope": "not mergeable: 90 % of boxes are class 'undefined'. Kept only for a human relabelling review in CVAT",
+        "date": "2026-12-22"
+      }
+    },
+    "roboflow_mechanical_fasteners": {
+      "name": "Roboflow Universe, mechanical fasteners (capstone)",
+      "tier": "B-community",
+      "license": "CC BY 4.0 (README.dataset.txt and data.yaml of the export); uploader-declared, image rights not verifiable",
+      "commercial_use": null,
+      "page": "https://universe.roboflow.com/capstone-19miv/mechanical-fasteners",
+      "download": "manual download in a browser (Roboflow Universe, capstone-19miv/mechanical-fasteners v4)",
+      "expected": {
+        "size_bytes": 32937958,
+        "sha256": "ae94ea8d6a99ef13f9f1e1bf3676fa2205326f57daf9a4ef554c50421b2da737",
+        "images": 2153,
+        "boxes": 2153
+      },
+      "citation": "to be copied from the Roboflow page after login",
+      "format": "yolo",
+      "class_mapping": {
+        "screw": "Screw",
+        "bolt": "Bolt",
+        "nut": "Nut",
+        "washer": "Washer"
+      },
+      "mapping_status": "verified 2026-12-22: data.yaml names ['bolt','nut','screw','washer']; 24 boxes of each class viewed Rule 3 v2 adopted 2026-12-22: consistent on the 60 + 60 boxes viewed; independent sample pending.",
+      "notes": "Own camera photos of ONE part on white paper (file names photo_N_date), 360 px, train holds 3 augmented copies (flip, +-15 degree rotation, brightness). bolt is a short hex-head bolt and screw a long thin threaded part: the contributor's bolt/screw cut follows head type (plain hexagon head = bolt, countersunk head = screw), which is the adopted rule 3 v2 (2026-12-22; under v1 it conflicted). Only verified Washer source.",
+      "decision": {
+        "status": "GO_CONDITIONAL",
+        "scope": "train only; Washer and Nut coverage; low weight; Bolt/Screw labels follow the contributor's taxonomy and need the spot check named in the conditions",
+        "date": "2026-12-22"
+      }
+    },
+    "arg_fixings_3": {
+      "name": "Roboflow Universe, ARG_FIXINGS_3 v4 (workspace bolts), immutable local archive",
+      "tier": "B-community",
+      "license": "CC BY 4.0 (README.dataset.txt and data.yaml of the export); uploader-declared, image rights not verifiable",
+      "commercial_use": null,
+      "page": "https://universe.roboflow.com/bolts/arg_fixings_3/dataset/4",
+      "download": "manual download (Downloads/ARG_FIXINGS_3.v4i.yolov8.zip); the unauthenticated export returned HTTP 403 on 2026-12-20",
+      "expected": {
+        "images": 274
+      },
+      "citation": "to be copied from the Roboflow page",
+      "format": "yolo",
+      "class_mapping": {
+        "bolt": "Bolt",
+        "nut": "Nut",
+        "screw": "Screw",
+        "washer": "Washer"
+      },
+      "mapping_status": "names ['Bolt','Nut','Screw','Washer'] read from data.yaml",
+      "notes": "HOLD, not lifted: assessed read-only by harmonize_source.py on 2026-12-22 to give the rehabilitation dossier its numbers. Nothing is merged, partitioned or exported from it.",
+      "decision": {
+        "status": "HOLD",
+        "scope": "legal HOLD and scientific NO-GO unchanged; assessment only",
+        "date": "2026-12-22"
+      }
+    }
+  }
+}

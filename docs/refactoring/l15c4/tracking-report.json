@@ -1,0 +1,376 @@
+{
+  "simulation": true,
+  "physical_camera": false,
+  "images_saved": false,
+  "url": "https://127.0.0.1:9643/",
+  "pack_frames": 100,
+  "source_fps": 8,
+  "tls_note": "Chrome ran with --ignore-certificate-errors (strict CA trust is deferred to DEP.3)",
+  "classic_live": {
+    "ws": [
+      "wss://127.0.0.1:9643/ms02/v1/live"
+    ],
+    "statuses": [
+      "ready",
+      "unknown"
+    ],
+    "tracking_panel_visible": false
+  },
+  "tracking_notice": "EXP\u00c9RIMENTAL \u2014 suivi de pi\u00e8ces non qualifi\u00e9. Un identifiant suivi n\u2019est pas une pi\u00e8ce conforme : le suivi ne dit rien de la conformit\u00e9, et les mod\u00e8les d\u2019anomalie non qualifi\u00e9s s\u2019abstiennent. Le comptage est celui des pistes uniques, pas des pi\u00e8ces physiques (une pi\u00e8ce qui ressort puis revient re\u00e7oit un nouvel identifiant).",
+  "simulation_notice": "SIMULATION\nSIMULATION \u2014 images locales rejou\u00e9es comme un flux vid\u00e9o. Ce n\u2019est pas une validation physique : aucune cam\u00e9ra, aucun convoyeur ni aucune pi\u00e8ce r\u00e9elle.",
+  "after_stop": {
+    "overlay_gone": true,
+    "tracking_result_gone": true
+  },
+  "ws_opened": [
+    "wss://127.0.0.1:9643/ms02/v1/live/tracking"
+  ],
+  "handshake": [
+    {
+      "source": "simulation",
+      "has_token": true,
+      "keys": [
+        "source",
+        "token"
+      ]
+    }
+  ],
+  "tracking_replies": 25,
+  "other_statuses": [
+    "ready"
+  ],
+  "errors": [],
+  "seconds": 9.68,
+  "fps_received": 2.48,
+  "round_trip_ms": {
+    "p50": 145,
+    "p95": 338,
+    "max": 364
+  },
+  "server_total_ms_median": 118.9,
+  "server_detect_ms_median": 102.0,
+  "single_session": true,
+  "conformity_ever_claimed": false,
+  "scope_values": [
+    "experimental_not_qualified"
+  ],
+  "unique_tracks_final": 5,
+  "distinct_ids_seen": 5,
+  "ids_seen": [
+    10,
+    15,
+    18,
+    19,
+    24
+  ],
+  "ids_monotonic_unique": true,
+  "outcomes_seen": [
+    "abstained"
+  ],
+  "route_reasons_seen": [
+    "crop_too_small",
+    "part_identity_unconfirmed"
+  ],
+  "timeline": [
+    {
+      "frame": 1,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 2,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 3,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 4,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 5,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 6,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 7,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 8,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 9,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 10,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 11,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 12,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 13,
+      "unique": 1,
+      "ids": [
+        10
+      ],
+      "states": [
+        "visible"
+      ]
+    },
+    {
+      "frame": 14,
+      "unique": 1,
+      "ids": [
+        10
+      ],
+      "states": [
+        "visible"
+      ]
+    },
+    {
+      "frame": 15,
+      "unique": 2,
+      "ids": [
+        10,
+        15
+      ],
+      "states": [
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 16,
+      "unique": 4,
+      "ids": [
+        10,
+        15,
+        18,
+        19
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 17,
+      "unique": 4,
+      "ids": [
+        10,
+        15,
+        18,
+        19
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 18,
+      "unique": 4,
+      "ids": [
+        10,
+        15,
+        18,
+        19
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 19,
+      "unique": 4,
+      "ids": [
+        10,
+        15,
+        18,
+        19
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 20,
+      "unique": 5,
+      "ids": [
+        10,
+        15,
+        18,
+        19,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 21,
+      "unique": 5,
+      "ids": [
+        10,
+        15,
+        18,
+        19,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 22,
+      "unique": 5,
+      "ids": [
+        10,
+        15,
+        18,
+        19,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 23,
+      "unique": 5,
+      "ids": [
+        10,
+        15,
+        18,
+        19,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 24,
+      "unique": 5,
+      "ids": [
+        10,
+        15,
+        18,
+        19,
+        24
+      ],
+      "states": [
+        "occluded_predicted",
+        "visible",
+        "visible",
+        "visible",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 25,
+      "unique": 5,
+      "ids": [
+        10,
+        15,
+        18,
+        19,
+        24
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible",
+        "visible",
+        "occluded_predicted"
+      ]
+    }
+  ],
+  "pack_duration_s": 12.5,
+  "within_first_pass": true,
+  "ui": {
+    "tracks_visible": "2",
+    "tracks_unique": "5",
+    "fps_received": "2.4",
+    "dropped": "0",
+    "counts_line": "Vis : 5"
+  },
+  "ui_rows": 5,
+  "ui_row_sample": [
+    "#10\tVis\t80 %\tmasqu\u00e9e (position pr\u00e9dite)\tabstention \u2014 pi\u00e8ce trop petite",
+    "#15\tVis\t74 %\tmasqu\u00e9e (position pr\u00e9dite)\tabstention \u2014 pi\u00e8ce trop petite",
+    "#18\tVis\t82 %\tvisible\tabstention \u2014 identit\u00e9 de la pi\u00e8ce non confirm\u00e9e"
+  ],
+  "ui_overlay_box_ids": [
+    "10",
+    "15",
+    "18",
+    "19",
+    "24"
+  ],
+  "ui_text_mentions_conforme_positively": false,
+  "ui_every_row_abstains_or_flags": true
+}

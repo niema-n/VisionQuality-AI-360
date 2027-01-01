@@ -1,0 +1,15 @@
+{
+  "01-connexion": true,
+  "02-dashboard": true,
+  "03-catalogue": true,
+  "04-data-studio": true,
+  "05-ml-registry": true,
+  "06-image-unknown": true,
+  "07-image-heatmap-masque": true,
+  "09-quality-simulation": true,
+  "10-websocket-video": true,
+  "11-assistant-citations": true,
+  "12-administration": true,
+  "13-dashboard-mobile": true,
+  "exit": 0
+}

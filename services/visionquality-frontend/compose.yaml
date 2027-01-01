@@ -1,0 +1,76 @@
+name: vq360-frontend
+services:
+  frontend:
+    image: vq360-frontend:l15
+    build: .
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cpus: 1
+    mem_limit: 64m
+    pids_limit: 32
+    environment:
+      VQ_IMAGE_MAX_MIB: ${VQ_IMAGE_MAX_MIB:-8}
+      VQ_IMAGE_MAX_DIMENSION: ${VQ_IMAGE_MAX_DIMENSION:-4096}
+      VQ_IMAGE_MAX_PIXELS: ${VQ_IMAGE_MAX_PIXELS:-4194304}
+      VQ_LIVE_INTERVAL_MS: ${VQ_LIVE_INTERVAL_MS:-200}
+      VQ_LIVE_MAX_WIDTH: ${VQ_LIVE_MAX_WIDTH:-640}
+    networks:
+      auth:
+        aliases: [visionquality-frontend]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  studio:
+    image: vq360-studio-workbench:l15
+    build:
+      context: ./workbench
+      additional_contexts:
+        data-tools: ../ms03-data-engineering/tools
+        registry-tools: ../ms04-ml-lifecycle/tools
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=128m,mode=1777", "/var/tmp:size=64m,mode=1777"]
+    cpus: 3
+    mem_limit: 3g
+    pids_limit: 128
+    environment:
+      STUDIO_ISSUER: ${STUDIO_ISSUER:-http://127.0.0.1:8124}
+      HOME: /tmp
+      USER: studio
+      LOGNAME: studio
+      DVC_NO_ANALYTICS: "true"
+      STUDIO_MAX_ZIP_MIB: ${STUDIO_MAX_ZIP_MIB:-7}
+      STUDIO_MAX_FILES: ${STUDIO_MAX_FILES:-120}
+      STUDIO_MAX_IMAGE_MIB: ${STUDIO_MAX_IMAGE_MIB:-8}
+      STUDIO_MAX_TOTAL_MIB: ${STUDIO_MAX_TOTAL_MIB:-72}
+    volumes:
+      - studio:/work/state
+      - governance:/governance
+      - "${VQ360_EXCLUDED_HASHES:-../../evidence/ms01-l11/excluded-sha256.txt}:/run/qualification/exclusions:ro"
+      - "${VQ360_BACKBONE:-../../evidence/ms04-l07/weights/resnet18-f37072fd.pth}:/run/qualification/backbone:ro"
+    networks:
+      auth:
+        aliases: [visionquality-studio]
+      tracking: {}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+networks:
+  auth:
+    external: true
+    name: ${VQ360_AUTH_NETWORK:-vq360-l11-auth}
+  tracking:
+    external: true
+    name: vq360-ms04-tracking_default
+volumes:
+  studio: {}
+  governance:
+    external: true
+    name: vq360-ms04-l11-qa_governance

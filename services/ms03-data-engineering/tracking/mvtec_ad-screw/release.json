@@ -1,0 +1,20 @@
+{
+  "dataset_id": "mvtec_ad-screw",
+  "license": "CC BY-NC-SA 4.0",
+  "dvc": "3.67.1",
+  "versions": {
+    "bronze": "672ffed0314dc69d7f9280ba6b1689cb6d6a744d5b4530ffc51708487813d2e5",
+    "silver": "672ffed0314dc69d7f9280ba6b1689cb6d6a744d5b4530ffc51708487813d2e5",
+    "gold": "5bc7f382713dfd14df536bd6eabdf09a67215f8d85bb04d4d988a22ab56280d8"
+  },
+  "sha256": {
+    "source_inventory": "34bfed9c4007e2e0f039aaf543c2cc0b218db412a58f90ccf9aa4124cc715e1b",
+    "bronze_silver_checksums": "1f4313cf8d0d1a66ae81dec460976318554c47727841da8b0f4eed6d584e91e9",
+    "gold_checksums": "ac8e36b62629a9a28a99c793c6566cb0602fc9efde321b022694ab468ae784bc"
+  },
+  "pointers": {
+    "source": "f6564560d68a345b13c6d5e8091af727.dir",
+    "bronze-silver": "201e67617de89ab6e63995a8d9a4b526.dir",
+    "gold": "d339aa15718f36b1716b282cba60d25e.dir"
+  }
+}

@@ -1,0 +1,67 @@
+{
+ "run1": "succeeded",
+ "run2": "succeeded",
+ "after_run1": {
+  "simulation": [
+   61,
+   8
+  ],
+  "physical_unverified": [
+   4,
+   2
+  ]
+ },
+ "after_run2": {
+  "simulation": [
+   61,
+   8
+  ],
+  "physical_unverified": [
+   4,
+   2
+  ]
+ },
+ "idempotent": true,
+ "cursors": {
+  "simulation": {
+   "after_time": "2026-12-27T20:47:03.319616+00:00",
+   "after_id": "4acc8a77226b730d",
+   "after_seq": 3
+  },
+  "physical_unverified": {
+   "after_time": "2026-12-27T20:47:03.173181+00:00",
+   "after_id": "6794db387513feea",
+   "after_seq": 2
+  }
+ },
+ "separation": {
+  "simulation": [
+   "abstention",
+   "enter",
+   "exit",
+   "line_crossing"
+  ],
+  "physical_unverified": [
+   "abstention",
+   "enter"
+  ]
+ },
+ "note": "Experimental tracking events; simulation and physical_unverified are kept apart; no conformity is derived from them.",
+ "video_in_run_summary": {
+  "fetched": {
+   "simulation": 0,
+   "physical_unverified": 0
+  },
+  "failed": {}
+ },
+ "counts": {
+  "simulation": [
+   61,
+   8
+  ],
+  "physical_unverified": [
+   4,
+   2
+  ]
+ }
+}

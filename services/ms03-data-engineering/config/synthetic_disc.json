@@ -1,0 +1,27 @@
+{
+  "dataset_name": "vq360_synthetic",
+  "product_category": "disc",
+  "mask_suffix": "_mask",
+  "expected_counts": {
+    "train/good": 40,
+    "test/good": 10,
+    "test/scratch": 10,
+    "ground_truth": 10
+  },
+  "previously_seen_demo": [],
+  "license_files": [
+    "license.txt"
+  ],
+  "license_required": true,
+  "allowed_splits": [
+    "train",
+    "test"
+  ],
+  "allowed_defect_types": [
+    "good",
+    "scratch"
+  ],
+  "allowed_train_defect_types": [
+    "good"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+ "audit_event_types": [
+  null
+ ],
+ "audit_leaks_secret": false,
+ "cache_control": null,
+ "create_denied_to_operator": 403,
+ "create_out_of_grant_status": 403,
+ "create_requires_admin": 401,
+ "create_response_fields": [
+  "account_id",
+  "created_at",
+  "expires_at",
+  "id",
+  "last_used_at",
+  "prefix",
+  "revoked_at",
+  "rotated_from",
+  "scopes"
+ ],
+ "create_status": 201,
+ "exchange_after_revocation": 401,
+ "exchange_all_revoked": [
+  401,
+  401
+ ],
+ "exchange_bad_key": 401,
+ "exchange_claims": {
+  "aud": "vq360-ms02",
+  "has_sid": false,
+  "keys": [
+   "access_token",
+   "expires_in",
+   "token_type"
+  ],
+  "scope_or_permissions": [
+   "inspections:create"
+  ],
+  "ttl_s": 300
+ },
+ "exchange_malformed": 422,
+ "exchange_status": 200,
+ "issued_jwt_after_expiry": 401,
+ "issued_jwt_remaining_s": 293.4,
+ "issued_jwt_right_after_revocation": 200,
+ "jwt_on_ms07_admin": 401,
+ "jwt_on_other_service_models": 404,
+ "list_exposes_secret": false,
+ "new_key": 200,
+ "old_key_during_grace": 200,
+ "predict_decision": "experimental_no_anomaly",
+ "predict_status": 200,
+ "rate_limit": {
+  "first_429_at": 60,
+  "ok_before_429": 59,
+  "retry_after": null
+ },
+ "residual_validity_confirmed_s": 296.5,
+ "revoke_status": 204,
+ "revoke_twice": 204,
+ "rotate_status": 200,
+ "rotated_with_zero_grace_old_key": 401,
+ "third_key": 200
+}

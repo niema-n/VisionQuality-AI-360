@@ -1,0 +1,46 @@
+{
+ "origin": "synthetic",
+ "real_data_used": false,
+ "simulator_version": "l15ter-sim-1",
+ "dataset": "stress-B",
+ "seed": 20260303,
+ "days": 270,
+ "events": 52931,
+ "scenario_events": [
+  {
+   "type": "gradual_degradation",
+   "product": "bottle",
+   "start_day": 40,
+   "duration_days": 20,
+   "magnitude": 0.12
+  },
+  {
+   "type": "nuisance_drift",
+   "product": "metal_nut",
+   "start_day": 90,
+   "duration_days": 15,
+   "magnitude": 1.6
+  },
+  {
+   "type": "step_degradation",
+   "product": "metal_nut",
+   "start_day": 140,
+   "duration_days": 10,
+   "magnitude": 0.14
+  },
+  {
+   "type": "intermittent",
+   "product": "bottle",
+   "start_day": 190,
+   "duration_days": 40,
+   "magnitude": 0.12,
+   "episodes": 5
+  }
+ ],
+ "files": {
+  "events.parquet": "6e81885b9259b47c5dd89df60714b3af7ac14f995047ce765358022c2a38a934",
+  "truth.parquet": "4ec18463ec905f6313baceb3ea8e3bab544b4d7cf6f23d38c20dcb3796e9adaa"
+ },
+ "scenarios_sha256": "6accb8260cd0bd4b51de967d7fb78e1445ac9eb511d3d49f9ffe3e0063fb819f",
+ "note": "SYNTHETIC: tests the pipeline and the protocol; says nothing about real performance. Latent truth is in truth.parquet only."
+}

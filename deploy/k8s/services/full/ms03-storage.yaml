@@ -1,0 +1,211 @@
+# MS03 object storage and publication path (FULL profile). Translated from services/ms03-data-engineering/compose.persistence.yaml
+# (MinIO, bucket initialisation, schema migration, the optional HTTPS publisher, the DVC tool). Schema-validated only:
+# NOT started, NOT qualified in Kubernetes (DEP.3B.2). Images are the local ones of the Docker stack, loaded into kind.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: ms03-initdb, namespace: vq360}
+data:
+  10-ms03.sh: |
+    #!/bin/sh
+    # Same script as services/ms03-data-engineering/docker/init-postgres.sh (run once when the volume is initialised).
+    export MS03_INIT_PASSWORD
+    MS03_INIT_PASSWORD="$(cat /run/secrets/db-password)"
+    psql --quiet --no-psqlrc --username "$POSTGRES_USER" --dbname postgres --set ON_ERROR_STOP=1 <<'SQL'
+    \set VERBOSITY terse
+    \getenv app_password MS03_INIT_PASSWORD
+    CREATE ROLE ms03 LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+    \unset app_password
+    CREATE DATABASE ms03 OWNER ms03;
+    REVOKE CONNECT ON DATABASE ms03 FROM PUBLIC;
+    SQL
+    unset MS03_INIT_PASSWORD
+---
+apiVersion: v1
+kind: Service
+metadata: {name: object-storage, namespace: vq360, labels: {app: ms03-minio}}
+spec:
+  clusterIP: None
+  selector: {app: ms03-minio}
+  ports: [{name: s3, port: 9000}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: ms03-minio, namespace: vq360}
+spec:
+  serviceName: object-storage
+  replicas: 1
+  selector: {matchLabels: {app: ms03-minio}}
+  template:
+    metadata: {labels: {app: ms03-minio, tier: storage}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: minio
+          image: vq360-ms03-minio:net11
+          imagePullPolicy: IfNotPresent
+          ports: [{name: s3, containerPort: 9000}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources: {requests: {cpu: 100m, memory: 192Mi}, limits: {cpu: "1", memory: 512Mi}}
+          readinessProbe: {httpGet: {path: /minio/health/ready, port: s3}, periodSeconds: 5, failureThreshold: 12}
+          livenessProbe: {httpGet: {path: /minio/health/live, port: s3}, periodSeconds: 15, failureThreshold: 4}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: secrets
+          secret: {secretName: ms03-secrets}
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 2Gi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: ms03-migrate, namespace: vq360}
+spec:
+  backoffLimit: 6
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata: {labels: {app: ms03-migrate, tier: job}}
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: migrate
+          image: visionquality360-data-engineering:net11
+          imagePullPolicy: IfNotPresent
+          command: ["ms03-persistence", "migrate"]
+          env: [{name: MS03_DB_HOST, value: ms03-db}]
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: "1", memory: 256Mi}}
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: secrets
+          secret: {secretName: ms03-secrets}
+        - {name: tmp, emptyDir: {sizeLimit: 32Mi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: ms03-object-init, namespace: vq360}
+spec:
+  backoffLimit: 6
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata: {labels: {app: ms03-object-init, tier: job}}
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: init
+          image: vq360-ms03-minio:net11
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "/opt/ms03/init.sh"]
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 500m, memory: 192Mi}}
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: secrets
+          secret: {secretName: ms03-secrets}
+        - {name: tmp, emptyDir: {sizeLimit: 32Mi}}
+---
+# Optional HTTPS publisher (Docker profile "publication"): kept at zero replicas until DEP.3B.2 qualifies it.
+apiVersion: v1
+kind: Service
+metadata: {name: ms03-publisher, namespace: vq360}
+spec:
+  selector: {app: ms03-publisher}
+  ports: [{name: https, port: 8443, targetPort: 8443}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ms03-publisher, namespace: vq360}
+spec:
+  replicas: 0
+  selector: {matchLabels: {app: ms03-publisher}}
+  template:
+    metadata: {labels: {app: ms03-publisher, tier: app}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: publisher
+          image: visionquality360-data-engineering:net11
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "ms03_data_engineering.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8443",
+                    "--ssl-certfile", "/run/tls/publisher.pem", "--ssl-keyfile", "/run/tls/publisher-key.pem",
+                    "--no-access-log", "--no-proxy-headers", "--limit-concurrency", "24"]
+          env:
+            - {name: MS03_DB_HOST, value: ms03-db}
+            - {name: MS03_JWT_ISSUER, value: "http://127.0.0.1:9234"}
+            - {name: MS03_AUTHORITY_ORIGIN, value: "https://ms07-authority:8443"}
+            - {name: MS03_CONFIG_DIR, value: /app/config}
+          ports: [{name: https, containerPort: 8443}]
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 100m, memory: 192Mi}, limits: {cpu: "2", memory: 768Mi}}
+          readinessProbe: {httpGet: {path: /health/ready, port: https, scheme: HTTPS}, periodSeconds: 10}
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tls, mountPath: /run/tls, readOnly: true}
+            - {name: tracked, mountPath: /data/datasets, subPath: datasets, readOnly: true}
+            - {name: tracked, mountPath: /app/config, subPath: config, readOnly: true}
+            - {name: tracked, mountPath: /data/reports, subPath: reports, readOnly: true}
+            - {name: tracked, mountPath: /data/silver, subPath: silver, readOnly: true}
+            - {name: tracked, mountPath: /data/gold, subPath: gold, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: tracked, persistentVolumeClaim: {claimName: ms03-data, readOnly: true}}
+        - name: secrets
+          secret: {secretName: ms03-secrets}
+        - name: tls
+          secret: {secretName: ms07-session-tls}
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
+---
+# DVC tool (Docker profile "jobs"): suspended Job template, the image is built from services/ms03-data-engineering/dvc-tool.
+apiVersion: batch/v1
+kind: Job
+metadata: {name: ms03-dvc, namespace: vq360}
+spec:
+  suspend: true
+  backoffLimit: 0
+  template:
+    metadata: {labels: {app: ms03-dvc, tier: job}}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: dvc
+          image: vq360-ms03-dvc:net12
+          imagePullPolicy: IfNotPresent
+          command: ["dvc", "--version"]
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: "1", memory: 384Mi}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {sizeLimit: 128Mi}}]
+---
+# Tracked data of the qualification dataset (synthetic-disc, CC0): datasets, audit reports, Silver and Gold releases.
+# Empty PVC filled by hand from datasets/ and evidence/ (DEP.3B.2B, deploy/k8s/scripts/load_artifacts.py); mounted read-only.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: ms03-data, namespace: vq360}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 256Mi}}

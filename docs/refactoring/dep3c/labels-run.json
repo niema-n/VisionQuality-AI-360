@@ -1,0 +1,300 @@
+{
+ "created": [
+  {
+   "product": "bottle",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "experimental_no_anomaly",
+   "above_threshold": false,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": "unresolved"
+  },
+  {
+   "product": "bottle",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "experimental_anomaly",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": "normal"
+  },
+  {
+   "product": "bottle",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "experimental_no_anomaly",
+   "above_threshold": false,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": "normal"
+  },
+  {
+   "product": "bottle",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "experimental_no_anomaly",
+   "above_threshold": false,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": "normal"
+  },
+  {
+   "product": "bottle",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "experimental_no_anomaly",
+   "above_threshold": false,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": "normal"
+  },
+  {
+   "product": "bottle",
+   "kind": "broken_large",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "experimental_anomaly",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": "defect"
+  },
+  {
+   "product": "bottle",
+   "kind": "broken_small",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "experimental_anomaly",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": "defect"
+  },
+  {
+   "product": "bottle",
+   "kind": "broken_large",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "experimental_anomaly",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": "defect"
+  },
+  {
+   "product": "bottle",
+   "kind": "broken_small",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "experimental_anomaly",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": null
+  },
+  {
+   "product": "bottle",
+   "kind": "broken_large",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "experimental_anomaly",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "label": null
+  },
+  {
+   "product": "metal_nut",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "experimental_no_anomaly",
+   "above_threshold": false,
+   "registry_version": 1,
+   "model_version": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+   "label": "normal"
+  },
+  {
+   "product": "metal_nut",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "experimental_no_anomaly",
+   "above_threshold": false,
+   "registry_version": 1,
+   "model_version": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+   "label": "normal"
+  },
+  {
+   "product": "metal_nut",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "experimental_no_anomaly",
+   "above_threshold": false,
+   "registry_version": 1,
+   "model_version": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+   "label": "normal"
+  },
+  {
+   "product": "metal_nut",
+   "kind": "bent",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "experimental_anomaly",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+   "label": "defect"
+  },
+  {
+   "product": "metal_nut",
+   "kind": "color",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "experimental_anomaly",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+   "label": "defect"
+  },
+  {
+   "product": "metal_nut",
+   "kind": "bent",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "experimental_anomaly",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+   "label": null
+  },
+  {
+   "product": "screw",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "human_review_required",
+   "above_threshold": false,
+   "registry_version": 1,
+   "model_version": "2319989ab2030bfed82f3775e8fc8f498f08ddf903ad173ec1e8e4b233a49c08",
+   "label": "normal"
+  },
+  {
+   "product": "screw",
+   "kind": "good",
+   "truth": "normal",
+   "revision": 0,
+   "decision": "human_review_required",
+   "above_threshold": false,
+   "registry_version": 1,
+   "model_version": "2319989ab2030bfed82f3775e8fc8f498f08ddf903ad173ec1e8e4b233a49c08",
+   "label": "normal"
+  },
+  {
+   "product": "screw",
+   "kind": "scratch_head",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "human_review_required",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "2319989ab2030bfed82f3775e8fc8f498f08ddf903ad173ec1e8e4b233a49c08",
+   "label": "defect"
+  },
+  {
+   "product": "screw",
+   "kind": "scratch_head",
+   "truth": "defect",
+   "revision": 0,
+   "decision": "human_review_required",
+   "above_threshold": true,
+   "registry_version": 1,
+   "model_version": "2319989ab2030bfed82f3775e8fc8f498f08ddf903ad173ec1e8e4b233a49c08",
+   "label": "defect"
+  }
+ ],
+ "reviews": {
+  "posted": 17,
+  "replay_statuses": [
+   409,
+   409,
+   409
+  ]
+ },
+ "runs": [
+  {
+   "status": 202,
+   "run": "{'id': 'f1bc1eec-7edb-4f52-bcee-b2846962dffe', 'trigger': 'manual', 'status': 'queued', 'requested_by': '417a614e-2eb0-4a6e-b295-d27d671340dc', 'created_at': '2"
+  },
+  {
+   "status": 202,
+   "run": "{'id': '195cc1e9-917b-4d95-bd18-f0f773bf6df4', 'trigger': 'manual', 'status': 'queued', 'requested_by': '417a614e-2eb0-4a6e-b295-d27d671340dc', 'created_at': '2"
+  }
+ ],
+ "expected": {
+  "bottle": {
+   "records": 21,
+   "labels": {
+    "reviewed": 7,
+    "pending": 13,
+    "unresolved": 1,
+    "abstained": 0
+   },
+   "confusion": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "tn": 3,
+    "abstained_defect": 0,
+    "abstained_normal": 0
+   }
+  },
+  "metal_nut": {
+   "records": 13,
+   "labels": {
+    "reviewed": 5,
+    "pending": 8,
+    "unresolved": 0,
+    "abstained": 0
+   },
+   "confusion": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 3,
+    "abstained_defect": 0,
+    "abstained_normal": 0
+   }
+  },
+  "screw": {
+   "records": 9,
+   "labels": {
+    "reviewed": 4,
+    "pending": 5,
+    "unresolved": 0,
+    "abstained": 9
+   },
+   "confusion": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0,
+    "abstained_defect": 2,
+    "abstained_normal": 2
+   }
+  }
+ },
+ "before": {
+  "bottle": 11,
+  "metal_nut": 7,
+  "screw": 5
+ }
+}

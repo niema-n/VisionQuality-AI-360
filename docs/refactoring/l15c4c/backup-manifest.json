@@ -1,0 +1,40 @@
+{
+ "ms01-workflow-1.db": {
+  "sha256": "b1b642cd56b27b2f4bb8cdfffa7c4acbdbce046ffd34731dd2516a5c28a7f8a7",
+  "bytes": 77107200,
+  "integrity": "ok",
+  "counts": {
+   "images": 38,
+   "inspections": 222,
+   "reviews": 1,
+   "heatmaps": 222
+  },
+  "journal_mode": "wal"
+ },
+ "ms01-workflow-2.db": {
+  "sha256": "b1b642cd56b27b2f4bb8cdfffa7c4acbdbce046ffd34731dd2516a5c28a7f8a7",
+  "bytes": 77107200,
+  "integrity": "ok",
+  "counts": {
+   "images": 38,
+   "inspections": 222,
+   "reviews": 1,
+   "heatmaps": 222
+  },
+  "journal_mode": "wal"
+ },
+ "ms05-quality.db": {
+  "sha256": "661a7431f6ece4354aed69e23cf19ebe3d109bc1f1d39cd49e95e41b2816f934",
+  "bytes": 2719744,
+  "integrity": "ok",
+  "counts": {
+   "records": 222,
+   "sync_state": 1,
+   "baselines": 0,
+   "runs": 593,
+   "reports": 1904,
+   "alerts": 6
+  },
+  "journal_mode": "wal"
+ }
+}

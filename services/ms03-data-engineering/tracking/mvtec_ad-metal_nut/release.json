@@ -1,0 +1,20 @@
+{
+  "dataset_id": "mvtec_ad-metal_nut",
+  "license": "CC BY-NC-SA 4.0",
+  "dvc": "3.67.1",
+  "versions": {
+    "bronze": "9f4190d03c291152a20b349a023558f3d1442f2ee8539b030d196e313321549e",
+    "silver": "9f4190d03c291152a20b349a023558f3d1442f2ee8539b030d196e313321549e",
+    "gold": "95ffe9267de9e22b650da1614d0f8c8db006ff60683010162611faa969dda094"
+  },
+  "sha256": {
+    "source_inventory": "6857700a665d0bd15891b75c39e4ce54574140e7b708bc8ed9a431aa6fd69bbd",
+    "bronze_silver_checksums": "11a3cbbe9db694dc0ef8e18425d8b0056c17ca0f8b1a64b54f7b41b43d21c8ac",
+    "gold_checksums": "436b97981076a5c276444e013d926a5228d93e5adb79ea705c42d36edd5a8338"
+  },
+  "pointers": {
+    "source": "f3c0f1887a452b0b4ea967567be8969c.dir",
+    "bronze-silver": "127a94d5466e7c97e2a3c81ec888ba1f.dir",
+    "gold": "333389a3e0244512f0b4cddc810f5f4a.dir"
+  }
+}

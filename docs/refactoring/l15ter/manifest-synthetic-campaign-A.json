@@ -1,0 +1,42 @@
+{
+ "dataset": "synthetic-campaign-A",
+ "origin": "synthetic",
+ "rows": 12956,
+ "eligible_rows": 10945,
+ "events": 85855,
+ "prevalence_observable": 0.1457286432160804,
+ "prevalence_oracle": 0.08652207591014717,
+ "by_split": {
+  "train": {
+   "rows": 7582,
+   "eligible": 6456,
+   "positives": 952
+  },
+  "validation": {
+   "rows": 2398,
+   "eligible": 2074,
+   "positives": 292
+  },
+  "test": {
+   "rows": 2592,
+   "eligible": 2136,
+   "positives": 351
+  },
+  "embargo": {
+   "rows": 384,
+   "eligible": 279,
+   "positives": 0
+  }
+ },
+ "horizon_h": 24,
+ "tau": 0.12,
+ "features": 31,
+ "excluded_products": [
+  "screw"
+ ],
+ "files": {
+  "panel.parquet": "b117c715b61083e41f1469d98e326c55e1f54a8d93ae628bfab74814ec5d22b4",
+  "splits.parquet": "08a91ee8712058a65b8b594384e4f9e8627eb28fca6d03c5a4956c613985ef40"
+ },
+ "simulator": "l15ter-sim-1"
+}

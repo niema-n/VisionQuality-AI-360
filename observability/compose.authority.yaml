@@ -1,0 +1,6 @@
+# Optional overlay: also scrape the MS07 authority listener (HTTPS) with the session CA. Needs VQ360_AUTHORITY_CA_FILE.
+services:
+  prometheus:
+    volumes:
+      - ./prometheus/authority.scrape.yml:/etc/prometheus/scrape.d/authority.yml:ro
+      - ${VQ360_AUTHORITY_CA_FILE:?path of the MS07 session CA certificate}:/run/vq360-authority/ca.pem:ro

@@ -1,0 +1,139 @@
+# HELP vq360_build_info Build information; the value is always 1.
+# TYPE vq360_build_info gauge
+vq360_build_info{version="0.1.0"} 1
+# HELP vq360_http_request_duration_seconds HTTP request duration by method and route template.
+# TYPE vq360_http_request_duration_seconds histogram
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.005"} 71
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.01"} 88
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.025"} 91
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.05"} 92
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.1"} 92
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.25"} 93
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.5"} 93
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="1"} 93
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="2.5"} 93
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="5"} 93
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="10"} 93
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="30"} 93
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="60"} 93
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="+Inf"} 93
+vq360_http_request_duration_seconds_sum{method="GET",route="/health/ready"} 0.563713517004544
+vq360_http_request_duration_seconds_count{method="GET",route="/health/ready"} 93
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="0.005"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="0.01"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="0.025"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="0.05"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="0.1"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="0.25"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="0.5"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="1"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="2.5"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="5"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="10"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="30"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="60"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/kpis",le="+Inf"} 1
+vq360_http_request_duration_seconds_sum{method="GET",route="/v1/kpis"} 0.03871715300010692
+vq360_http_request_duration_seconds_count{method="GET",route="/v1/kpis"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="0.005"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="0.01"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="0.025"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="0.05"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="0.1"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="0.25"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="0.5"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="1"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="2.5"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="5"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="10"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="30"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="60"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/sources/status",le="+Inf"} 1
+vq360_http_request_duration_seconds_sum{method="GET",route="/v1/sources/status"} 0.007772852000016428
+vq360_http_request_duration_seconds_count{method="GET",route="/v1/sources/status"} 1
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="0.005"} 1
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="0.01"} 1
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="0.025"} 1
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="0.05"} 1
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="0.1"} 1
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="0.25"} 1
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="0.5"} 2
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="1"} 2
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="2.5"} 2
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="5"} 2
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="10"} 2
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="30"} 2
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="60"} 2
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/runs",le="+Inf"} 2
+vq360_http_request_duration_seconds_sum{method="POST",route="/v1/runs"} 0.4356178379994162
+vq360_http_request_duration_seconds_count{method="POST",route="/v1/runs"} 2
+# HELP vq360_http_requests_in_flight HTTP requests being served.
+# TYPE vq360_http_requests_in_flight gauge
+vq360_http_requests_in_flight 0
+# HELP vq360_http_requests_total HTTP requests by method, route template and status.
+# TYPE vq360_http_requests_total counter
+vq360_http_requests_total{method="GET",route="/health/ready",status="200"} 93
+vq360_http_requests_total{method="GET",route="/v1/kpis",status="200"} 1
+vq360_http_requests_total{method="GET",route="/v1/sources/status",status="200"} 1
+vq360_http_requests_total{method="POST",route="/v1/runs",status="202"} 1
+vq360_http_requests_total{method="POST",route="/v1/runs",status="401"} 1
+# HELP vq360_process_cpu_seconds_total User plus system CPU time of the process.
+# TYPE vq360_process_cpu_seconds_total counter
+vq360_process_cpu_seconds_total 9.72581134
+# HELP vq360_process_open_fds Open file descriptors.
+# TYPE vq360_process_open_fds gauge
+vq360_process_open_fds 16
+# HELP vq360_process_resident_memory_bytes Resident memory of the process.
+# TYPE vq360_process_resident_memory_bytes gauge
+vq360_process_resident_memory_bytes 159285248
+# HELP vq360_process_start_time_seconds Process start time, Unix epoch.
+# TYPE vq360_process_start_time_seconds gauge
+vq360_process_start_time_seconds 1798560123.6049113
+# HELP vq360_process_threads Live Python threads.
+# TYPE vq360_process_threads gauge
+vq360_process_threads 2
+# HELP vq360_quality_alerts_open Open or acknowledged MS05 alerts by kind and severity.
+# TYPE vq360_quality_alerts_open gauge
+vq360_quality_alerts_open{kind="review_backlog",severity="warning"} 3
+# HELP vq360_quality_drift_detected 1 when the latest drift report finds dataset drift.
+# TYPE vq360_quality_drift_detected gauge
+# HELP vq360_quality_drift_share Share of drifted columns in the latest drift report.
+# TYPE vq360_quality_drift_share gauge
+# HELP vq360_quality_last_successful_run_timestamp_seconds Unix time of the last successful cycle (0 if none).
+# TYPE vq360_quality_last_successful_run_timestamp_seconds gauge
+vq360_quality_last_successful_run_timestamp_seconds 1798560548.517292
+# HELP vq360_quality_predictive_reports_recorded Experimental predictive reports by status.
+# TYPE vq360_quality_predictive_reports_recorded gauge
+vq360_quality_predictive_reports_recorded{status="abstained"} 24
+vq360_quality_predictive_reports_recorded{status="reference_computed"} 12
+# HELP vq360_quality_records Inspection facts held by MS05 by product and data origin.
+# TYPE vq360_quality_records gauge
+vq360_quality_records{product="bottle",data_origin="production"} 12
+vq360_quality_records{product="metal_nut",data_origin="production"} 2
+vq360_quality_records{product="qa_l15ter_b2",data_origin="production"} 515
+vq360_quality_records{product="qa_l15ter_b2_calm",data_origin="production"} 515
+vq360_quality_records{product="screw",data_origin="production"} 11
+# HELP vq360_quality_runs_recorded Analysis cycles recorded by status.
+# TYPE vq360_quality_runs_recorded gauge
+vq360_quality_runs_recorded{status="succeeded"} 37
+# HELP vq360_quality_source_last_success_timestamp_seconds Unix time of the last MS01 synchronisation (0 if none).
+# TYPE vq360_quality_source_last_success_timestamp_seconds gauge
+vq360_quality_source_last_success_timestamp_seconds 1798560545.242037
+# HELP vq360_quality_source_up 1 when the last synchronisation with MS01 succeeded.
+# TYPE vq360_quality_source_up gauge
+vq360_quality_source_up 1
+# HELP vq360_quality_video_events_recorded Video events held by MS05 by origin (never merged).
+# TYPE vq360_quality_video_events_recorded gauge
+vq360_quality_video_events_recorded{data_origin="physical_unverified"} 2
+vq360_quality_video_events_recorded{data_origin="simulation"} 40
+# HELP vq360_websocket_connections_active Open WebSocket connections by route template.
+# TYPE vq360_websocket_connections_active gauge
+# HELP vq360_websocket_connections_total WebSocket connections by route template and outcome.
+# TYPE vq360_websocket_connections_total counter
+# HELP vq360_metrics_auth_failures_total Refused /metrics requests (missing or wrong scrape token).
+# TYPE vq360_metrics_auth_failures_total counter
+vq360_metrics_auth_failures_total 2
+# HELP vq360_metrics_collect_errors_total Scrape-time callbacks that failed.
+# TYPE vq360_metrics_collect_errors_total counter
+# HELP vq360_metrics_series_overflow_total Label sets refused by the series cap.
+# TYPE vq360_metrics_series_overflow_total counter

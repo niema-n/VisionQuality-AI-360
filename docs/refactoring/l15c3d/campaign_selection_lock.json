@@ -1,0 +1,33 @@
+{
+ "locked_at": "2026-12-27T18:45:07+00:00",
+ "plan_sha256": "d5dce927c699fb91a0ee80e3743ffa04a6507f8edd1b65afb4a3cefe1b95a022",
+ "retained": "C1",
+ "second_look": false,
+ "rule": "first passing candidate in a-priori order; thresholds frozen from validation normals",
+ "candidates": {
+  "C1": {
+   "model_sha256": "e5577d288c44654dd4317c3ca7659722dc8cf52459fffb9a8348459d471fb5d2",
+   "policies": {
+    "val_q95": 2.1615500450134277,
+    "val_q99": 2.231527328491211
+   },
+   "second_look": false
+  },
+  "C2": {
+   "model_sha256": "65b0df74f6048db5620386d665f1437be2f5f14a1e34e5df0b29f07a9858bcc0",
+   "policies": {
+    "val_q95": 20.404550552368164,
+    "val_q99": 24.969106674194336
+   },
+   "second_look": false
+  },
+  "C3": {
+   "model_sha256": "9d7aaa4c1535dbfa3b12165b47ed8c87910763e54c0e48d5fa8f8bd3464491ae",
+   "policies": {
+    "val_q95": 52.04540227438805,
+    "val_q99": 60.01372510478613
+   },
+   "second_look": false
+  }
+ }
+}

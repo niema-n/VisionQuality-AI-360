@@ -1,0 +1,460 @@
+{
+ "uid": "vq360-vision",
+ "title": "VQ360 - Computer Vision / IA",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": false,
+ "timezone": "browser",
+ "refresh": "30s",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "tags": [
+  "vq360",
+  "vision"
+ ],
+ "panels": [
+  {
+   "type": "row",
+   "title": "Inspections et analyses (une décision n'est jamais une conformité qualifiée)",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 1
+  },
+  {
+   "type": "timeseries",
+   "title": "Inspections MS01 / s",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (product, decision) (rate(vq360_inspections_total{data_origin=~\"$data_origin\"}[5m]))",
+     "legendFormat": "{{product}} {{decision}}",
+     "refId": "A"
+    }
+   ],
+   "id": 2
+  },
+  {
+   "type": "timeseries",
+   "title": "Analyses MS02 / s",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (product, decision) (rate(vq360_vision_analyses_total[5m]))",
+     "legendFormat": "{{product}} {{decision}}",
+     "refId": "A"
+    }
+   ],
+   "id": 3
+  },
+  {
+   "type": "timeseries",
+   "title": "Détections YOLO par classe",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (label) (rate(vq360_vision_detections_total[5m]))",
+     "legendFormat": "{{label}}",
+     "refId": "A"
+    }
+   ],
+   "id": 4
+  },
+  {
+   "type": "row",
+   "title": "Inférence",
+   "gridPos": {
+    "x": 0,
+    "y": 9,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 5
+  },
+  {
+   "type": "timeseries",
+   "title": "Latence d'inférence p95 par produit",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 10,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "histogram_quantile(0.95, sum by (product, le) (rate(vq360_vision_inference_seconds_bucket[10m])))",
+     "legendFormat": "{{product}}",
+     "refId": "A"
+    }
+   ],
+   "id": 6
+  },
+  {
+   "type": "stat",
+   "title": "Modèles prêts (MS02)",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 10,
+    "w": 4,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "max(vq360_vision_models_ready)",
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value"
+   },
+   "id": 7
+  },
+  {
+   "type": "timeseries",
+   "title": "Erreurs de vision par code",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 10,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (code) (increase(vq360_vision_errors_total[10m]))",
+     "legendFormat": "{{code}}",
+     "refId": "A"
+    }
+   ],
+   "id": 8
+  },
+  {
+   "type": "row",
+   "title": "Vidéo (simulation séparée du physique non vérifié)",
+   "gridPos": {
+    "x": 0,
+    "y": 18,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 9
+  },
+  {
+   "type": "timeseries",
+   "title": "Images traitées / abandonnées",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 19,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum(rate(vq360_video_frames_processed_total[1m]))",
+     "legendFormat": "traitées",
+     "refId": "A"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum(rate(vq360_video_frames_dropped_total[1m]))",
+     "legendFormat": "abandonnées",
+     "refId": "B"
+    }
+   ],
+   "id": 10
+  },
+  {
+   "type": "timeseries",
+   "title": "Pistes confirmées",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 19,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum(rate(vq360_video_tracks_confirmed_total[5m]))",
+     "legendFormat": "pistes",
+     "refId": "A"
+    }
+   ],
+   "id": 11
+  },
+  {
+   "type": "timeseries",
+   "title": "Sessions par origine",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 19,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (data_origin, end_reason) (increase(vq360_video_sessions_total{data_origin=~\"$data_origin\"}[15m]))",
+     "legendFormat": "{{data_origin}} {{end_reason}}",
+     "refId": "A"
+    }
+   ],
+   "id": 12
+  },
+  {
+   "type": "timeseries",
+   "title": "Abstentions par motif",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 27,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (data_origin, reason) (increase(vq360_video_abstentions_total{data_origin=~\"$data_origin\"}[15m]))",
+     "legendFormat": "{{data_origin}} {{reason}}",
+     "refId": "A"
+    }
+   ],
+   "id": 13
+  },
+  {
+   "type": "timeseries",
+   "title": "Revues humaines MS01",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 27,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (verdict) (increase(vq360_reviews_total[1h]))",
+     "legendFormat": "{{verdict}}",
+     "refId": "A"
+    }
+   ],
+   "id": 14
+  }
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "data_origin",
+    "label": "Origine des données",
+    "type": "custom",
+    "multi": true,
+    "includeAll": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "query": "production,simulation,qualification,physical_unverified",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "vq360-prometheus"
+    }
+   }
+  ]
+ },
+ "annotations": {
+  "list": []
+ },
+ "description": "Généré par observability/grafana/build_dashboards.py. Aucune valeur n'est une décision de conformité pièce."
+}

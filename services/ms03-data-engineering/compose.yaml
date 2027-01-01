@@ -1,0 +1,120 @@
+# MS03 Data Engineering Service - standalone Compose project (independent from Anomalib Studio and dev/).
+#   docker compose -f services/ms03-data-engineering/compose.yaml --env-file services/ms03-data-engineering/.env up -d
+name: vq360-ms03
+
+x-build: &build
+  context: .
+  additional_contexts:
+    jwt-contract: ../../packages/vq360-jwt-contract
+
+x-hardening: &hardening
+  read_only: true
+  user: "10001:10001"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  privileged: false
+
+services:
+  vq-data-engineering:
+    <<: *hardening
+    build: { <<: *build, target: runtime }
+    image: visionquality360-data-engineering:dev
+    container_name: vq360-ms03-data-engineering
+    ports: ["127.0.0.1:${MS03_HOST_PORT:-8102}:8000"]
+    environment:
+      MS03_LOG_LEVEL: ${MS03_LOG_LEVEL:-info}
+      MS03_JWT_ISSUER: ${MS03_JWT_ISSUER:-http://127.0.0.1:8107}
+      MS03_JWKS_URL: ${MS03_JWKS_URL:-http://ms07-auth:8000/.well-known/jwks.json}
+    volumes:
+      - ${MS03_DATASETS_HOST_DIR:?set MS03_DATASETS_HOST_DIR}:/data/datasets:ro
+      - ${MS03_REPORTS_HOST_DIR:?set MS03_REPORTS_HOST_DIR}:/data/reports:ro
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    networks: [ms03-net, auth]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys,urllib.request as u; sys.exit(0 if u.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 256M, pids: 64 }
+    restart: unless-stopped
+
+  # One-shot audit job: writes MS03_REPORTS_HOST_DIR/<dataset_id>. `--profile audit run --rm vq-data-engineering-audit`
+  vq-data-engineering-audit:
+    <<: *hardening
+    profiles: [audit]
+    image: visionquality360-data-engineering:dev
+    command: ["ms03-audit", "${MS03_AUDIT_DATASET_ID:-mvtec_ad-bottle}"]
+    network_mode: none
+    environment:
+      MS03_EVIDENCE_ROOT: /data/evidence
+    volumes:
+      - ${MS03_DATASETS_HOST_DIR:?set MS03_DATASETS_HOST_DIR}:/data/datasets:ro
+      - ${MS03_REPORTS_HOST_DIR:?set MS03_REPORTS_HOST_DIR}:/data/reports
+      # Without evidence, ./config is mounted: it has no studio-demo/ folder, so traceability stays "unknown".
+      - ${MS03_EVIDENCE_HOST_DIR:-./config}:/data/evidence:ro
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    healthcheck: { disable: true }
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 1G, pids: 64 }
+
+  vq-data-engineering-pipeline:
+    <<: *hardening
+    profiles: [pipeline]
+    image: visionquality360-data-engineering:dev
+    command: ["ms03-pipeline", "${MS03_AUDIT_DATASET_ID:-mvtec_ad-bottle}", "--output", "/data/pipeline"]
+    network_mode: none
+    volumes:
+      - ${MS03_DATASETS_HOST_DIR:?set MS03_DATASETS_HOST_DIR}:/data/datasets:ro
+      - ${MS03_REPORTS_HOST_DIR:?set MS03_REPORTS_HOST_DIR}:/data/reports:ro
+      - ${MS03_PIPELINE_HOST_DIR:-../../evidence/ms03-l03/output}:/data/pipeline
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    healthcheck: { disable: true }
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 1G, pids: 64 }
+
+  vq-data-engineering-gold:
+    <<: *hardening
+    profiles: [gold]
+    image: visionquality360-data-engineering:dev
+    command: ["ms03-gold", "${MS03_AUDIT_DATASET_ID:-mvtec_ad-bottle}", "--silver-root", "/data/silver",
+              "--silver-version", "${MS03_SILVER_VERSION:-}", "--output", "/data/gold",
+              "--seed", "${MS03_SPLIT_SEED:-42}", "--validation-percent", "${MS03_VALIDATION_PERCENT:-20}"]
+    network_mode: none
+    volumes:
+      - ${MS03_DATASETS_HOST_DIR:?set MS03_DATASETS_HOST_DIR}:/data/datasets:ro
+      - ${MS03_PIPELINE_HOST_DIR:-../../evidence/ms03-l03/final-output}:/data/silver:ro
+      - ${MS03_GOLD_HOST_DIR:-../../evidence/ms03-l04/gold}:/data/gold
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    healthcheck: { disable: true }
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 1G, pids: 64 }
+
+  # Test suite in the standalone image (no network). `--profile test run --rm vq-data-engineering-tests`
+  vq-data-engineering-tests:
+    <<: *hardening
+    profiles: [test]
+    build: { <<: *build, target: test }
+    image: visionquality360-data-engineering:test
+    command: ["python", "-m", "pytest", "--junitxml=/results/ms03-junit.xml"]
+    network_mode: none
+    volumes:
+      - ${MS03_TEST_RESULTS_HOST_DIR:?set MS03_TEST_RESULTS_HOST_DIR}:/results
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    healthcheck: { disable: true }
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 1G, pids: 128 }
+
+networks:
+  auth:
+    name: vq360-auth-services
+    external: true
+  ms03-net:
+    name: vq360-ms03-net
+    driver: bridge

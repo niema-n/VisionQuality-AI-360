@@ -1,0 +1,56 @@
+{
+ "dataset": "campaign-A",
+ "origin": "synthetic",
+ "blocks": {
+  "train": {
+   "first": "2026-01-01 01:00:00+00:00",
+   "last": "2026-06-07 23:00:00+00:00",
+   "rows": 7582
+  },
+  "validation": {
+   "first": "2026-06-12 00:00:00+00:00",
+   "last": "2026-07-31 22:00:00+00:00",
+   "rows": 2398
+  },
+  "test": {
+   "first": "2026-08-04 23:00:00+00:00",
+   "last": "2026-09-27 22:00:00+00:00",
+   "rows": 2592
+  }
+ },
+ "gaps_days": {
+  "train_to_validation": 4.041666666666667,
+  "validation_to_test": 4.041666666666667
+ },
+ "embargo_ok": true,
+ "train_label_horizon_ends_before_validation": true,
+ "validation_label_horizon_ends_before_test": true,
+ "window_recomputation": {
+  "rows_checked": 60,
+  "mismatches": 0
+ },
+ "review": {
+  "fraction_reviewed": 0.24818589482266612,
+  "reviewed_defect_rate": 0.057584006007133474,
+  "true_defect_rate_all": 0.03906586686855745,
+  "true_defect_rate_among_reviewed": 0.03787309930542519,
+  "enrichment_factor": 0.9694677820117114,
+  "label_noise_observed": 0.02064952130655153,
+  "median_delay_h": 24.96546442880139,
+  "share_of_flagged_reviewed": 0.29389110225763615,
+  "share_of_unflagged_reviewed": 0.2428605953196117
+ },
+ "observable_vs_oracle": {
+  "rows": 10945,
+  "agreement": 0.9087254454088625,
+  "prevalence_observable": 0.1457286432160804,
+  "prevalence_oracle": 0.08935587026039288,
+  "observable_recovers_oracle_positives": 0.8047034764826176,
+  "observable_false_positive_rate_vs_oracle": 0.08106752282532356,
+  "rows_without_observable_target": 2011,
+  "share_without_observable_target": 0.15521765977153443
+ },
+ "target_uses_flags_or_scores": false,
+ "feature_names_safe": true,
+ "pass": true
+}

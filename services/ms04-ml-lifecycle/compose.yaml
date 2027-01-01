@@ -1,0 +1,50 @@
+name: vq360-ms04-tracking
+
+services:
+  mlflow:
+    image: vq360-ms04-tracking:l07
+    build:
+      context: .
+      additional_contexts:
+        jwt-contract: ../../packages/vq360-jwt-contract
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --allowed-hosts
+      - 127.0.0.1:5504,localhost:5504,127.0.0.1:5000,mlflow:5000
+      - --backend-store-uri
+      - sqlite:////tracking/mlflow.db
+      - --artifacts-destination
+      - /artifacts
+      - --serve-artifacts
+    ports: ["127.0.0.1:5504:5000"]
+    environment:
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    volumes:
+      - tracking:/tracking
+      - artifacts:/artifacts
+    read_only: true
+    tmpfs: ["/tmp:mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 2
+    mem_limit: 1g
+    pids_limit: 96
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 90s
+
+volumes:
+  tracking:
+  artifacts:

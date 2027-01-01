@@ -1,0 +1,2 @@
+/vq360-l15c-ms02-api-1 sha256:bd4fb35fc424b8777869f8bc7d346567202290486b5a5897ab47b966af3fbfd7 vq360-ms02:net7 healthy
+/vq360-l15b-verify-portal-frontend-1 sha256:944ef1e3e399ac153a76167bc18e68a4dd5edd44d2ee89f64d00b19d5721d46d vq360-frontend:net7 healthy

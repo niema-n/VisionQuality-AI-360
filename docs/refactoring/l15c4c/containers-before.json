@@ -1,0 +1,9 @@
+{
+ "vq360-l15c-ms01-inspections-1": "sha256:08377dd851ec0183fe8eff77257a5ffff098b1355d8492e70fb06155de5212b5|vq360-ms01:net7|running|unless-stopped",
+ "vq360-l15c-ms02-api-1": "sha256:785c466fa262c559805b4ab49bc3ffa43f479d27d0c1b13208b8ae6aa1566f1a|vq360-ms02:net8|running|unless-stopped",
+ "vq360-l15c-ms05-api-1": "sha256:c89a882fd62078587e128bb17915e5b8e6088ba5d6abb5cd2e9a33b1418471ea|vq360-ms05:net7|running|unless-stopped",
+ "vq360-l15c-ms05-worker-1": "sha256:c89a882fd62078587e128bb17915e5b8e6088ba5d6abb5cd2e9a33b1418471ea|vq360-ms05:net7|running|unless-stopped",
+ "vq360-l15c-ms05-prefect-1": "sha256:c89a882fd62078587e128bb17915e5b8e6088ba5d6abb5cd2e9a33b1418471ea|vq360-ms05:net7|running|unless-stopped",
+ "vq360-l15b-verify-portal-frontend-1": "sha256:e0066a9a4e765290789951d76808f3089cc096148324ec08b44881636ad68173|vq360-frontend:net8|running|unless-stopped",
+ "vq360-l15b-verify-gateway-gateway-1": "sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce|nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce|running|unless-stopped"
+}

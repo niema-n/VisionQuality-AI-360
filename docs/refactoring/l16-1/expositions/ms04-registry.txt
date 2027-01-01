@@ -1,0 +1,175 @@
+# HELP vq360_build_info Build information; the value is always 1.
+# TYPE vq360_build_info gauge
+vq360_build_info{version="0.1.0"} 1
+# HELP vq360_http_request_duration_seconds HTTP request duration by method and route template.
+# TYPE vq360_http_request_duration_seconds histogram
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.005"} 31
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.01"} 57
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.025"} 59
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.05"} 60
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.1"} 60
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.25"} 61
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="0.5"} 61
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="1"} 61
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="2.5"} 61
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="5"} 61
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="10"} 61
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="30"} 61
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="60"} 61
+vq360_http_request_duration_seconds_bucket{method="GET",route="/health/ready",le="+Inf"} 61
+vq360_http_request_duration_seconds_sum{method="GET",route="/health/ready"} 0.494517661001737
+vq360_http_request_duration_seconds_count{method="GET",route="/health/ready"} 61
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="0.005"} 4
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="0.01"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="0.025"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="0.05"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="0.1"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="0.25"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="0.5"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="1"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="2.5"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="5"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="10"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="30"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="60"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/deployments/{environment}/{product}",le="+Inf"} 14
+vq360_http_request_duration_seconds_sum{method="GET",route="/v1/deployments/{environment}/{product}"} 0.0803522639998846
+vq360_http_request_duration_seconds_count{method="GET",route="/v1/deployments/{environment}/{product}"} 14
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="0.005"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="0.01"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="0.025"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="0.05"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="0.1"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="0.25"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="0.5"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="1"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="2.5"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="5"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="10"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="30"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="60"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models",le="+Inf"} 2
+vq360_http_request_duration_seconds_sum{method="GET",route="/v1/models"} 0.01990661000036198
+vq360_http_request_duration_seconds_count{method="GET",route="/v1/models"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="0.005"} 1
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="0.01"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="0.025"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="0.05"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="0.1"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="0.25"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="0.5"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="1"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="2.5"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="5"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="10"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="30"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="60"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}",le="+Inf"} 3
+vq360_http_request_duration_seconds_sum{method="GET",route="/v1/models/{model_id}"} 0.023943651999616122
+vq360_http_request_duration_seconds_count{method="GET",route="/v1/models/{model_id}"} 3
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="0.005"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="0.01"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="0.025"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="0.05"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="0.1"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="0.25"} 0
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="0.5"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="1"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="2.5"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="5"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="10"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="30"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="60"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/models/{model_id}/weights",le="+Inf"} 2
+vq360_http_request_duration_seconds_sum{method="GET",route="/v1/models/{model_id}/weights"} 0.611956839999948
+vq360_http_request_duration_seconds_count{method="GET",route="/v1/models/{model_id}/weights"} 2
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="0.005"} 28
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="0.01"} 137
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="0.025"} 167
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="0.05"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="0.1"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="0.25"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="0.5"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="1"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="2.5"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="5"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="10"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="30"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="60"} 168
+vq360_http_request_duration_seconds_bucket{method="GET",route="/v1/resolution/{environment}/{product}",le="+Inf"} 168
+vq360_http_request_duration_seconds_sum{method="GET",route="/v1/resolution/{environment}/{product}"} 1.2985017220007649
+vq360_http_request_duration_seconds_count{method="GET",route="/v1/resolution/{environment}/{product}"} 168
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="0.005"} 5
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="0.01"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="0.025"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="0.05"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="0.1"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="0.25"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="0.5"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="1"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="2.5"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="5"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="10"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="30"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="60"} 7
+vq360_http_request_duration_seconds_bucket{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",le="+Inf"} 7
+vq360_http_request_duration_seconds_sum{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks"} 0.033176991998516314
+vq360_http_request_duration_seconds_count{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks"} 7
+# HELP vq360_http_requests_in_flight HTTP requests being served.
+# TYPE vq360_http_requests_in_flight gauge
+vq360_http_requests_in_flight 0
+# HELP vq360_http_requests_total HTTP requests by method, route template and status.
+# TYPE vq360_http_requests_total counter
+vq360_http_requests_total{method="GET",route="/health/ready",status="200"} 61
+vq360_http_requests_total{method="GET",route="/v1/deployments/{environment}/{product}",status="200"} 14
+vq360_http_requests_total{method="GET",route="/v1/models",status="200"} 2
+vq360_http_requests_total{method="GET",route="/v1/models/{model_id}",status="200"} 3
+vq360_http_requests_total{method="GET",route="/v1/models/{model_id}/weights",status="200"} 2
+vq360_http_requests_total{method="GET",route="/v1/resolution/{environment}/{product}",status="200"} 168
+vq360_http_requests_total{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",status="403"} 5
+vq360_http_requests_total{method="POST",route="/v1/deployments/{environment}/{product}/rollbacks",status="409"} 2
+# HELP vq360_model_deployments_total Deployment selections and rollbacks recorded, by environment and kind.
+# TYPE vq360_model_deployments_total counter
+vq360_model_deployments_total{environment="other",kind="deployment"} 9
+vq360_model_deployments_total{environment="other",kind="rollback"} 4
+# HELP vq360_model_governance_errors_total Governance refusals and failures by stable error code.
+# TYPE vq360_model_governance_errors_total counter
+vq360_model_governance_errors_total{code="insufficient_permissions"} 5
+vq360_model_governance_errors_total{code="model_not_eligible"} 2
+# HELP vq360_model_last_deployment_timestamp_seconds Unix time of the latest deployment record by environment.
+# TYPE vq360_model_last_deployment_timestamp_seconds gauge
+vq360_model_last_deployment_timestamp_seconds{environment="other"} 1798204939.420241
+# HELP vq360_model_tracking_up 1 when the MLflow tracking server answers its health endpoint.
+# TYPE vq360_model_tracking_up gauge
+vq360_model_tracking_up 1
+# HELP vq360_model_versions_recorded Model versions by lifecycle status and nature.
+# TYPE vq360_model_versions_recorded gauge
+vq360_model_versions_recorded{status="APPROVED",nature="fixture"} 4
+vq360_model_versions_recorded{status="DEPLOYED",nature="fixture"} 3
+vq360_model_versions_recorded{status="DEPLOYED",nature="industrial"} 2
+vq360_model_versions_recorded{status="EVALUATED",nature="industrial"} 7
+# HELP vq360_process_cpu_seconds_total User plus system CPU time of the process.
+# TYPE vq360_process_cpu_seconds_total counter
+vq360_process_cpu_seconds_total 9.603449538
+# HELP vq360_process_open_fds Open file descriptors.
+# TYPE vq360_process_open_fds gauge
+vq360_process_open_fds 9
+# HELP vq360_process_resident_memory_bytes Resident memory of the process.
+# TYPE vq360_process_resident_memory_bytes gauge
+vq360_process_resident_memory_bytes 75829248
+# HELP vq360_process_start_time_seconds Process start time, Unix epoch.
+# TYPE vq360_process_start_time_seconds gauge
+vq360_process_start_time_seconds 1798560000.5763488
+# HELP vq360_process_threads Live Python threads.
+# TYPE vq360_process_threads gauge
+vq360_process_threads 2
+# HELP vq360_websocket_connections_active Open WebSocket connections by route template.
+# TYPE vq360_websocket_connections_active gauge
+# HELP vq360_websocket_connections_total WebSocket connections by route template and outcome.
+# TYPE vq360_websocket_connections_total counter
+# HELP vq360_metrics_auth_failures_total Refused /metrics requests (missing or wrong scrape token).
+# TYPE vq360_metrics_auth_failures_total counter
+# HELP vq360_metrics_collect_errors_total Scrape-time callbacks that failed.
+# TYPE vq360_metrics_collect_errors_total counter
+# HELP vq360_metrics_series_overflow_total Label sets refused by the series cap.
+# TYPE vq360_metrics_series_overflow_total counter

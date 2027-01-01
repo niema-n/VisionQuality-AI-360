@@ -1,0 +1,90 @@
+# Default deny (ingress and egress), then only the flows the platform needs. Enforcement depends on the cluster CNI:
+# scripts/qualify.py proves it by attempting a forbidden connection (a policy that is not enforced would be reported as such).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny, namespace: vq360}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns, namespace: vq360}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms07-db-from-ms07, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: ms07-db}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: ms07-api}}
+        - podSelector: {matchLabels: {app: ms07-migrate}}
+      ports: [{protocol: TCP, port: 5432}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms07-to-db, namespace: vq360}
+spec:
+  podSelector:
+    matchExpressions: [{key: app, operator: In, values: [ms07-api, ms07-migrate]}]
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: ms07-db}}}]
+      ports: [{protocol: TCP, port: 5432}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms07-api-from-services, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: ms07-api}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {tier: app}}
+        - podSelector: {matchLabels: {tier: edge}}
+        - podSelector: {matchLabels: {role: qualification-client}}
+      ports: [{protocol: TCP, port: 8000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: app-to-ms07, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {tier: app}}
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: ms07-api}}}]
+      ports: [{protocol: TCP, port: 8000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: portal-ingress, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: portal}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {role: qualification-client}}
+      ports: [{protocol: TCP, port: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: qualification-client-egress, namespace: vq360}
+spec:
+  # test client used by scripts/qualify.py: allowed to call the API and the portal, nothing else (not the database)
+  podSelector: {matchLabels: {role: qualification-client}}
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: ms07-api}}}]
+      ports: [{protocol: TCP, port: 8000}]
+    - to: [{podSelector: {matchLabels: {app: portal}}}]
+      ports: [{protocol: TCP, port: 8080}]

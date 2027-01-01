@@ -1,0 +1,51 @@
+name: vq360-ms02
+
+services:
+  api:
+    image: ${MS02_RUNTIME_IMAGE:-vq360-ms02-computer-vision:l09}
+    build:
+      context: .
+      additional_contexts:
+        jwt-contract: ../../packages/vq360-jwt-contract
+    user: "10002:10002"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:mode=1777"]
+    environment:
+      MS02_ISSUER: ${MS02_ISSUER:-http://127.0.0.1:8107}
+      MS02_JWKS_URL: ${MS02_JWKS_URL:-http://ms07-auth:8000/.well-known/jwks.json}
+      MS02_LIVE_ORIGINS: ${MS02_LIVE_ORIGINS:-["https://127.0.0.1:8443","https://localhost:8443"]}
+      MS02_SPOOL_DIR: /spool
+    ports: ["127.0.0.1:${MS02_HOST_PORT:-8109}:8000"]
+    volumes:
+      - type: volume
+        source: spool
+        target: /spool
+      - type: bind
+        source: ${MS02_MODELS_DIR:-../../evidence/ms02-l09/models}
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [http, auth]
+    cpus: 4
+    mem_limit: 4g
+    memswap_limit: 4g
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      start_period: 20s
+      retries: 5
+
+volumes:
+  spool: {}  # closed video-session records awaiting MS01 (survives a restart or a recreation of the container)
+
+networks:
+  auth:
+    external: true
+    name: ${VQ360_AUTH_NETWORK:-vq360-auth-services}
+  http:

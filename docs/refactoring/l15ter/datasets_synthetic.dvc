@@ -1,0 +1,6 @@
+outs:
+- md5: fc1f53ad196216c37842586ce7dcb069.dir
+  size: 23763499
+  nfiles: 9
+  hash: md5
+  path: datasets_synthetic

@@ -1,0 +1,48 @@
+# VisionQuality AI 360 - local tooling environment (NOT a package).
+#
+# Single source of truth for the Python tools that run on the developer's machine: linting, the targeted tests of the
+# deployment tools and, optionally, the real-browser journeys. The services keep their own pyproject.toml and uv.lock
+# (qualified versions, built inside Docker); nothing here changes them.
+#
+# Two ways to install exactly this list, both derived from this file:
+#   venv   : python -m venv .venv-vq360 && pip install -r requirements-local.lock.txt        (see README)
+#   Poetry : poetry install --with dev                                                      (see README)
+# `python tools/check_local_locks.py` fails if poetry.lock and requirements-local.lock.txt disagree.
+
+[project]
+name = "visionquality-ai-360-local"
+version = "0.1.0"
+description = "Local tooling environment of VisionQuality AI 360 (not published)"
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.7",
+    "pytest==9.2.0",
+    "pyyaml==6.0.4",
+]
+browser = [
+    "playwright==1.66.0",
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.browser]
+optional = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# Upstream Anomalib compatibility tests keep their original style (Apache-2.0, Intel Corporation).
+"third_party/anomalib/tests/**" = ["B", "E", "I", "UP", "W"]
+
+[tool.pytest.ini_options]
+# Upstream compatibility tests run in docker via docker/ms02-base/run_library_tests.sh.
+addopts = ""

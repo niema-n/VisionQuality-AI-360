@@ -1,0 +1,10 @@
+# L15ter.C/D isolated training environment (Linux, Python 3.13). Versions of the data stack match the MS03 image used to build the datasets.
+pandas==3.1.2
+pandera==0.36.0
+pyarrow==26.0.1
+scikit-learn==1.10.0
+xgboost
+lightgbm
+shap
+matplotlib
+pytest

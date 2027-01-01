@@ -1,0 +1,178 @@
+{
+ "id": "l15c3d-washer-anomaly",
+ "version": 1,
+ "preregistered": "2026-12-27",
+ "status": "prepared_not_run",
+ "purpose": "Exploratory comparison of three anomaly candidates on Edge Impulse Flat washers. No qualification: one washer type, two backgrounds, one laboratory.",
+ "data": {
+  "dataset": "edge_impulse_flat_washers_497653",
+  "gold_dir": "evidence/l15c3c/registry/edge_impulse_flat_washers/gold/edge_impulse_flat_washers_497653",
+  "gold_parquet_sha256": {
+   "quarantine.parquet": "16b6751dee76e5f7e8d9fdfea68937c47a13d4d48f72b0601c8a01fa108270ea",
+   "test-official.parquet": "cedeb057c892f4335e8b21725a68f6085cfdae7310e3dff7daa29885fc2e4690",
+   "train.parquet": "30e4841314382666384d7000d8e0b06c0e19f229949037545c57f8227b33d3a9",
+   "validation.parquet": "cc4605a73173d646eaf3b74908295089e9fe22f5a413f72b61f838896b2a9c88"
+  },
+  "dvc_gold_md5": "c8deacfd1a81763fde7262ba557a21b5.dir",
+  "partitions": {
+   "train": 217,
+   "validation": 54,
+   "test": 191,
+   "quarantine": 2,
+   "test_normal": 88,
+   "test_anomalous": 103
+  },
+  "image": "512x512 JPEG, decoded to RGB and resized to the candidate size",
+  "licence_decision": "docs/refactoring/l15c3d/flat_washers_licence_decision.json"
+ },
+ "candidates": [
+  {
+   "id": "C1",
+   "name": "PatchCore 256",
+   "priority": 1,
+   "parameters": {
+    "family": "patchcore",
+    "size": 256,
+    "backbone": "resnet18",
+    "layers": [
+     "layer2",
+     "layer3"
+    ],
+    "coreset_sampling_ratio": 0.005,
+    "neighbors": 1
+   }
+  },
+  {
+   "id": "C2",
+   "name": "PaDiM 256",
+   "priority": 2,
+   "parameters": {
+    "family": "padim",
+    "size": 256,
+    "backbone": "resnet18",
+    "layers": [
+     "layer1",
+     "layer2",
+     "layer3"
+    ],
+    "n_features": 32
+   }
+  },
+  {
+   "id": "C3",
+   "name": "kNN baseline (HOG + colour histogram) 256",
+   "priority": 3,
+   "parameters": {
+    "family": "knn_baseline",
+    "size": 256,
+    "neighbors": 5,
+    "histogram_bins": 16,
+    "hog_pixels_per_cell": 32
+   }
+  }
+ ],
+ "conditional_candidate": {
+  "id": "C4",
+  "name": "PatchCore 384",
+  "parameters": {
+   "family": "patchcore",
+   "size": 384,
+   "backbone": "resnet18",
+   "layers": [
+    "layer2",
+    "layer3"
+   ],
+   "coreset_sampling_ratio": 0.005,
+   "neighbors": 1
+  },
+  "run_only_if": [
+   "C1-C3 have completed their single test evaluation",
+   "the retained candidate misses the exploratory target (AUROC < 0.90 or recall < 0.70 at val_q95 or FPR > 0.10)",
+   "the owner gives an explicit GO for C4",
+   "the 8 GiB RAM floor holds"
+  ],
+  "second_look": true,
+  "second_look_note": "Its test evaluation is a SECOND look at the held-out test, reported as optimistic and never eligible for a GO: the Screw lesson (resolution drove the gain) justifies the trial, not a selection on the test.",
+  "memory_note": "Screw 384 used 3.6 GiB at 256 training images; three Screw variants were killed at the 7 GiB cap: C4 is dropped if it fails there (no retry)."
+ },
+ "calibration": {
+  "source": "validation normals only (54 images)",
+  "policies": [
+   "val_q95",
+   "val_q99"
+  ],
+  "quantile_method": "higher",
+  "primary": "val_q95",
+  "norm_q90": "not used: it would need test normals"
+ },
+ "selection": {
+  "rule": "No test access. The retained candidate is the first of C1, C2, C3 (a-priori order, from the L07/L08 macro AUROC ranking) that passes the validation-only gates. The lock (thresholds, model hashes, retained candidate) is written BEFORE the test parquet is opened. All fitted candidates are then scored once on the test for comparison only; nothing is re-selected afterwards.",
+  "gates": {
+   "split_half_false_alert_rate_max": 0.15,
+   "latency_p95_ms_max": 2000,
+   "peak_rss_gib_max": 7.0,
+   "fit_seconds_max": 1800
+  }
+ },
+ "execution": {
+  "image": "vq360-ms02:net8",
+  "one_container_at_a_time": true,
+  "user": "0",
+  "network": "none",
+  "cpus": 4,
+  "memory_gib_cap": 7,
+  "min_free_ram_gib": 8,
+  "ram_hold_seconds": 60,
+  "timeout_seconds_per_run": 1800,
+  "timeout_seconds_c4": 3600,
+  "total_budget_seconds": 3600,
+  "kill_guard_host_free_gib": 1.0,
+  "seed": 42,
+  "deterministic": true
+ },
+ "stop_rules": [
+  "a run exceeding its timeout is killed and recorded failed (final, not retried)",
+  "a container killed by the memory cap (rc 137) is final",
+  "two consecutive memory kills stop the series",
+  "the series stops at 3 600 s of container time",
+  "if no candidate passes the gates the test is never opened (NO-GO)",
+  "free RAM below 1 GiB kills the container"
+ ],
+ "final_evaluation": {
+  "single_look": true,
+  "metrics": [
+   "AUROC",
+   "recall and FPR with Wilson 95% at val_q95 and val_q99",
+   "by background (white, dark_textured)",
+   "latency p50/p95",
+   "peak RSS"
+  ],
+  "exploratory_target": {
+   "auroc_min": 0.9,
+   "recall_min_at_val_q95": 0.7,
+   "fpr_max_at_val_q95": 0.1
+  },
+  "verdicts": {
+   "exploratory": "GO only if the retained (pre-locked) candidate meets the target",
+   "scientific_qualification": "NO-GO regardless: one washer type, one lab, no independent cohort, no defect-type labels"
+  }
+ },
+ "mlflow": {
+  "tracking_uri": "sqlite:///runs/l15c2/mlflow/mlflow.db",
+  "experiment": "l15c3d-washer-anomaly",
+  "tags": {
+   "stage": "exploratory",
+   "promotion": "none",
+   "qualification": "false"
+  }
+ },
+ "forbidden": [
+  "M2 Screw download",
+  "EfficientAD",
+  "deployment",
+  "promotion",
+  "push",
+  "cloud",
+  "modifying the frozen models"
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "measured_on_images": 16,
+ "rows": {
+  "C1": {
+   "rc": 0,
+   "wall_seconds": 44.2,
+   "fit_seconds_per_image": 0.159,
+   "load_seconds_per_image": 0.02,
+   "peak_rss_mib": 838.2,
+   "latency_ms": {
+    "p50": 126.5,
+    "p95": 322.4
+   },
+   "model_bytes": 11310150,
+   "host_free_at_end": 5.76,
+   "container_peak_mib_monitor": {
+    "mem_mib_max": 559.8,
+    "cpu_pct_max": 102.7,
+    "host_free_gib_min": 5.75,
+    "samples": 2
+   }
+  },
+  "C2": {
+   "rc": 0,
+   "wall_seconds": 37.0,
+   "fit_seconds_per_image": 0.157,
+   "load_seconds_per_image": 0.018,
+   "peak_rss_mib": 863.9,
+   "latency_ms": {
+    "p50": 110.9,
+    "p95": 132.4
+   },
+   "model_bytes": 28491260,
+   "host_free_at_end": 6.15,
+   "container_peak_mib_monitor": {
+    "mem_mib_max": 338.1,
+    "cpu_pct_max": 88.8,
+    "host_free_gib_min": 6.04,
+    "samples": 1
+   }
+  },
+  "C3": {
+   "rc": 0,
+   "wall_seconds": 21.5,
+   "fit_seconds_per_image": 0.221,
+   "load_seconds_per_image": 0.019,
+   "peak_rss_mib": 465.4,
+   "latency_ms": {
+    "p50": 15.5,
+    "p95": 19.3
+   },
+   "model_bytes": 259776,
+   "host_free_at_end": 6.1,
+   "container_peak_mib_monitor": {
+    "mem_mib_max": null,
+    "cpu_pct_max": null,
+    "host_free_gib_min": 6.07,
+    "samples": 1
+   }
+  }
+ },
+ "estimate_full_train": {
+  "C1": {
+   "fit_seconds_central": 39,
+   "range_seconds": [
+    27,
+    54
+   ],
+   "peak_rss_gib_16_images": 0.82,
+   "note": "linear extrapolation from 16 images; +-40 % because the PatchCore coreset is super-linear"
+  },
+  "C2": {
+   "fit_seconds_central": 38,
+   "range_seconds": [
+    27,
+    53
+   ],
+   "peak_rss_gib_16_images": 0.84,
+   "note": "linear extrapolation from 16 images; +-40 % because the PatchCore coreset is super-linear"
+  },
+  "C3": {
+   "fit_seconds_central": 52,
+   "range_seconds": [
+    36,
+    73
+   ],
+   "peak_rss_gib_16_images": 0.45,
+   "note": "linear extrapolation from 16 images; +-40 % because the PatchCore coreset is super-linear"
+  }
+ },
+ "test_images_read": 0,
+ "min_free_ram_gib": 5.0,
+ "ram_floor_note": "owner-approved exception for this benchmark only",
+ "ram_hold_seconds": 60,
+ "host_free_ram_gib_by_candidate": {
+  "C1": 5.76,
+  "C2": 6.15,
+  "C3": 6.1
+ }
+}

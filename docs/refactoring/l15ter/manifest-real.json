@@ -1,0 +1,43 @@
+{
+ "dataset": "real",
+ "origin": "real",
+ "rows": 46,
+ "eligible_rows": 0,
+ "events": 222,
+ "prevalence_observable": null,
+ "prevalence_oracle": null,
+ "by_split": {
+  "train": {
+   "rows": 0,
+   "eligible": 0,
+   "positives": 0
+  },
+  "validation": {
+   "rows": 0,
+   "eligible": 0,
+   "positives": 0
+  },
+  "test": {
+   "rows": 10,
+   "eligible": 0,
+   "positives": 0
+  },
+  "embargo": {
+   "rows": 36,
+   "eligible": 0,
+   "positives": 0
+  }
+ },
+ "horizon_h": 24,
+ "tau": 0.12,
+ "features": 31,
+ "excluded_products": [
+  "screw"
+ ],
+ "files": {
+  "panel.parquet": "8e6d04908d7c2bc1f12063a4580112c8386b2c79ff619e24ad2ec0ec9a664172",
+  "splits.parquet": "fb7316bbee002ffe51d54cb46dd49b6567fc162be45f2a7f756f7d4aa48471ab"
+ },
+ "provenance": "ms01_lab_dataset_not_production",
+ "snapshot_sha256": "bed72139969064fce0ee04f269eca44c485c51f4a2a99ce24ee8500fb5630ad4"
+}

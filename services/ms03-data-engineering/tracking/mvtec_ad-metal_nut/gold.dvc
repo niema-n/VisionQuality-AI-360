@@ -1,0 +1,6 @@
+outs:
+- md5: 333389a3e0244512f0b4cddc810f5f4a.dir
+  size: 183864
+  nfiles: 9
+  hash: md5
+  path: gold

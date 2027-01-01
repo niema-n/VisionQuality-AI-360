@@ -1,0 +1,11 @@
+# TLS gateway in front of the portal and the microservices. Add it on top of the full profile (full-orchestration).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../full-orchestration
+  - gateway.yaml
+configMapGenerator:
+  - name: gateway-config
+    namespace: vq360
+    files: [nginx.conf]
+generatorOptions: {disableNameSuffixHash: true}

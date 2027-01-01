@@ -1,0 +1,46 @@
+{
+ "baseline_no_revocation_10s": {
+  "fps": 6.63,
+  "frames": 67,
+  "p50_ms": 127,
+  "p95_ms": 186,
+  "renew_failures": 0,
+  "seconds": 10.1
+ },
+ "replay_same_token": {
+  "code": "stale_token",
+  "status": "error"
+ },
+ "revocations": [
+  {
+   "closed_code": 4401,
+   "fps": 6.7,
+   "frames": 69,
+   "p50_ms": 131,
+   "p95_ms": 179,
+   "renew_failures": 2,
+   "seconds": 10.3,
+   "seconds_from_revocation_to_close": 4.18
+  },
+  {
+   "closed_code": 4401,
+   "fps": 6.96,
+   "frames": 71,
+   "p50_ms": 119,
+   "p95_ms": 168,
+   "renew_failures": 2,
+   "seconds": 10.2,
+   "seconds_from_revocation_to_close": 4.11
+  },
+  {
+   "closed_code": 4401,
+   "fps": 6.76,
+   "frames": 69,
+   "p50_ms": 127,
+   "p95_ms": 181,
+   "renew_failures": 2,
+   "seconds": 10.2,
+   "seconds_from_revocation_to_close": 4.16
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "summary": {
+  "metal_nut": {
+   "full_frame": {
+    "alerts": 0,
+    "n": 8,
+    "median_score": 2.139
+   },
+   "crop_90pct": {
+    "alerts": 5,
+    "n": 8,
+    "median_score": 2.389
+   },
+   "crop_70pct": {
+    "alerts": 8,
+    "n": 8,
+    "median_score": 3.022
+   },
+   "crop_50pct": {
+    "alerts": 8,
+    "n": 8,
+    "median_score": 3.229
+   },
+   "threshold": 2.342
+  },
+  "bottle": {
+   "full_frame": {
+    "alerts": 0,
+    "n": 6,
+    "median_score": 1.472
+   },
+   "crop_90pct": {
+    "alerts": 6,
+    "n": 6,
+    "median_score": 1.948
+   },
+   "crop_70pct": {
+    "alerts": 6,
+    "n": 6,
+    "median_score": 3.259
+   },
+   "crop_50pct": {
+    "alerts": 6,
+    "n": 6,
+    "median_score": 3.927
+   },
+   "threshold": 1.715
+  }
+ },
+ "rows": [
+  {
+   "product": "metal_nut",
+   "image": "000.png",
+   "full_frame": {
+    "score": 2.139,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 2.389,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 3.154,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.229,
+    "alert": true
+   },
+   "threshold": 2.342
+  },
+  {
+   "product": "metal_nut",
+   "image": "001.png",
+   "full_frame": {
+    "score": 2.089,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 2.242,
+    "alert": false
+   },
+   "crop_70pct": {
+    "score": 3.039,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.048,
+    "alert": true
+   },
+   "threshold": 2.342
+  },
+  {
+   "product": "metal_nut",
+   "image": "002.png",
+   "full_frame": {
+    "score": 2.313,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 2.404,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 3.486,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.042,
+    "alert": true
+   },
+   "threshold": 2.342
+  },
+  {
+   "product": "metal_nut",
+   "image": "003.png",
+   "full_frame": {
+    "score": 2.136,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 2.472,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 2.815,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.131,
+    "alert": true
+   },
+   "threshold": 2.342
+  },
+  {
+   "product": "metal_nut",
+   "image": "004.png",
+   "full_frame": {
+    "score": 2.197,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 2.314,
+    "alert": false
+   },
+   "crop_70pct": {
+    "score": 2.974,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.145,
+    "alert": true
+   },
+   "threshold": 2.342
+  },
+  {
+   "product": "metal_nut",
+   "image": "005.png",
+   "full_frame": {
+    "score": 2.191,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 2.167,
+    "alert": false
+   },
+   "crop_70pct": {
+    "score": 2.837,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.493,
+    "alert": true
+   },
+   "threshold": 2.342
+  },
+  {
+   "product": "metal_nut",
+   "image": "006.png",
+   "full_frame": {
+    "score": 2.133,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 2.423,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 2.855,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.648,
+    "alert": true
+   },
+   "threshold": 2.342
+  },
+  {
+   "product": "metal_nut",
+   "image": "007.png",
+   "full_frame": {
+    "score": 2.122,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 2.351,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 3.022,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.343,
+    "alert": true
+   },
+   "threshold": 2.342
+  },
+  {
+   "product": "bottle",
+   "image": "000.png",
+   "full_frame": {
+    "score": 1.468,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 1.981,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 3.282,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.69,
+    "alert": true
+   },
+   "threshold": 1.715
+  },
+  {
+   "product": "bottle",
+   "image": "001.png",
+   "full_frame": {
+    "score": 1.489,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 1.88,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 3.12,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 4.091,
+    "alert": true
+   },
+   "threshold": 1.715
+  },
+  {
+   "product": "bottle",
+   "image": "002.png",
+   "full_frame": {
+    "score": 1.451,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 2.03,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 3.274,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.943,
+    "alert": true
+   },
+   "threshold": 1.715
+  },
+  {
+   "product": "bottle",
+   "image": "003.png",
+   "full_frame": {
+    "score": 1.463,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 1.903,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 3.224,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.927,
+    "alert": true
+   },
+   "threshold": 1.715
+  },
+  {
+   "product": "bottle",
+   "image": "004.png",
+   "full_frame": {
+    "score": 1.472,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 1.879,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 3.226,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.866,
+    "alert": true
+   },
+   "threshold": 1.715
+  },
+  {
+   "product": "bottle",
+   "image": "005.png",
+   "full_frame": {
+    "score": 1.479,
+    "alert": false
+   },
+   "crop_90pct": {
+    "score": 1.948,
+    "alert": true
+   },
+   "crop_70pct": {
+    "score": 3.259,
+    "alert": true
+   },
+   "crop_50pct": {
+    "score": 3.816,
+    "alert": true
+   },
+   "threshold": 1.715
+  }
+ ]
+}

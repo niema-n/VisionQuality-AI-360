@@ -1,0 +1,46 @@
+[project]
+name = "vq-ms07-authentication"
+version = "0.1.0"
+description = "VisionQuality AI 360 authentication and authorization service"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "alembic>=1.16,<2",
+    "argon2-cffi>=25.1,<26",
+    "fastapi>=0.168,<1",
+    "psycopg[binary]>=3.2.10,<4",
+    "pydantic>=2.11,<3",
+    "pydantic-settings>=2.10,<3",
+    "pyjwt[crypto]>=2.15.1,<3",
+    "sqlalchemy>=2.0.44,<2.1",
+    "uvicorn>=0.35,<1",
+    "vq360-jwt-contract==1.0.0",
+]
+
+[project.scripts]
+ms07 = "ms07_authentication.cli:main"
+
+[dependency-groups]
+dev = ["httpx2>=2.18,<3", "pytest>=8.4,<10", "ruff>=0.14,<1"]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "ms07_authentication"
+
+[tool.uv.sources]
+vq360-jwt-contract = { path = "../../packages/vq360-jwt-contract" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["postgres: integration test requiring an isolated PostgreSQL database"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP"]

@@ -1,0 +1,32 @@
+{
+ "dataset": "Edge Impulse - Visual Anomaly Detection - Flat washers (project 497653)",
+ "checked": "2026-12-27",
+ "sources": {
+  "docs_page": "https://docs.edgeimpulse.com/datasets/image/flat-washers.md -> License: BSD 3-Clause Clear (copy: docs/refactoring/l15c3c/ei_flat_washers.md)",
+  "studio_public_project": "https://studio.edgeimpulse.com/public/497653/latest -> version 7, last modified 2026-12-07, licence link BSD-3-Clause-Clear, no Apache mention in the fetched page (local copy evidence/l15c3c/licences/studio_497653.html, sha256 2ff7470a163eb044...)",
+  "spdx_text": "Clear BSD License, SPDX BSD-3-Clause-Clear (local copy evidence/l15c3c/licences/bsd3clear.txt)",
+  "earlier_conflict": "A search snippet and an older project version (v6) listed Apache-2.0; the current official pages (docs and Studio v7) agree on BSD-3-Clause-Clear. The downloaded ZIP (CDN, Last-Modified 2024-10-04) predates v7, so either permissive licence may have applied at its publication."
+ },
+ "scope": "464 images collected by the Edge Impulse team (one flat washer, two backgrounds); no people and no third-party content identified; the archive README.txt carries no separate licence or copyright line.",
+ "rights": {
+  "use": "permitted (both licences)",
+  "modification": "permitted (both licences)",
+  "model_training_and_derived_weights": "not restricted by BSD-3-Clause-Clear or Apache-2.0; no clause reserves ML use",
+  "redistribution_of_images": "permitted with the licence notice and disclaimer retained; the owner's name may not be used to endorse; no patent licence under BSD-3-Clause-Clear",
+  "commercial_use": "not forbidden by either licence"
+ },
+ "residual_uncertainties": [
+  "the archive carries no copyright line: attribute to 'Edge Impulse' as the dataset page does and keep the licence text with any redistribution",
+  "which of BSD-3-Clause-Clear / Apache-2.0 applied to the 2024 ZIP cannot be determined from the archive; both allow the use made here",
+  "nothing is stated about rights in the physical washer design (irrelevant to image use)"
+ ],
+ "decision": "TRAINING_ALLOWED_LOCAL_ACADEMIC",
+ "training_allowed": true,
+ "conditions": [
+  "local academic experiment only",
+  "keep the notice and the SPDX text with the dataset and with any model card",
+  "derived weights are not redistributed before the owner decides, although the licence would allow it",
+  "the model is not promoted and does not qualify a product"
+ ],
+ "block_rule": "If the owner doubts these sources, training is blocked: set training_allowed to false and washer_runner.py --check then refuses (exit 2)."
+}

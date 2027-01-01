@@ -1,0 +1,218 @@
+{
+ "smoke": false,
+ "experiment": "E2a",
+ "phase": "confirm",
+ "parameters": {
+  "augment": "none",
+  "size": 384,
+  "backbone": "resnet18",
+  "layers": [
+   "layer2",
+   "layer3"
+  ],
+  "coreset_sampling_ratio": 0.005,
+  "neighbors": 1
+ },
+ "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+ "seed": 42,
+ "model_sha256": "13f6095e1f7c7f5b6f4ab318f27fc9539e9cff5cedf234e18fe68265d542d55f",
+ "confirm_scores": {
+  "mvtec_ad-screw-test-good-000": 1.7128616571426392,
+  "mvtec_ad-screw-test-good-003": 1.8046870231628418,
+  "mvtec_ad-screw-test-good-006": 1.7549726963043213,
+  "mvtec_ad-screw-test-good-007": 1.7796677350997925,
+  "mvtec_ad-screw-test-good-011": 1.7645492553710938,
+  "mvtec_ad-screw-test-good-014": 1.806388258934021,
+  "mvtec_ad-screw-test-good-016": 1.8244116306304932,
+  "mvtec_ad-screw-test-good-017": 1.7285112142562866,
+  "mvtec_ad-screw-test-good-018": 1.8378698825836182,
+  "mvtec_ad-screw-test-good-022": 1.7382779121398926,
+  "mvtec_ad-screw-test-good-024": 1.7994557619094849,
+  "mvtec_ad-screw-test-good-026": 1.7693803310394287,
+  "mvtec_ad-screw-test-good-027": 1.7126344442367554,
+  "mvtec_ad-screw-test-good-028": 1.799659252166748,
+  "mvtec_ad-screw-test-good-029": 1.7484036684036255,
+  "mvtec_ad-screw-test-good-031": 1.8178353309631348,
+  "mvtec_ad-screw-test-good-032": 1.7935627698898315,
+  "mvtec_ad-screw-test-good-033": 1.7420352697372437,
+  "mvtec_ad-screw-test-good-034": 1.7462941408157349,
+  "mvtec_ad-screw-test-good-036": 1.774207353591919,
+  "mvtec_ad-screw-test-manipulated_front-001": 2.1892688274383545,
+  "mvtec_ad-screw-test-manipulated_front-002": 1.9325671195983887,
+  "mvtec_ad-screw-test-manipulated_front-005": 2.098569393157959,
+  "mvtec_ad-screw-test-manipulated_front-010": 2.540619373321533,
+  "mvtec_ad-screw-test-manipulated_front-011": 2.0080997943878174,
+  "mvtec_ad-screw-test-manipulated_front-012": 2.027189016342163,
+  "mvtec_ad-screw-test-manipulated_front-013": 1.9239877462387085,
+  "mvtec_ad-screw-test-manipulated_front-017": 1.8785569667816162,
+  "mvtec_ad-screw-test-manipulated_front-018": 2.043423891067505,
+  "mvtec_ad-screw-test-manipulated_front-019": 1.9690124988555908,
+  "mvtec_ad-screw-test-manipulated_front-020": 1.9083271026611328,
+  "mvtec_ad-screw-test-manipulated_front-022": 2.023526668548584,
+  "mvtec_ad-screw-test-scratch_head-000": 2.394258737564087,
+  "mvtec_ad-screw-test-scratch_head-001": 2.418449878692627,
+  "mvtec_ad-screw-test-scratch_head-003": 2.099759340286255,
+  "mvtec_ad-screw-test-scratch_head-004": 2.4828402996063232,
+  "mvtec_ad-screw-test-scratch_head-006": 2.0520360469818115,
+  "mvtec_ad-screw-test-scratch_head-007": 2.254805088043213,
+  "mvtec_ad-screw-test-scratch_head-008": 2.4033780097961426,
+  "mvtec_ad-screw-test-scratch_head-011": 2.4802591800689697,
+  "mvtec_ad-screw-test-scratch_head-019": 2.1244590282440186,
+  "mvtec_ad-screw-test-scratch_head-020": 2.293269395828247,
+  "mvtec_ad-screw-test-scratch_head-021": 2.303271770477295,
+  "mvtec_ad-screw-test-scratch_head-023": 2.178142547607422,
+  "mvtec_ad-screw-test-scratch_neck-004": 2.704832077026367,
+  "mvtec_ad-screw-test-scratch_neck-005": 1.955493688583374,
+  "mvtec_ad-screw-test-scratch_neck-006": 2.506822347640991,
+  "mvtec_ad-screw-test-scratch_neck-007": 2.6679158210754395,
+  "mvtec_ad-screw-test-scratch_neck-008": 3.053203582763672,
+  "mvtec_ad-screw-test-scratch_neck-009": 2.885586977005005,
+  "mvtec_ad-screw-test-scratch_neck-010": 2.4882993698120117,
+  "mvtec_ad-screw-test-scratch_neck-013": 2.7615299224853516,
+  "mvtec_ad-screw-test-scratch_neck-016": 2.7563676834106445,
+  "mvtec_ad-screw-test-scratch_neck-019": 2.6981399059295654,
+  "mvtec_ad-screw-test-scratch_neck-023": 2.3710780143737793,
+  "mvtec_ad-screw-test-scratch_neck-024": 2.8468189239501953,
+  "mvtec_ad-screw-test-thread_side-005": 2.6239373683929443,
+  "mvtec_ad-screw-test-thread_side-007": 2.062056541442871,
+  "mvtec_ad-screw-test-thread_side-008": 1.9000734090805054,
+  "mvtec_ad-screw-test-thread_side-010": 2.0726120471954346,
+  "mvtec_ad-screw-test-thread_side-012": 1.8318599462509155,
+  "mvtec_ad-screw-test-thread_side-013": 2.029479742050171,
+  "mvtec_ad-screw-test-thread_side-014": 2.1612565517425537,
+  "mvtec_ad-screw-test-thread_side-015": 2.00695538520813,
+  "mvtec_ad-screw-test-thread_side-017": 2.1226024627685547,
+  "mvtec_ad-screw-test-thread_side-019": 2.123321771621704,
+  "mvtec_ad-screw-test-thread_side-020": 1.9227932691574097,
+  "mvtec_ad-screw-test-thread_top-000": 2.395895004272461,
+  "mvtec_ad-screw-test-thread_top-001": 2.3979616165161133,
+  "mvtec_ad-screw-test-thread_top-002": 2.338308334350586,
+  "mvtec_ad-screw-test-thread_top-005": 2.866878032684326,
+  "mvtec_ad-screw-test-thread_top-009": 2.257157325744629,
+  "mvtec_ad-screw-test-thread_top-010": 2.0829856395721436,
+  "mvtec_ad-screw-test-thread_top-012": 2.048203945159912,
+  "mvtec_ad-screw-test-thread_top-016": 2.158799171447754,
+  "mvtec_ad-screw-test-thread_top-018": 2.2176480293273926,
+  "mvtec_ad-screw-test-thread_top-021": 2.47131609916687,
+  "mvtec_ad-screw-test-thread_top-022": 2.3673505783081055
+ },
+ "policies": {
+  "val_q95": 1.9636362791061401
+ },
+ "confirm_metrics": {
+  "auroc": 0.9991379310344828,
+  "policies": {
+   "val_q95": {
+    "threshold": 1.9636362791061401,
+    "tp": 50,
+    "fn": 8,
+    "fp": 0,
+    "tn": 20,
+    "recall": 0.8620689655172413,
+    "recall_wilson95": [
+     0.751,
+     0.928
+    ],
+    "fpr": 0.0,
+    "fpr_wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "val_q99": {
+    "threshold": 2.228605031967163,
+    "tp": 28,
+    "fn": 30,
+    "fp": 0,
+    "tn": 20,
+    "recall": 0.4827586206896552,
+    "recall_wilson95": [
+     0.359,
+     0.608
+    ],
+    "fpr": 0.0,
+    "fpr_wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "norm_q90": {
+    "threshold": 1.9410591125488281,
+    "tp": 51,
+    "fn": 7,
+    "fp": 0,
+    "tn": 20,
+    "recall": 0.8793103448275862,
+    "recall_wilson95": [
+     0.771,
+     0.94
+    ],
+    "fpr": 0.0,
+    "fpr_wilson95": [
+     0.0,
+     0.161
+    ]
+   }
+  },
+  "by_defect_type": {
+   "manipulated_front": {
+    "n": 12,
+    "recall": 0.667,
+    "auroc_vs_good": 1.0,
+    "median_score": 2.0158
+   },
+   "scratch_head": {
+    "n": 12,
+    "recall": 1.0,
+    "auroc_vs_good": 1.0,
+    "median_score": 2.2983
+   },
+   "scratch_neck": {
+    "n": 12,
+    "recall": 0.917,
+    "auroc_vs_good": 1.0,
+    "median_score": 2.7015
+   },
+   "thread_side": {
+    "n": 11,
+    "recall": 0.727,
+    "auroc_vs_good": 0.995,
+    "median_score": 2.0621
+   },
+   "thread_top": {
+    "n": 11,
+    "recall": 1.0,
+    "auroc_vs_good": 1.0,
+    "median_score": 2.3383
+   }
+  },
+  "by_area_tertile": {
+   "small": {
+    "n": 20,
+    "recall": 0.75,
+    "auroc_vs_good": 1.0,
+    "median_area_ratio": 0.0016746550000000002
+   },
+   "medium": {
+    "n": 19,
+    "recall": 0.895,
+    "auroc_vs_good": 1.0,
+    "median_area_ratio": 0.0028429
+   },
+   "large": {
+    "n": 19,
+    "recall": 0.947,
+    "auroc_vs_good": 0.997,
+    "median_area_ratio": 0.00435543
+   }
+  }
+ },
+ "latency_ms": {
+  "p50": 228.8,
+  "p95": 313.3
+ },
+ "test_images_read": 78,
+ "test_ids_read_sha256": "d03fd76765c5d7547f2e1db62e8ebe461bb407eeb8f452fafecb534678c8e570",
+ "confirm_ids_read": 78,
+ "peak_rss_mib": 679.9
+}

@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vq360
+  labels:
+    app.kubernetes.io/part-of: visionquality-ai-360
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: vq360-quota
+  namespace: vq360
+spec:
+  hard:
+    requests.cpu: "6"
+    requests.memory: 6Gi
+    limits.cpu: "12"
+    limits.memory: 10Gi
+    persistentvolumeclaims: "12"
+    pods: "40"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: vq360-defaults
+  namespace: vq360
+spec:
+  limits:
+    - type: Container
+      default: {cpu: 500m, memory: 256Mi}
+      defaultRequest: {cpu: 50m, memory: 64Mi}

@@ -1,0 +1,38 @@
+{
+ "streams_1": [
+  {
+   "fps": 5.75,
+   "frames": 115,
+   "p50_ms": 152,
+   "p95_ms": 266,
+   "renew_failures": 0,
+   "seconds": 20.0
+  }
+ ],
+ "streams_3": [
+  {
+   "fps": 5.22,
+   "frames": 105,
+   "p50_ms": 152,
+   "p95_ms": 350,
+   "renew_failures": 0,
+   "seconds": 20.1
+  },
+  {
+   "fps": 5.22,
+   "frames": 105,
+   "p50_ms": 156,
+   "p95_ms": 342,
+   "renew_failures": 0,
+   "seconds": 20.1
+  },
+  {
+   "fps": 5.87,
+   "frames": 118,
+   "p50_ms": 41,
+   "p95_ms": 282,
+   "renew_failures": 0,
+   "seconds": 20.1
+  }
+ ]
+}

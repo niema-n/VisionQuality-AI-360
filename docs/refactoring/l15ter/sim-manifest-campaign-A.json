@@ -1,0 +1,75 @@
+{
+ "origin": "synthetic",
+ "real_data_used": false,
+ "simulator_version": "l15ter-sim-1",
+ "dataset": "campaign-A",
+ "seed": 20260101,
+ "days": 270,
+ "events": 85855,
+ "scenario_events": [
+  {
+   "type": "gradual_degradation",
+   "product": "bottle",
+   "start_day": 20,
+   "duration_days": 16,
+   "magnitude": 0.14
+  },
+  {
+   "type": "nuisance_drift",
+   "product": "bottle",
+   "start_day": 70,
+   "duration_days": 12,
+   "magnitude": 1.2
+  },
+  {
+   "type": "step_degradation",
+   "product": "metal_nut",
+   "start_day": 95,
+   "duration_days": 9,
+   "magnitude": 0.16
+  },
+  {
+   "type": "intermittent",
+   "product": "bottle",
+   "start_day": 125,
+   "duration_days": 30,
+   "magnitude": 0.13,
+   "episodes": 4
+  },
+  {
+   "type": "gradual_degradation",
+   "product": "metal_nut",
+   "start_day": 165,
+   "duration_days": 18,
+   "magnitude": 0.15
+  },
+  {
+   "type": "nuisance_drift",
+   "product": "metal_nut",
+   "start_day": 190,
+   "duration_days": 10,
+   "magnitude": 1.4
+  },
+  {
+   "type": "step_degradation",
+   "product": "bottle",
+   "start_day": 215,
+   "duration_days": 8,
+   "magnitude": 0.18
+  },
+  {
+   "type": "intermittent",
+   "product": "metal_nut",
+   "start_day": 235,
+   "duration_days": 28,
+   "magnitude": 0.12,
+   "episodes": 3
+  }
+ ],
+ "files": {
+  "events.parquet": "aa4122023d47928c0dcb6be93c160ab0acf0b13ad76d4757c484d31f2d3e5844",
+  "truth.parquet": "7caad397425e4fbca69ec24209b68e6bddcc9d14dcce8f6c4c833873b612c472"
+ },
+ "scenarios_sha256": "6accb8260cd0bd4b51de967d7fb78e1445ac9eb511d3d49f9ffe3e0063fb819f",
+ "note": "SYNTHETIC: tests the pipeline and the protocol; says nothing about real performance. Latent truth is in truth.parquet only."
+}

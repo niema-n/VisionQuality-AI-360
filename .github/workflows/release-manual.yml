@@ -1,0 +1,53 @@
+# VisionQuality AI 360 - manual delivery bundle (L16.2). workflow_dispatch ONLY: nothing is published, pushed, tagged or deployed.
+# It builds the portable images from tracked files, writes an SBOM and SHA-256 checksums, and keeps them as a WORKFLOW ARTIFACT
+# for the owner to download and review. No registry login, no release, no deployment, no model weight, no secret.
+name: release-manual
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "Label of the bundle (letters, digits, dot, dash)"
+        required: true
+        default: "manual"
+permissions: {}
+jobs:
+  bundle:
+    name: Delivery bundle (artifact only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      BUNDLE_LABEL: ${{ inputs.label }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Check the label
+        run: |
+          printf '%s' "$BUNDLE_LABEL" | grep -Eq '^[A-Za-z0-9.-]{1,40}$'
+      - name: Build the light images and save their digests
+        run: |
+          python docker/net4/net4.py build vq360-ms07 vq360-ms04-tracking vq360-ms04-registry vq360-ms01 vq360-frontend
+          mkdir -p bundle
+          docker image ls --no-trunc --format '{{.Repository}}:{{.Tag}} {{.ID}}' | grep '^vq360-' | sort > bundle/images.txt
+      - name: Tracked source archive and checksums
+        run: |
+          git archive --format=tar.gz -o "bundle/visionquality-ai-360-${BUNDLE_LABEL}.tar.gz" HEAD
+          git rev-parse HEAD > bundle/commit.txt
+          (cd bundle && sha256sum -- * > SHA256SUMS)
+      - name: CycloneDX SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: cyclonedx
+          output: bundle/sbom.cdx.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: delivery-bundle
+          path: bundle
+          retention-days: 14

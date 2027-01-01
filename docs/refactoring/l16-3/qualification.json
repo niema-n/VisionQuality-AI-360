@@ -1,0 +1,68 @@
+{
+  "context": "kind-vq360",
+  "seconds": 174,
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "check": "workloads ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "probe pods ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "accounts provisioned (admin, operator)",
+      "ok": true,
+      "detail": "values not printed"
+    },
+    {
+      "check": "JWT login through the Service DNS name ms07-auth",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "JWKS served (RS256 key)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "RBAC: no token 401, operator 403, administrator 200",
+      "ok": true,
+      "detail": "(401, 403, 200)"
+    },
+    {
+      "check": "NetworkPolicy enforced: intruder blocked, labelled client allowed",
+      "ok": true,
+      "detail": "intruder->api blocked=True, intruder->portal blocked=True, client->api allowed=True"
+    },
+    {
+      "check": "NetworkPolicy enforced: client cannot reach PostgreSQL directly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "persistence: administrator still logs in after PostgreSQL pod restart (same PVC)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "API pod restart: token issued before the restart is still accepted",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "check": "rolling update: no failed readiness check while replacing the pod",
+      "ok": true,
+      "detail": "3 checks, 0 failed, revision 5 -> 6"
+    },
+    {
+      "check": "rollback: previous revision restored and ready",
+      "ok": true,
+      "detail": "{\"app\":\"ms07-api\",\"tier\":\"app\"}"
+    }
+  ]
+}

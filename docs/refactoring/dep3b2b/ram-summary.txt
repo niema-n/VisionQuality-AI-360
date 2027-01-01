@@ -1,0 +1,1 @@
+samples 1836 min_free_gb 3.41 max_free_gb 6.04 suspend_or_abort_samples 0 span_min 61.3

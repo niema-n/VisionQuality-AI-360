@@ -1,0 +1,33 @@
+[project]
+name = "vq360-ms05-quality-intelligence"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "evidently>=0.7.23,<0.8",
+    "fastapi>=0.115,<1",
+    "pandas>=2.2,<3",
+    "prefect>=3.9,<4",
+    "pydantic-settings>=2.10,<3",
+    "uvicorn>=0.35,<1",
+    "vq360-jwt-contract==1.0.0",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.28", "pytest>=8", "ruff>=0.12"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+vq360-jwt-contract = { path = "../../packages/vq360-jwt-contract" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "W"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::SyntaxWarning"]

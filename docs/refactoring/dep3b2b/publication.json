@@ -1,0 +1,59 @@
+{
+ "checks": [
+  {
+   "check": "accounts provisioned",
+   "ok": true,
+   "detail": "values not printed"
+  },
+  {
+   "check": "MS07 logins (data engineer, viewer, other audience)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "catalogue empty before the first publication",
+   "ok": true,
+   "detail": "200 []"
+  },
+  {
+   "check": "publisher refuses: no token 401, viewer 403, wrong audience 401, tampered 401",
+   "ok": true,
+   "detail": "{'no token': 401, 'viewer': 403, 'wrong audience': 401, 'tampered': 401}"
+  },
+  {
+   "check": "strict TLS: refused without the session CA",
+   "ok": true,
+   "detail": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai"
+  },
+  {
+   "check": "first transfer from an empty catalogue",
+   "ok": true,
+   "detail": "200 references 85, unique objects 83, uploaded 83"
+  },
+  {
+   "check": "idempotent second call (same operation, nothing uploaded)",
+   "ok": true,
+   "detail": "200 uploaded 0"
+  },
+  {
+   "check": "catalogue: dataset listed, Gold with parent Silver",
+   "ok": true,
+   "detail": "datasets ['synthetic-disc'], versions 2"
+  },
+  {
+   "check": "publications ready (bronze/silver/gold or gold)",
+   "ok": true,
+   "detail": "['gold']"
+  },
+  {
+   "check": "RBAC on the catalogue: viewer 403, no token 401",
+   "ok": true,
+   "detail": "(403, 401)"
+  },
+  {
+   "check": "persistence after database and object-store restart",
+   "ok": true,
+   "detail": "datasets ['synthetic-disc'], uploaded 0"
+  }
+ ]
+}

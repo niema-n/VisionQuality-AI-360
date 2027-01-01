@@ -1,0 +1,6 @@
+outs:
+- md5: 201e67617de89ab6e63995a8d9a4b526.dir
+  size: 267539
+  nfiles: 7
+  hash: md5
+  path: bronze-silver

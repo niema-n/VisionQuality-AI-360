@@ -1,0 +1,16 @@
+# Overlay for services/ms07-authentication/compose.yaml: a private image tag, so that the principal
+# instance image (visionquality360-authentication:dev) is never rebuilt or retagged, and pinned subnets.
+services:
+  migrate:
+    image: ${MS07_IMAGE}
+  api:
+    image: ${MS07_IMAGE}
+  authority:
+    image: ${MS07_IMAGE}
+networks:
+  auth:
+    ipam: {config: [{subnet: "${VQ_AUTH_SUBNET:-${VQ_SUBNET_BASE}.0/28}"}]}  # DEP.3A.3: the main stack sets a /26 (a /28 holds 13 hosts)
+  database:
+    ipam: {config: [{subnet: "${VQ_SUBNET_BASE}.16/28"}]}
+  http:
+    ipam: {config: [{subnet: "${VQ_SUBNET_BASE}.32/28"}]}

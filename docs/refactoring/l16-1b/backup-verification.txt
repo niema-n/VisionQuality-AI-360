@@ -1,0 +1,122 @@
+pg_dump {"db": "ms07", "rc": 0, "bytes": 204714}
+pg_dump {"db": "ms03", "rc": 0, "bytes": 16241}
+stopped {"containers": 19}
+archive {"volume": "vq360-l15b-verify-ms07_database_data", "rc": 0, "bytes": 10502829}
+archive {"volume": "vq360-l15b-verify-ms06_history", "rc": 0, "bytes": 4175}
+archive {"volume": "vq360-l15b-verify-portal_studio", "rc": 0, "bytes": 41626982}
+archive {"volume": "vq360-l15c-bundle-ms04_tracking", "rc": 0, "bytes": 160883}
+archive {"volume": "vq360-l15c-bundle-ms04_artifacts", "rc": 0, "bytes": 380248094}
+archive {"volume": "vq360-l15c-bundle-ms04_governance", "rc": 0, "bytes": 14874}
+archive {"volume": "vq360-l15c-ms01_inspections", "rc": 0, "bytes": 76520536}
+archive {"volume": "vq360-l15c-ms03_catalogue", "rc": 0, "bytes": 6690991}
+archive {"volume": "vq360-l15c-ms03_objects", "rc": 0, "bytes": 9080}
+archive {"volume": "vq360-l15c-ms05_prefect", "rc": 0, "bytes": 14612074}
+archive {"volume": "vq360-l15c-ms05_quality", "rc": 0, "bytes": 433277}
+sha256 {"files": 13}
+state_copied {"files": 56}
+image_tags {"images": ["visionquality360-data-engineering:net7", "vq360-frontend:net10", "vq360-ms01:net9", "vq360-ms02:net9", "vq360-ms03-minio:l05", "vq360-ms04-registry:net7", "vq360-ms04-tracking:net7", "vq360-ms05:net10", "vq360-ms06:net7", "vq36
+{
+ "sha256_mismatches": [],
+ "archives": {
+  "vq360-l15b-verify-ms06_history.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  },
+  "vq360-l15b-verify-ms07_database_data.tgz": {
+   "rc": 0,
+   "files": "files=1301",
+   "stderr": ""
+  },
+  "vq360-l15b-verify-portal_studio.tgz": {
+   "rc": 0,
+   "files": "files=163",
+   "stderr": ""
+  },
+  "vq360-l15c-bundle-ms04_artifacts.tgz": {
+   "rc": 0,
+   "files": "files=340",
+   "stderr": ""
+  },
+  "vq360-l15c-bundle-ms04_governance.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  },
+  "vq360-l15c-bundle-ms04_tracking.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  },
+  "vq360-l15c-ms01_inspections.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  },
+  "vq360-l15c-ms03_catalogue.tgz": {
+   "rc": 0,
+   "files": "files=1299",
+   "stderr": ""
+  },
+  "vq360-l15c-ms03_objects.tgz": {
+   "rc": 0,
+   "files": "files=28",
+   "stderr": ""
+  },
+  "vq360-l15c-ms05_prefect.tgz": {
+   "rc": 0,
+   "files": "files=2",
+   "stderr": ""
+  },
+  "vq360-l15c-ms05_quality.tgz": {
+   "rc": 0,
+   "files": "files=1",
+   "stderr": ""
+  }
+ },
+ "sqlite_integrity": {
+  "vq360-l15b-verify-ms06_history.tgz": {
+   "assistant.db": "ok"
+  },
+  "vq360-l15c-bundle-ms04_governance.tgz": {
+   "registry.db": "ok"
+  },
+  "vq360-l15c-bundle-ms04_tracking.tgz": {
+   "mlflow.db": "ok"
+  },
+  "vq360-l15c-ms01_inspections.tgz": {
+   "workflow.db": "ok"
+  },
+  "vq360-l15c-ms05_prefect.tgz": {
+   "prefect.db": "ok"
+  },
+  "vq360-l15c-ms05_quality.tgz": {
+   "quality.db": "ok"
+  }
+ },
+ "postgres_restore": {
+  "ms03": {
+   "restore_rc": 0,
+   "public_tables": [
+    "9"
+   ],
+   "stderr": ""
+  },
+  "ms07": {
+   "restore_rc": 0,
+   "public_tables": [
+    "9"
+   ],
+   "stderr": ""
+  }
+ },
+ "ms04_artifacts": {
+  "manifest_files": 316,
+  "files_in_backup": 340,
+  "missing": [],
+  "different": []
+ },
+ "ok": true
+}
+
+backup finished rc= 0 in 395 s

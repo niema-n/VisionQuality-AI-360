@@ -1,0 +1,201 @@
+name: vq360-ms03-data
+
+x-persistence: &persistence
+  image: visionquality360-data-engineering:l05
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  cpus: 2
+  mem_limit: 768m
+  pids_limit: 96
+
+x-db-env: &db-env
+  MS03_DB_HOST: db
+
+services:
+  db:
+    image: postgres:17-bookworm
+    user: "999:999"
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=24", "-c", "log_min_error_statement=panic"]
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1
+    mem_limit: 384m
+    pids_limit: 96
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/db-admin-password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=peer
+    volumes:
+      - catalogue:/var/lib/postgresql/data
+      - ./docker/init-postgres.sh:/docker-entrypoint-initdb.d/10-ms03.sh:ro
+    secrets: [db-password, db-admin-password]
+    networks: [database]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-U", "ms03", "-d", "ms03"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  object-storage:
+    image: vq360-ms03-minio:l05
+    build: ./docker/minio
+    read_only: true
+    tmpfs: ["/tmp:uid=10001,gid=10001,mode=0700"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    cpus: 1
+    mem_limit: 512m
+    pids_limit: 96
+    volumes:
+      - objects:/data
+    secrets: [minio-admin-user, minio-admin-password]
+    networks: [storage]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:9000/minio/health/live', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  object-init:
+    image: vq360-ms03-minio:l05
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:uid=10001,gid=10001,mode=0700"]
+    entrypoint: ["sh", "/opt/ms03/init.sh"]
+    secrets: [minio-admin-user, minio-admin-password, minio-app-user, minio-app-password]
+    networks: [storage]
+    depends_on:
+      object-storage:
+        condition: service_healthy
+
+  migrate:
+    <<: *persistence
+    command: ["ms03-persistence", "migrate"]
+    healthcheck: { disable: true }
+    environment: *db-env
+    secrets: [db-password]
+    networks: [database]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *persistence
+    build:
+      context: .
+      target: runtime
+      additional_contexts:
+        jwt-contract: ../../packages/vq360-jwt-contract
+    environment:
+      <<: *db-env
+      MS03_JWT_ISSUER: ${MS03_JWT_ISSUER:-http://127.0.0.1:8107}
+      MS03_JWKS_URL: ${MS03_JWKS_URL:-http://ms07-auth:8000/.well-known/jwks.json}
+    ports: ["127.0.0.1:${MS03_PERSISTENCE_PORT:-8113}:8000"]
+    volumes:
+      - ${MS03_DATASETS_HOST_DIR:?set MS03_DATASETS_HOST_DIR}:/data/datasets:ro
+      - ${MS03_REPORTS_HOST_DIR:?set MS03_REPORTS_HOST_DIR}:/data/reports:ro
+    secrets: [db-password]
+    networks:
+      database: {}
+      http: {}
+      # the gateway routes the PostgreSQL catalogue here; MS01's file-based `data` service has no catalogue database
+      auth: {aliases: [ms03-catalogue]}
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  publisher:
+    <<: *persistence
+    profiles: [publication]
+    environment:
+      <<: *db-env
+      MS03_JWT_ISSUER: ${MS03_JWT_ISSUER:-http://127.0.0.1:8107}
+      MS03_AUTHORITY_ORIGIN: https://ms07-authority:8443
+    command: ["uvicorn", "ms03_data_engineering.api.app:create_app", "--factory", "--host", "0.0.0.0",
+              "--port", "8443", "--ssl-certfile", "/run/secrets/publisher-cert",
+              "--ssl-keyfile", "/run/secrets/publisher-key", "--no-access-log", "--no-proxy-headers",
+              "--limit-concurrency", "24"]
+    ports: ["127.0.0.1:${MS03_PUBLICATION_PORT:-8114}:8443"]
+    volumes:
+      - ${MS03_DATASETS_HOST_DIR:?set MS03_DATASETS_HOST_DIR}:/data/datasets:ro
+      - ${MS03_REPORTS_HOST_DIR:?set MS03_REPORTS_HOST_DIR}:/data/reports:ro
+      - ${MS03_PIPELINE_HOST_DIR:-../../evidence/ms03-l03/final-output}:/data/silver:ro
+      - ${MS03_GOLD_HOST_DIR:-../../evidence/ms03-l04/gold}:/data/gold:ro
+    secrets: [db-password, minio-app-user, minio-app-password, session-ca, ms03-service-secret, publisher-cert, publisher-key]
+    networks:
+      database: {}
+      http: {}
+      storage: {}
+      # the portal gateway sends the publication POST here over verified TLS (never the plain-HTTP API, which refuses it)
+      auth: {aliases: [ms03-publisher]}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl,urllib.request as u; u.urlopen('https://127.0.0.1:8443/health/ready', context=ssl.create_default_context(cafile='/run/secrets/session-ca'), timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      object-init:
+        condition: service_completed_successfully
+
+  job:
+    <<: *persistence
+    profiles: [jobs]
+    command: ["ms03-persistence", "--help"]
+    healthcheck: { disable: true }
+    environment: *db-env
+    tmpfs: ["/tmp:uid=10001,gid=10001,mode=0700"]
+    volumes:
+      - ${MS03_DATASETS_HOST_DIR:?set MS03_DATASETS_HOST_DIR}:/data/datasets:ro
+      - ${MS03_PIPELINE_HOST_DIR:-../../evidence/ms03-l03/final-output}:/data/silver:ro
+      - ${MS03_GOLD_HOST_DIR:-../../evidence/ms03-l04/gold}:/data/gold:ro
+      - ${MS03_RESTORE_HOST_DIR:-../../evidence/ms03-l05/restored}:/restored
+    secrets: [db-password, minio-app-user, minio-app-password]
+    networks: [database, storage]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      object-init:
+        condition: service_completed_successfully
+
+networks:
+  database: { internal: true }
+  storage: { internal: true }
+  http: {}
+  auth:
+    name: ${VQ360_AUTH_NETWORK:-vq360-auth-services}
+    external: true
+
+volumes:
+  catalogue:
+  objects:
+
+secrets:
+  db-password:
+    file: ${MS03_PERSISTENCE_SECRETS_DIR:-./.secrets/l05}/db-password
+  db-admin-password:
+    file: ${MS03_PERSISTENCE_SECRETS_DIR:-./.secrets/l05}/db-admin-password
+  minio-admin-user:
+    file: ${MS03_PERSISTENCE_SECRETS_DIR:-./.secrets/l05}/minio-admin-user
+  minio-admin-password:
+    file: ${MS03_PERSISTENCE_SECRETS_DIR:-./.secrets/l05}/minio-admin-password
+  minio-app-user:
+    file: ${MS03_PERSISTENCE_SECRETS_DIR:-./.secrets/l05}/minio-app-user
+  minio-app-password:
+    file: ${MS03_PERSISTENCE_SECRETS_DIR:-./.secrets/l05}/minio-app-password
+  session-ca:
+    file: ${VQ360_SESSION_SECRETS_DIR:-../../.secrets/l051}/ca.pem
+  ms03-service-secret:
+    file: ${VQ360_SESSION_SECRETS_DIR:-../../.secrets/l051}/ms03-service-secret
+  publisher-cert:
+    file: ${VQ360_SESSION_SECRETS_DIR:-../../.secrets/l051}/publisher.pem
+  publisher-key:
+    file: ${VQ360_SESSION_SECRETS_DIR:-../../.secrets/l051}/publisher-key.pem

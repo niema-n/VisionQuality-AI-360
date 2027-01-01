@@ -1,0 +1,52 @@
+{
+ "reuse": {
+  "first_ms": 904,
+  "second_ms": 158,
+  "first": [
+   true,
+   true
+  ],
+  "exchanges": 1
+ },
+ "concurrent_8_callers": {
+  "exchanges": 1
+ },
+ "user_session_revocation": {
+  "before": [
+   true,
+   true
+  ],
+  "delete_session_status": 204,
+  "after": [
+   false,
+   false
+  ],
+  "after_ms": 73,
+  "bearer_exchanges": 1,
+  "claim_keys": [
+   "aud",
+   "exp",
+   "iat",
+   "iss",
+   "jti",
+   "nbf",
+   "permissions",
+   "principal_type"
+  ]
+ },
+ "renewal_over_66s": {
+  "exchanges": 2,
+  "expected": 2
+ },
+ "technical_identity_found": true,
+ "disable_status": 200,
+ "disabled_identity": {
+  "fresh_exchange_after_disable": "unavailable",
+  "cached_bearer_still_accepted_for_s": 1.0
+ },
+ "reenable_status": 200,
+ "after_reenable": [
+  true,
+  true
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "portal_static": {
+  "pass": true,
+  "detail": "page, runtime-config and health served"
+ },
+ "anonymous_requests_are_refused": {
+  "pass": true,
+  "detail": {
+   "ms01": 401,
+   "ms02": 401,
+   "ms03": 401,
+   "ms04": 401,
+   "ms05": 401,
+   "ms06": 401
+  }
+ },
+ "role_logins_and_service_scopes": {
+  "pass": true,
+  "detail": {
+   "viewer": [
+    "ms01",
+    "ms02",
+    "ms07"
+   ],
+   "operator": [
+    "ms01",
+    "ms02",
+    "ms06",
+    "ms07"
+   ],
+   "quality": [
+    "ms01",
+    "ms02",
+    "ms04",
+    "ms05",
+    "ms06",
+    "ms07"
+   ],
+   "data": [
+    "ms03",
+    "ms07"
+   ],
+   "ml": [
+    "ms03",
+    "ms04",
+    "ms05",
+    "ms07"
+   ],
+   "admin": [
+    "ms01",
+    "ms02",
+    "ms03",
+    "ms04",
+    "ms05",
+    "ms06",
+    "ms07"
+   ]
+  }
+ },
+ "data_reads_with_own_audience": {
+  "pass": true,
+  "detail": {
+   "ms01": 1,
+   "ms02": 3,
+   "ms03": 2,
+   "ms04": 16,
+   "ms05": 1
+  }
+ },
+ "wrong_audience_token_is_rejected": {
+  "pass": true,
+  "detail": "ms05 token refused by ms04"
+ },
+ "refresh_rotation_and_reuse_detection": {
+  "pass": true,
+  "detail": "rotated; the used token is refused"
+ },
+ "assistant_consults_ms04_and_ms01_through_the_model": {
+  "pass": true,
+  "detail": {
+   "sources": [
+    "ms01",
+    "ms04"
+   ]
+  }
+ },
+ "assistant_abstains_without_delegation_and_viewer_cannot_write": {
+  "pass": true,
+  "detail": "abstention without grants; viewer write -> 403"
+ },
+ "logout_revokes_the_session": {
+  "pass": true,
+  "detail": "token refused after logout"
+ }
+}

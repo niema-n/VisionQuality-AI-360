@@ -1,0 +1,158 @@
+{
+ "product": "qa_l15_c3a4d9",
+ "steps": [
+  {
+   "step": "registry_versions",
+   "versions": [
+    [
+     "f9207d22",
+     1,
+     "DEPLOYED",
+     "98ee7c53b011",
+     true
+    ],
+    [
+     "90295b36",
+     2,
+     "APPROVED",
+     "6db3d3194416",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "initial_state",
+   "generation": 5,
+   "current": "f9207d22",
+   "alternative": "90295b36"
+  },
+  {
+   "step": "approval_history_of_alternative",
+   "status": 200,
+   "events": [
+    [
+     null,
+     null,
+     "2026-12-21T21:23:04"
+    ],
+    [
+     null,
+     null,
+     "2026-12-21T21:23:04"
+    ],
+    [
+     null,
+     null,
+     "2026-12-21T21:23:04"
+    ],
+    [
+     null,
+     null,
+     "2026-12-21T21:23:14"
+    ],
+    [
+     null,
+     null,
+     "2026-12-21T21:23:18"
+    ],
+    [
+     null,
+     null,
+     "2026-12-21T21:23:19"
+    ]
+   ]
+  },
+  {
+   "step": "inference:initial",
+   "l07_run_id": "f9207d22cbfa4f85a51a9762cd582bcd",
+   "model_version": "98ee7c53b011898fdaf255b1b20d900e543476cef5cad42e6b0240ed96e5fa6f",
+   "registry_name": "vq360-qa_l15_c3a4d9-patchcore",
+   "registry_version": 1,
+   "raw_score": 5.20997953414917,
+   "above_threshold": true,
+   "image_threshold": 1.9396134614944458,
+   "decision": "experimental_anomaly"
+  },
+  {
+   "step": "rbac_refusals_for_selection",
+   "viewer": 403,
+   "operator": 403,
+   "ml": 403,
+   "quality": 403,
+   "data": 403
+  },
+  {
+   "step": "stale_generation_refused",
+   "status": 409
+  },
+  {
+   "step": "select_alternative",
+   "status": 200,
+   "body": "{'product': 'qa_l15_c3a4d9', 'environment': 'experimental', 'generation': 6, 'model_id': '90295b36d5314fa0b293848067347028', 'previous_id': 'f9207d22cbfa4f85a51a9762cd582bcd', 'actor': '621b8a60-b819-"
+  },
+  {
+   "step": "inference:after_selection",
+   "l07_run_id": "90295b36d5314fa0b293848067347028",
+   "model_version": "6db3d31944167b60fea8a62fa024ae786847c88f9af53c0f371a8122dd5d4a24",
+   "registry_name": "vq360-qa_l15_c3a4d9-patchcore",
+   "registry_version": 2,
+   "raw_score": 5.1969122886657715,
+   "above_threshold": true,
+   "image_threshold": 1.8118705749511719,
+   "decision": "experimental_anomaly"
+  },
+  {
+   "step": "rollback",
+   "status": 200,
+   "body": "{'product': 'qa_l15_c3a4d9', 'environment': 'experimental', 'generation': 7, 'model_id': 'f9207d22cbfa4f85a51a9762cd582bcd', 'previous_id': '90295b36d5314fa0b293848067347028', 'actor': '621b8a60-b819-"
+  },
+  {
+   "step": "inference:after_rollback",
+   "l07_run_id": "f9207d22cbfa4f85a51a9762cd582bcd",
+   "model_version": "98ee7c53b011898fdaf255b1b20d900e543476cef5cad42e6b0240ed96e5fa6f",
+   "registry_name": "vq360-qa_l15_c3a4d9-patchcore",
+   "registry_version": 1,
+   "raw_score": 5.20997953414917,
+   "above_threshold": true,
+   "image_threshold": 1.9396134614944458,
+   "decision": "experimental_anomaly"
+  },
+  {
+   "step": "restored_identical",
+   "same_sha": true,
+   "same_score": true,
+   "score_changed_between_versions": true
+  },
+  {
+   "step": "history",
+   "entries": [
+    [
+     7,
+     "rollback",
+     "f9207d22"
+    ],
+    [
+     6,
+     "deployment",
+     "90295b36"
+    ],
+    [
+     5,
+     "rollback",
+     "f9207d22"
+    ],
+    [
+     4,
+     "deployment",
+     "90295b36"
+    ]
+   ]
+  }
+ ],
+ "frozen_untouched": {
+  "bottle": "DEPLOYED",
+  "metal_nut": "DEPLOYED",
+  "screw": "EVALUATED"
+ },
+ "verdict": "PASS"
+}

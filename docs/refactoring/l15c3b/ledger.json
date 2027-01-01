@@ -1,0 +1,159 @@
+{
+ "plan_sha256": "8eaa8c65dabf75f46a4354f662ac05e2f54f0e94e1555a9fff2a5941a3d802b7",
+ "split_sha256": "bf2e2a96a95e9baa49bdb46d640f4077e2ccccf0b4eb6d2fbccd2a6c41c3a9bb",
+ "created": "2026-12-27T13:27:07+00:00",
+ "budget_s": 14400,
+ "spent_s": 7969.868802900019,
+ "experiments": {
+  "E1": {
+   "status": "failed_rc_137",
+   "seconds": 1190.2,
+   "finished": "2026-12-27T13:46:59+00:00"
+  },
+  "E2a": {
+   "status": "ok",
+   "seconds": 1802.8,
+   "finished": "2026-12-27T14:51:50+00:00",
+   "dev_auroc": 0.985167837626854,
+   "drop_reason": null,
+   "confirm_ids_read": 0,
+   "mlflow_run_id": "7344c0cdbacb4efa8bf4f1482ab407ae"
+  },
+  "E2b": {
+   "status": "failed_rc_137",
+   "seconds": 350.1,
+   "finished": "2026-12-27T14:58:49+00:00"
+  },
+  "E3": {
+   "status": "failed_rc_137",
+   "seconds": 1301.8,
+   "finished": "2026-12-27T15:31:26+00:00"
+  },
+  "E4": {
+   "status": "ok",
+   "seconds": 1021.1,
+   "finished": "2026-12-27T15:49:27+00:00",
+   "dev_auroc": 0.8750975800156128,
+   "drop_reason": "p95 latency above 2000 ms",
+   "confirm_ids_read": 0,
+   "mlflow_run_id": "c8be1a9190b44dd186dc5c8d3f221c87"
+  },
+  "E5": {
+   "status": "ok",
+   "seconds": 2244.0,
+   "finished": "2026-12-27T16:27:52+00:00",
+   "dev_auroc": 0.985167837626854,
+   "drop_reason": null,
+   "confirm_ids_read": 0,
+   "mlflow_run_id": "853d711f8cfb469c9ee5d480252fe379"
+  }
+ },
+ "events": [
+  {
+   "at": "2026-12-27T13:27:07+00:00",
+   "event": "ram_floor",
+   "min_free_ram_gb": 5.0,
+   "default": 8.0,
+   "note": "owner-approved exception for this series"
+  },
+  {
+   "at": "2026-12-27T13:27:08+00:00",
+   "event": "E0 replay done",
+   "dev_auroc": 0.8641686182669789
+  },
+  {
+   "at": "2026-12-27T13:46:59+00:00",
+   "event": "E1 failed_rc_137",
+   "seconds": 1190.2
+  },
+  {
+   "at": "2026-12-27T14:20:47+00:00",
+   "event": "ram_floor",
+   "min_free_ram_gb": 5.0,
+   "default": 8.0,
+   "note": "owner-approved exception for this series"
+  },
+  {
+   "at": "2026-12-27T14:20:48+00:00",
+   "event": "E0 replay done",
+   "dev_auroc": 0.8641686182669789
+  },
+  {
+   "at": "2026-12-27T14:21:48+00:00",
+   "event": "E2a start",
+   "free_ram_gb": 5.62,
+   "ram_held_s": 60
+  },
+  {
+   "at": "2026-12-27T14:51:59+00:00",
+   "event": "E2a ok",
+   "seconds": 1802.8
+  },
+  {
+   "at": "2026-12-27T14:52:59+00:00",
+   "event": "E2b start",
+   "free_ram_gb": 5.8,
+   "ram_held_s": 60
+  },
+  {
+   "at": "2026-12-27T14:58:49+00:00",
+   "event": "E2b failed_rc_137",
+   "seconds": 350.1
+  },
+  {
+   "at": "2026-12-27T15:09:44+00:00",
+   "event": "E3 start",
+   "free_ram_gb": 5.04,
+   "ram_held_s": 60
+  },
+  {
+   "at": "2026-12-27T15:31:26+00:00",
+   "event": "E3 failed_rc_137",
+   "seconds": 1301.8
+  },
+  {
+   "at": "2026-12-27T15:32:26+00:00",
+   "event": "E4 start",
+   "free_ram_gb": 5.7,
+   "ram_held_s": 60
+  },
+  {
+   "at": "2026-12-27T15:49:28+00:00",
+   "event": "E4 ok",
+   "seconds": 1021.1
+  },
+  {
+   "at": "2026-12-27T15:50:28+00:00",
+   "event": "E5 start",
+   "free_ram_gb": 6.05,
+   "ram_held_s": 60
+  },
+  {
+   "at": "2026-12-27T16:27:53+00:00",
+   "event": "E5 ok",
+   "seconds": 2244.0
+  },
+  {
+   "at": "2026-12-27T16:27:53+00:00",
+   "event": "selection",
+   "decision": "E2a selected for the single confirm look"
+  },
+  {
+   "at": "2026-12-27T17:00:27+00:00",
+   "event": "ram_floor",
+   "min_free_ram_gb": 5.0,
+   "default": 8.0,
+   "note": "owner-approved exception for this series"
+  },
+  {
+   "at": "2026-12-27T17:00:27+00:00",
+   "event": "E0 replay done",
+   "dev_auroc": 0.8641686182669789
+  }
+ ],
+ "confirm": {
+  "candidate": "E2a",
+  "mlflow_run_id": "daaa7db3b37c4ee5b20b8b14d23a7f64",
+  "auroc": 0.9991379310344828
+ }
+}

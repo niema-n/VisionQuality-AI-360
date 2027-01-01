@@ -1,0 +1,5 @@
+node_modules/
+dist/
+
+# local runtime state of the reproducible deployment
+deploy/.state/

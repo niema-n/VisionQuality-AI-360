@@ -1,0 +1,19 @@
+{
+  "dataset_id": "detection-mendeley_bolts",
+  "license": "CC BY 4.0",
+  "dvc": "3.67.1",
+  "archive_name": "BEAM_BOLT_ARTICLE.v4i.yolov8.zip",
+  "archive_bytes": 35172022,
+  "sha256": {
+    "archive": "c267fca27282b353536b98e967ef5fa46eec752b7a530ce2fb97aff1b12a03e3"
+  },
+  "pointers": {
+    "source": "57ee43649402cfb8a805a4010a075b7f"
+  },
+  "decision": {
+    "status": "GO",
+    "scope": "train only, group copies of one source photo; the only verified Bolt source",
+    "date": "2026-12-22"
+  },
+  "note": "raw archive snapshot as downloaded on 2026-12-22; the harmonised data is derived and reproducible with harmonize_source.py"
+}

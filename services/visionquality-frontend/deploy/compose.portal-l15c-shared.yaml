@@ -1,0 +1,21 @@
+services:
+  studio:
+    environment:
+      STUDIO_ISSUER: ${L15C_ISSUER:-http://127.0.0.1:9234}
+    # The auth /28 is full; the /24 shared network carries the aliases the gateway and MS07 need.
+    networks: !override
+      tracking: {}
+      l15c-services: {aliases: [visionquality-studio]}
+  frontend:
+    networks:
+      l15c-services: {aliases: [visionquality-frontend]}
+networks:
+  # The Data Studio workbench publishes into the isolated MS04 clones, never into the QA or principal ones.
+  tracking:
+    name: vq360-l15c-ms04-tracking
+  l15c-services:
+    external: true
+    name: vq360-l15c-services
+volumes:
+  governance:
+    name: vq360-l15c-bundle-ms04_governance

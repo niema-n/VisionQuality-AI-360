@@ -1,0 +1,61 @@
+# VisionQuality AI 360 - Docker build and smoke test (L16.2). Read-only token, no secret, nothing is pushed or deployed.
+# Starts the portable demo WITHOUT the private artifacts (--allow-missing-artifacts): authentication, inspection, portal and
+# gateway only - no model inference is claimed. It uses its own prefix, state folder and subnet and is always torn down.
+# Local validation (actionlint + policy checker) is documented in docs/ci-cd.md; the first real run happens on GitHub.
+name: docker-smoke
+on:
+  pull_request:
+    paths:
+      - "docker/**"
+      - "deploy/**"
+      - "services/ms01-inspection/**"
+      - "services/ms04-ml-lifecycle/**"
+      - "services/ms07-authentication/**"
+      - "services/visionquality-frontend/**"
+      - "packages/vq360-jwt-contract/**"
+      - ".github/workflows/docker-smoke.yml"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: docker-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    name: Build the light images and start the demo platform
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      VQ360_PREFIX: vq360ci
+      VQ360_SUBNET_BASE: 10.231.77
+      VQ360_PORT_PORTAL: "9643"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Build the images needed without model artifacts (ms07, ms04, ms01, portal)
+        run: python docker/net4/net4.py build vq360-ms07 vq360-ms04-tracking vq360-ms04-registry vq360-ms01 vq360-frontend
+      - name: Start the demo (no model artifacts)
+        run: python deploy/vq360.py start --profile demo --allow-missing-artifacts --no-build --force
+      - name: Status
+        if: always()
+        run: python deploy/vq360.py status
+      - name: Portal answers over HTTPS with the locally generated CA
+        run: |
+          ca="$(find . -path '*tls/ca/ca.pem' -print -quit)"
+          test -n "$ca"
+          curl --fail --silent --show-error --cacert "$ca" "https://127.0.0.1:${VQ360_PORT_PORTAL}/" -o /dev/null
+      - name: Metrics endpoints are closed without a token
+        run: |
+          for name in $(docker ps --format '{{.Names}}' | grep -E '^vq360ci-.*(ms07|ms01)'); do
+            code="$(docker exec -i "$name" python - < tools/ci/probe_metrics.py)"
+            echo "$name /metrics -> $code"
+            test "$code" = "404" -o "$code" = "401"
+          done
+      - name: Stop (volumes are removed with the runner)
+        if: always()
+        run: python deploy/vq360.py stop

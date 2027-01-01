@@ -1,0 +1,97 @@
+{
+ "simulation": true,
+ "physical_validation": false,
+ "results": {
+  "tls_validated_and_auth_and_rbac": {
+   "pass": true,
+   "detail": {
+    "empty_handshake": 1003,
+    "garbage_token": 4401,
+    "viewer_read_only": 4403,
+    "invalid_source": 1003,
+    "invalid_declared_product": 1003,
+    "invalid_line": 1003,
+    "foreign_origin": "http_403"
+   }
+  },
+  "tracking_session_trace_and_summary": {
+   "pass": true,
+   "detail": {
+    "frames": 30,
+    "unique_tracks_confirmed": 1,
+    "by_class": {
+     "Bolt": 1
+    },
+    "exits": 0,
+    "line_crossings": {
+     "positive": 1,
+     "negative": 0
+    },
+    "chain_recomputed_client_side": true,
+    "routes_seen": [
+     "crop_too_small"
+    ],
+    "detector": {
+     "status": "exploratory_not_promoted",
+     "weights_sha256": "84726bc94bb609420231ad1e3790dd7e394485bf7d3e222d5e444c2a4f1ff9ce",
+     "promoted": false
+    },
+    "tracker": "bytetrack-numpy/1",
+    "source_declared": "simulation"
+   }
+  },
+  "session_isolation": {
+   "pass": true,
+   "detail": {
+    "sessions_distinct": true,
+    "second_session_frame_index": 1,
+    "second_session_unique": 0,
+    "first_session_unique": 1
+   }
+  },
+  "overload_stale_frame_shedding_and_stream_cap": {
+   "pass": true,
+   "detail": {
+    "statuses_of_6_burst_frames": [
+     "tracking",
+     "dropped",
+     "dropped",
+     "dropped",
+     "dropped",
+     "tracking"
+    ],
+    "dropped": 4,
+    "analysed": 2,
+    "fourth_concurrent_stream": "http_403"
+   }
+  },
+  "latency_and_throughput_sequential": {
+   "pass": true,
+   "detail": {
+    "frames": 60,
+    "frames_sent": 60,
+    "fps": 11.15,
+    "round_trip_ms": {
+     "p50": 84.3,
+     "p95": 129.0,
+     "p99": 190.2
+    },
+    "server_total_ms_median": 77.0,
+    "server_detect_ms_median": 65.4
+   }
+  },
+  "existing_endpoints_unchanged": {
+   "pass": true,
+   "detail": {
+    "models": 200,
+    "detections": 200,
+    "anonymous": 401,
+    "models_listed": [
+     "screw:predictive_no_go",
+     "bottle:experimental_candidate",
+     "metal_nut:experimental_candidate"
+    ]
+   }
+  }
+ }
+}

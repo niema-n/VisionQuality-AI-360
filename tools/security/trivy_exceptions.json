@@ -1,0 +1,58 @@
+{
+  "_policy": "Approved exceptions for CRITICAL vulnerabilities that have NO fixed version. Each one is individual, scoped, justified and expires: after `expires` the CI fails again until a human reviews it. A CRITICAL with a fixed version is never excepted. Nothing here hides a result: the scan report keeps listing them.",
+  "max_days": 120,
+  "exceptions": [
+    {
+      "id": "CVE-2025-7458",
+      "package": "libsqlite3-0",
+      "scope": "Debian 12 (bookworm) base of the service images built from python:3.13-slim (MS01 to MS07, workbench)",
+      "status": "no fixed version available in Debian 12 at the date of review (Trivy reports no FixedVersion)",
+      "justification": "System library without upstream fix. The review of docs/refactoring/dep3d-report.md, docs/refactoring/l16fd-report.md found that the services do not use SQLite with attacker-controlled input; this exception rests on that review and must be re-checked at expiry.",
+      "compensating_measures": "Non-root user, read-only root filesystem, cap_drop ALL, internal Docker network, HTTPS gateway with rate limiting, JWT with audience, input validation before storage.",
+      "added": "2026-12-31",
+      "expires": "2027-03-31",
+      "review": "At expiry: re-scan; if Debian ships a fix, rebuild and delete this entry; otherwise decide to renew once with a new justification or to change the base image."
+    },
+    {
+      "id": "CVE-2023-45853",
+      "package": "zlib1g",
+      "scope": "Debian 12 (bookworm) base of the service images built from python:3.13-slim (MS01 to MS07, workbench)",
+      "status": "no fixed version available in Debian 12 at the date of review (Trivy reports no FixedVersion)",
+      "justification": "System library without fix. The review of docs/refactoring/dep3d-report.md, docs/refactoring/l16fd-report.md found that the affected zlib component (minizip) is not used by the services; this exception rests on that review and must be re-checked at expiry.",
+      "compensating_measures": "Non-root user, read-only root filesystem, cap_drop ALL, internal Docker network, HTTPS gateway with rate limiting, JWT with audience, input validation before storage.",
+      "added": "2026-12-31",
+      "expires": "2027-03-31",
+      "review": "At expiry: same procedure as CVE-2025-7458."
+    },
+    {
+      "id": "CVE-2026-120506",
+      "package": "orjson",
+      "scope": "orjson 3.13.0 in the DVC tool environment (services/ms03-data-engineering/dvc-tool) and in the studio workbench image that copies it. No other component.",
+      "applies_to": [
+        "dvc-tool/uv.lock",
+        "ms03-dvc",
+        "studio-workbench"
+      ],
+      "status": "no fixed upstream version at the date of review (affected 3.10.6 to 3.13.0); sources checked in docs/refactoring/l17a1ter-security-qualification.md",
+      "justification": "orjson is pulled by dvc-data and sqltrie and serialises DVC internal metadata. The DVC tool runs locally on datasets of the project and the workbench listens only on the internal network behind the authenticated gateway. Approved by the project owner on 2026-12-31 for the academic perimeter.",
+      "compensating_measures": "Non-root user, read-only root filesystem, cap_drop ALL, internal Docker network, no untrusted input given to the component.",
+      "added": "2026-12-31",
+      "expires": "2027-03-31",
+      "review": "At expiry or at the first orjson release after 3.13.0: relock the DVC tool, rebuild the workbench and delete this entry; otherwise renew once with a new justification."
+    },
+    {
+      "id": "CVE-2026-6653",
+      "package": "libxml2",
+      "scope": "libxml2 2.9.14 of the official postgres:17-bookworm image used by MS03 and MS07. No other image.",
+      "applies_to": [
+        "postgres"
+      ],
+      "status": "fix deferred by Debian at the date of review (no fixed version)",
+      "justification": "Use-after-free in xmlParseInternalSubset reachable only through crafted XML parsed by PostgreSQL's SQL XML functions. The services never use XML types or functions (no XML in code or migrations), the databases publish no port and sit on internal Docker networks, application roles are not superusers. Impact is limited to availability. Approved by the project owner on 2026-12-31 for the academic perimeter. The fixable gosu CVE-2025-68121 of the same image is NOT excepted.",
+      "compensating_measures": "Databases on internal networks only, no published port, application access through fixed statements, non-superuser roles, resource limits.",
+      "added": "2026-12-31",
+      "expires": "2027-03-31",
+      "review": "At expiry: re-scan the image; if Debian ships libxml2 with a fix, update the image and delete this entry."
+    }
+  ]
+}

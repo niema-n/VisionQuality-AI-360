@@ -1,0 +1,66 @@
+{
+ "login_vq-data": 200,
+ "login_vq-operator": 200,
+ "login_vq-viewer": 200,
+ "no_token": 401,
+ "tampered_token": 401,
+ "unknown_dataset": 404,
+ "vq-data_catalogue": {
+  "body": [
+   "synthetic-disc"
+  ],
+  "status": 200
+ },
+ "vq-data_datasets": {
+  "body": [
+   [
+    "mvtec_ad-bottle",
+    "CC BY-NC-SA 4.0"
+   ],
+   [
+    "mvtec_ad-metal_nut",
+    "CC BY-NC-SA 4.0"
+   ],
+   [
+    "mvtec_ad-screw",
+    "CC BY-NC-SA 4.0"
+   ],
+   [
+    "synthetic-disc",
+    "CC0-1.0"
+   ]
+  ],
+  "status": 200
+ },
+ "vq-data_publications": {
+  "body": [
+   {
+    "decision": "PASS",
+    "layer": "gold",
+    "references": 8
+   }
+  ],
+  "status": 200
+ },
+ "vq-data_versions": {
+  "body": [
+   {
+    "parent_version": "99a949327f8837ffdd41456df6f04cc98455bd21a22bfc20d8caa1f4070110d9",
+    "version": "5a0c219f1b27671370f5073bb6646784ab7197d85f014740ed699686b182077b"
+   },
+   {
+    "parent_version": null,
+    "version": "99a949327f8837ffdd41456df6f04cc98455bd21a22bfc20d8caa1f4070110d9"
+   }
+  ],
+  "status": 200
+ },
+ "vq-operator_catalogue": 403,
+ "vq-operator_datasets": 403,
+ "vq-operator_publications": 403,
+ "vq-operator_versions": 403,
+ "vq-viewer_catalogue": 403,
+ "vq-viewer_datasets": 403,
+ "vq-viewer_publications": 403,
+ "vq-viewer_versions": 403
+}

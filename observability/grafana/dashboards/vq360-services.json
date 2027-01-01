@@ -1,0 +1,392 @@
+{
+ "uid": "vq360-services",
+ "title": "VQ360 - Microservices",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": false,
+ "timezone": "browser",
+ "refresh": "30s",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "tags": [
+  "vq360",
+  "services"
+ ],
+ "panels": [
+  {
+   "type": "row",
+   "title": "Trafic HTTP",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 1
+  },
+  {
+   "type": "timeseries",
+   "title": "Requêtes / s par service",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (service) (rate(vq360_http_requests_total[1m]))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 2
+  },
+  {
+   "type": "timeseries",
+   "title": "Taux d'erreurs 5xx",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (service) (rate(vq360_http_requests_total{status=~\"5..\"}[5m])) / sum by (service) (rate(vq360_http_requests_total[5m]))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 3
+  },
+  {
+   "type": "timeseries",
+   "title": "Requêtes en cours",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "vq360_http_requests_in_flight",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 4
+  },
+  {
+   "type": "row",
+   "title": "Latence",
+   "gridPos": {
+    "x": 0,
+    "y": 9,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 5
+  },
+  {
+   "type": "timeseries",
+   "title": "p50",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 10,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "histogram_quantile(0.5, sum by (service, le) (rate(vq360_http_request_duration_seconds_bucket[5m])))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 6
+  },
+  {
+   "type": "timeseries",
+   "title": "p95",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 10,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "histogram_quantile(0.95, sum by (service, le) (rate(vq360_http_request_duration_seconds_bucket[5m])))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 7
+  },
+  {
+   "type": "timeseries",
+   "title": "p99",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 10,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "histogram_quantile(0.99, sum by (service, le) (rate(vq360_http_request_duration_seconds_bucket[5m])))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 8
+  },
+  {
+   "type": "row",
+   "title": "Détail",
+   "gridPos": {
+    "x": 0,
+    "y": 18,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 9
+  },
+  {
+   "type": "timeseries",
+   "title": "Codes de statut",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 19,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (service, status) (rate(vq360_http_requests_total[5m]))",
+     "legendFormat": "{{service}} {{status}}",
+     "refId": "A"
+    }
+   ],
+   "id": 10
+  },
+  {
+   "type": "table",
+   "title": "Routes les plus lentes (p95)",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 19,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "topk(10, histogram_quantile(0.95, sum by (service, route, le) (rate(vq360_http_request_duration_seconds_bucket[15m]))))",
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "id": 11
+  },
+  {
+   "type": "timeseries",
+   "title": "WebSockets actifs",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 27,
+    "w": 12,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (service, route) (vq360_websocket_connections_active)",
+     "legendFormat": "{{service}} {{route}}",
+     "refId": "A"
+    }
+   ],
+   "id": 12
+  },
+  {
+   "type": "table",
+   "title": "Versions déployées",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 27,
+    "w": 12,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "vq360_build_info",
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "id": 13
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": []
+ },
+ "description": "Généré par observability/grafana/build_dashboards.py. Aucune valeur n'est une décision de conformité pièce."
+}

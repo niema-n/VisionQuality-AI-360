@@ -1,0 +1,231 @@
+{
+ "base": "338daa04",
+ "files": 2287,
+ "bytes": 39351934,
+ "origin": {
+  "inherited_unchanged": 1773,
+  "ours_new": 511,
+  "inherited_modified": 3
+ },
+ "deleted_since_base": [],
+ "by_origin_action": {
+  "inherited_modified|keep": {
+   "files": 2,
+   "bytes": 8626
+  },
+  "inherited_modified|replace_B": {
+   "files": 1,
+   "bytes": 15601
+  },
+  "inherited_unchanged|delete_A": {
+   "files": 666,
+   "bytes": 24046789
+  },
+  "inherited_unchanged|keep": {
+   "files": 4,
+   "bytes": 15543
+  },
+  "inherited_unchanged|replace_B": {
+   "files": 1048,
+   "bytes": 11410134
+  },
+  "inherited_unchanged|triage_tests": {
+   "files": 55,
+   "bytes": 276814
+  },
+  "ours_new|keep": {
+   "files": 511,
+   "bytes": 3578427
+  }
+ },
+ "by_group": {
+  "agents_upstream|delete_A": {
+   "files": 39,
+   "bytes": 230226
+  },
+  "build|replace_B": {
+   "files": 3,
+   "bytes": 3469623
+  },
+  "ci_upstream|delete_A": {
+   "files": 53,
+   "bytes": 265956
+  },
+  "docs_upstream|delete_A": {
+   "files": 288,
+   "bytes": 22686197
+  },
+  "engine|replace_B": {
+   "files": 528,
+   "bytes": 3562218
+  },
+  "examples|delete_A": {
+   "files": 101,
+   "bytes": 155619
+  },
+  "governance_upstream|delete_A": {
+   "files": 7,
+   "bytes": 151963
+  },
+  "identity|replace_B": {
+   "files": 1,
+   "bytes": 15601
+  },
+  "licence|keep": {
+   "files": 2,
+   "bytes": 15078
+  },
+  "ours|keep": {
+   "files": 511,
+   "bytes": 3578427
+  },
+  "packaging_upstream|delete_A": {
+   "files": 4,
+   "bytes": 3607
+  },
+  "project|keep": {
+   "files": 4,
+   "bytes": 9091
+  },
+  "studio|replace_B": {
+   "files": 517,
+   "bytes": 4378293
+  },
+  "tests_unused|delete_A": {
+   "files": 159,
+   "bytes": 529355
+  },
+  "tests_used|triage_tests": {
+   "files": 55,
+   "bytes": 276814
+  },
+  "tools_upstream|delete_A": {
+   "files": 15,
+   "bytes": 23866
+  }
+ },
+ "our_files_that_mention_inherited_groups": {
+  "agents_upstream": [],
+  "ci_upstream": [
+   "docs/git-security.md"
+  ],
+  "packaging_upstream": [],
+  "identity": [
+   "dev/docker-compose.dev.yml",
+   "services/ms02-computer-vision/README.md",
+   "services/ms02-computer-vision/tools/package_colab_yolo.py",
+   "services/ms03-data-engineering/.dockerignore",
+   "services/ms03-data-engineering/Dockerfile",
+   "services/ms03-data-engineering/README.md",
+   "services/ms03-data-engineering/pyproject.toml",
+   "services/ms04-ml-lifecycle/docs/l12bis.md",
+   "services/ms07-authentication/README.md",
+   "services/visionquality-frontend/README.md"
+  ],
+  "studio": [
+   ".devcontainer/devcontainer.json",
+   ".gitignore",
+   "dev/.env.example",
+   "dev/README.md",
+   "dev/docker-compose.dev.yml",
+   "dev/scripts/run-tests.sh",
+   "docs/isolated-bootstrap-bundle.md",
+   "docs/l15c2-local-cpu.md",
+   "services/ms02-computer-vision/Dockerfile",
+   "services/ms02-computer-vision/compose.yaml",
+   "services/ms04-ml-lifecycle/benchmark.py",
+   "services/visionquality-frontend/compose.yaml",
+   "services/visionquality-frontend/deploy/compose.studio-isolated.yaml",
+   "services/visionquality-frontend/deploy/l15c_stack.py"
+  ],
+  "docs_upstream": [
+   ".gitignore",
+   ".pre-commit-config.yaml"
+  ],
+  "examples": [
+   ".gitignore",
+   "dev/README.md",
+   "dev/docker-compose.dev.yml"
+  ],
+  "build": [
+   ".pre-commit-config.yaml",
+   "packages/vq360-jwt-contract/.dockerignore",
+   "services/ms01-inspection/.dockerignore",
+   "services/ms01-inspection/Dockerfile",
+   "services/ms02-computer-vision/.dockerignore",
+   "services/ms02-computer-vision/Dockerfile",
+   "services/ms03-data-engineering/.dockerignore",
+   "services/ms03-data-engineering/Dockerfile",
+   "services/ms03-data-engineering/README.md",
+   "services/ms03-data-engineering/dvc-tool/.dockerignore",
+   "services/ms03-data-engineering/dvc-tool/Dockerfile",
+   "services/ms03-data-engineering/pyproject.toml",
+   "services/ms04-ml-lifecycle/.dockerignore",
+   "services/ms04-ml-lifecycle/Dockerfile",
+   "services/ms04-ml-lifecycle/Dockerfile.registry",
+   "services/ms05-quality-intelligence/.dockerignore",
+   "services/ms05-quality-intelligence/Dockerfile",
+   "services/ms06-assistant/.dockerignore",
+   "services/ms06-assistant/Dockerfile",
+   "services/ms07-authentication/.dockerignore",
+   "services/ms07-authentication/Dockerfile"
+  ],
+  "engine": [
+   ".gitignore",
+   "services/ms02-computer-vision/benchmark/models.py"
+  ],
+  "tests_used": [
+   ".devcontainer/devcontainer.json",
+   ".gitignore",
+   ".pre-commit-config.yaml",
+   ".secretscan-allow",
+   "dev/.env.example",
+   "dev/README.md",
+   "dev/docker-compose.dev.yml",
+   "dev/scripts/run-tests.sh",
+   "docs/l15c-bootstrap-closeout.md",
+   "docs/l15c-simulation-pilot.md",
+   "docs/l15c-stack-operations.md",
+   "services/ms01-inspection/docs/l11-qualification.md",
+   "services/ms03-data-engineering/.dockerignore",
+   "services/ms03-data-engineering/README.md",
+   "services/ms03-data-engineering/pyproject.toml",
+   "services/ms05-quality-intelligence/.dockerignore",
+   "services/ms05-quality-intelligence/docs/l12-qualification.md",
+   "services/ms07-authentication/.dockerignore",
+   "services/ms07-authentication/README.md",
+   "services/visionquality-frontend/README.md",
+   "services/visionquality-frontend/deploy/l15c_stack.py",
+   "services/visionquality-frontend/package.json",
+   "services/visionquality-frontend/tests/simulation_qa.sh",
+   "tools/security/tests/test_check_staged.py"
+  ],
+  "tests_unused": [
+   ".devcontainer/devcontainer.json",
+   ".gitignore",
+   ".pre-commit-config.yaml",
+   ".secretscan-allow",
+   "dev/.env.example",
+   "dev/README.md",
+   "dev/docker-compose.dev.yml",
+   "dev/scripts/run-tests.sh",
+   "docs/l15c-bootstrap-closeout.md",
+   "docs/l15c-simulation-pilot.md",
+   "docs/l15c-stack-operations.md",
+   "services/ms01-inspection/docs/l11-qualification.md",
+   "services/ms03-data-engineering/.dockerignore",
+   "services/ms03-data-engineering/README.md",
+   "services/ms03-data-engineering/pyproject.toml",
+   "services/ms05-quality-intelligence/.dockerignore",
+   "services/ms05-quality-intelligence/docs/l12-qualification.md",
+   "services/ms07-authentication/.dockerignore",
+   "services/ms07-authentication/README.md",
+   "services/visionquality-frontend/README.md",
+   "services/visionquality-frontend/deploy/l15c_stack.py",
+   "services/visionquality-frontend/package.json",
+   "services/visionquality-frontend/tests/simulation_qa.sh",
+   "tools/security/tests/test_check_staged.py"
+  ],
+  "tools_upstream": []
+ }
+}

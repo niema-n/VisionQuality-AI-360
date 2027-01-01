@@ -1,0 +1,4 @@
+limits.memory           11Gi    12Gi
+persistentvolumeclaims  13      20
+pods                    16      60
+requests.memory         3264Mi  6Gi

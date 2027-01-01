@@ -1,0 +1,113 @@
+{
+ "ms04_registry_versions_and_hashes": {
+  "pass": true,
+  "detail": {
+   "models": 16,
+   "frozen_patchcore_registered": {
+    "bottle": [
+     "cac7f008",
+     "DEPLOYED"
+    ],
+    "metal_nut": [
+     "276230bc",
+     "DEPLOYED"
+    ],
+    "screw": [
+     "8f7d42ef",
+     "EVALUATED"
+    ]
+   }
+  }
+ },
+ "ms04_rbac_and_authorized_rollback": {
+  "pass": true,
+  "detail": {
+   "viewer_rollback": 403,
+   "rollback_qa_l15_c3a4d9_experimental_as_ml": 403,
+   "rollback_qa_l15_c3a4d9_experimental_as_quality": 403,
+   "rollback_qa_l15_c3a4d9_experimental_as_admin": 409,
+   "rollback_qa_l15_e8982f53_experimental_as_ml": 403,
+   "rollback_qa_l15_e8982f53_experimental_as_quality": 403,
+   "rollback_qa_l15_e8982f53_experimental_as_admin": 409,
+   "note": "no positive rollback: the only products with two deployments (qa_l15_*) have a previous version that is not eligible (HTTP 409 model_not_eligible, artifact absent), and real products have one deployment; the positive path is covered by the MS04 governance unit tests only"
+  }
+ },
+ "ms01_inspection_through_ms02_and_ms04": {
+  "pass": true,
+  "detail": {
+   "bottle_attempts": 1,
+   "bottle": {
+    "decision": "experimental_no_anomaly",
+    "qualification": "experimental_candidate",
+    "registry_name": "vq360-bottle-patchcore",
+    "registry_version": 1,
+    "raw_score": 1.5393797159194946,
+    "above_threshold": false,
+    "mode": "experimental",
+    "resolution_generation": 1
+   },
+   "metal_nut_attempts": 1,
+   "metal_nut": {
+    "decision": "experimental_no_anomaly",
+    "qualification": "experimental_candidate",
+    "registry_name": "vq360-metal_nut-patchcore",
+    "registry_version": 1,
+    "raw_score": 2.2115843296051025,
+    "above_threshold": false,
+    "mode": "experimental",
+    "resolution_generation": 1
+   },
+   "screw_attempts": 1,
+   "screw": {
+    "decision": "human_review_required",
+    "qualification": "predictive_no_go",
+    "registry_name": "vq360-screw-patchcore",
+    "registry_version": 1,
+    "raw_score": 1.8345204591751099,
+    "above_threshold": false,
+    "mode": "diagnostic",
+    "resolution_generation": null
+   },
+   "viewer_create": 403
+  }
+ },
+ "workbench_read_only_endpoints": {
+  "pass": true,
+  "detail": {
+   "/studio/v1/limits": 200,
+   "/studio/v1/releases": 200,
+   "/studio/v1/trainings": 401,
+   "viewer_limits": 401
+  }
+ },
+ "ms03_catalogue_and_quality_reads": {
+  "pass": true,
+  "detail": {
+   "datasets": 2,
+   "gateway_catalogue_status": 200,
+   "catalogue_entries": 0,
+   "anonymous": 401,
+   "wrong_audience": 401,
+   "viewer_catalogue": 403
+  }
+ },
+ "ms05_quality_run_and_rbac": {
+  "pass": true,
+  "detail": {
+   "post_run_as_quality_manager": 202,
+   "body": "{'id': 'b93cf4ac-2709-4900-b07f-e71090d73390', 'trigger': 'manual', 'status': 'queued', 'requested_by': 'd8498108-7c4f-4086-b1cc-020ebc5ea594', 'created_at': '2026-12-25T13:38:55.602568+00:00', 'start",
+   "kpis": 200,
+   "source_status": 200,
+   "post_run_with_a_token_of_another_audience": 401
+  }
+ },
+ "ms06_conversation_lifecycle": {
+  "pass": true,
+  "detail": {
+   "create": 201,
+   "turn_without_model": 201,
+   "delete": 204,
+   "turn_body": "{'answer': 'Je peux analyser un document ou une image fournie. Pour consulter des donn\u00e9es m\u00e9tier, transmettez le jeton d"
+  }
+ }
+}

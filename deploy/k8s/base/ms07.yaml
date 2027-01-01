@@ -1,0 +1,225 @@
+# MS07 authentication: PostgreSQL (StatefulSet + PVC), one-shot migration Job, API (JWT issuer). Secrets come from
+# `ms07-secrets` (created by scripts/gen_secrets.py, never stored in Git).
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: ms07-initdb, namespace: vq360}
+data:
+  10-ms07.sh: |
+    #!/bin/sh
+    export MS07_APP_PASSWORD
+    MS07_APP_PASSWORD="$(cat /run/secrets/db_password)"
+    psql --quiet --no-psqlrc --username "$POSTGRES_USER" --dbname postgres --set ON_ERROR_STOP=1 <<'SQL'
+    \set VERBOSITY terse
+    \getenv app_password MS07_APP_PASSWORD
+    CREATE ROLE ms07 LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+    \unset app_password
+    CREATE DATABASE ms07 OWNER ms07;
+    REVOKE CONNECT ON DATABASE ms07 FROM PUBLIC;
+    SQL
+    unset MS07_APP_PASSWORD
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ms07-db, namespace: vq360, labels: {app: ms07-db}}
+spec:
+  clusterIP: None
+  selector: {app: ms07-db}
+  ports: [{name: pg, port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: ms07-db, namespace: vq360}
+spec:
+  serviceName: ms07-db
+  replicas: 1
+  selector: {matchLabels: {app: ms07-db}}
+  template:
+    metadata: {labels: {app: ms07-db, tier: database}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: postgres
+          image: postgres:17-bookworm
+          args: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=24", "-c", "log_min_error_statement=panic"]
+          env:
+            - {name: POSTGRES_USER, value: postgres}
+            - {name: POSTGRES_PASSWORD_FILE, value: /run/secrets/db_admin_password}
+            - {name: POSTGRES_INITDB_ARGS, value: "--auth-host=scram-sha-256 --auth-local=peer"}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          ports: [{name: pg, containerPort: 5432}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 160Mi}
+            limits: {cpu: "1", memory: 384Mi}
+          readinessProbe:
+            exec: {command: [pg_isready, -q, -h, 127.0.0.1, -U, ms07, -d, ms07]}
+            periodSeconds: 5
+            failureThreshold: 12
+            initialDelaySeconds: 10
+          livenessProbe:
+            exec: {command: [pg_isready, -q, -h, 127.0.0.1]}
+            periodSeconds: 20
+            failureThreshold: 5
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: initdb, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+            - {name: run, mountPath: /var/run/postgresql}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: secrets
+          secret:
+            secretName: ms07-secrets
+            items:
+              - {key: db_password, path: db_password}
+              - {key: db_admin_password, path: db_admin_password}
+        - name: initdb
+          configMap: {name: ms07-initdb, defaultMode: 0555}
+        - {name: run, emptyDir: {}}
+        - {name: tmp, emptyDir: {}}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 1Gi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: ms07-migrate, namespace: vq360}
+spec:
+  backoffLimit: 12
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata: {labels: {app: ms07-migrate, tier: app}}
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: migrate
+          image: vq360-ms07:net12
+          imagePullPolicy: IfNotPresent
+          command: ["ms07", "migrate"]
+          env:
+            - {name: MS07_DB_HOST, value: ms07-db}
+            - {name: MS07_DB_NAME, value: ms07}
+            - {name: MS07_DB_USER, value: ms07}
+            - {name: MS07_DB_SSLMODE, value: disable}
+            - {name: MS07_DB_PASSWORD_FILE, value: /run/secrets/db_password}
+            - {name: MS07_SIGNING_KEY_FILE, value: /run/secrets/signing_key}
+            # the issuer is an identifier (loopback form accepted by MS07), not a network address: JWKS is fetched at ms07-auth
+            - {name: MS07_ISSUER, value: "http://127.0.0.1:9234"}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: "1", memory: 256Mi}
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: secrets
+          secret: {secretName: ms07-secrets}
+        - {name: tmp, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ms07-auth, namespace: vq360}
+spec:
+  selector: {app: ms07-api}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ms07-api, namespace: vq360}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: ms07-api}}
+  template:
+    metadata: {labels: {app: ms07-api, tier: app}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: wait-migrated
+          image: vq360-ms07:net12
+          imagePullPolicy: IfNotPresent
+          # the API only starts once the schema is at head: `ms07 migrate` is idempotent and quick when already applied
+          command: ["ms07", "migrate"]
+          env:
+            - {name: MS07_DB_HOST, value: ms07-db}
+            - {name: MS07_DB_NAME, value: ms07}
+            - {name: MS07_DB_USER, value: ms07}
+            - {name: MS07_DB_SSLMODE, value: disable}
+            - {name: MS07_DB_PASSWORD_FILE, value: /run/secrets/db_password}
+            - {name: MS07_SIGNING_KEY_FILE, value: /run/secrets/signing_key}
+            # the issuer is an identifier (loopback form accepted by MS07), not a network address: JWKS is fetched at ms07-auth
+            - {name: MS07_ISSUER, value: "http://127.0.0.1:9234"}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: "1", memory: 256Mi}}
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      containers:
+        - name: api
+          image: vq360-ms07:net12
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "ms07_authentication.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--no-proxy-headers", "--limit-concurrency", "32"]
+          env:
+            - {name: MS07_DB_HOST, value: ms07-db}
+            - {name: MS07_DB_NAME, value: ms07}
+            - {name: MS07_DB_USER, value: ms07}
+            - {name: MS07_DB_SSLMODE, value: disable}
+            - {name: MS07_DB_PASSWORD_FILE, value: /run/secrets/db_password}
+            - {name: MS07_SIGNING_KEY_FILE, value: /run/secrets/signing_key}
+            # the issuer is an identifier (loopback form accepted by MS07), not a network address: JWKS is fetched at ms07-auth
+            - {name: MS07_ISSUER, value: "http://127.0.0.1:9234"}
+          ports: [{name: http, containerPort: 8000}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 160Mi}
+            limits: {cpu: "2", memory: 512Mi}
+          startupProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 3
+            failureThreshold: 40
+          readinessProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: {path: /health/live, port: http}
+            periodSeconds: 15
+            failureThreshold: 4
+          volumeMounts:
+            - {name: secrets, mountPath: /run/secrets, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: secrets
+          secret: {secretName: ms07-secrets}
+        - {name: tmp, emptyDir: {}}

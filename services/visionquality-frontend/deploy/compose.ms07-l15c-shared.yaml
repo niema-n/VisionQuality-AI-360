@@ -1,0 +1,11 @@
+services:
+  api:
+    networks:
+      l15c-services: {aliases: [ms07-auth]}
+  authority:
+    networks:
+      l15c-services: {aliases: [ms07-authority]}
+networks:
+  l15c-services:
+    external: true
+    name: vq360-l15c-services

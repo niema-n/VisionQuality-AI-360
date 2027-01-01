@@ -1,0 +1,68 @@
+# MS06 assistant (FULL profile, NOT qualified in Kubernetes). The Ollama server of the Docker stack runs on the Windows host
+# (host.docker.internal): no Ollama is deployed in this cluster, so `ollama:11434` does not resolve until you provide one.
+apiVersion: v1
+kind: Service
+metadata: {name: ms06-assistant, namespace: vq360}
+spec:
+  selector: {app: ms06-assistant}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ms06-assistant, namespace: vq360}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: ms06-assistant}}
+  template:
+    metadata: {labels: {app: ms06-assistant, tier: app}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10016
+        runAsGroup: 10016
+        fsGroup: 10016
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: ms06-assistant
+          image: vq360-ms06:net11
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "ms06_assistant.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--no-proxy-headers", "--limit-concurrency", "24"]
+          env:
+            - {name: MS06_ISSUER, value: "http://127.0.0.1:9234"}
+            - {name: MS06_MS03, value: "http://ms03-catalogue:8000"}
+            - {name: MS06_OLLAMA, value: "http://ollama:11434"}
+            - {name: PYTHONPATH, value: /app/src}
+          ports: [{name: http, containerPort: 8000}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "2", memory: 512Mi}
+          startupProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health/live, port: http}
+            periodSeconds: 15
+            failureThreshold: 4
+          volumeMounts:
+            - {name: assistant, mountPath: /assistant}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: assistant, persistentVolumeClaim: {claimName: ms06-assistant}}
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: ms06-assistant, namespace: vq360}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}

@@ -1,0 +1,19 @@
+# VisionQuality local override for CVAT Community v2.86.0: loopback only, pinned subnet,
+# optional analytics and non-annotation workers disabled to save memory.
+services:
+  traefik:
+    ports: !override
+      - "127.0.0.1:8088:8080"
+  cvat_grafana:
+    profiles: ["analytics"]
+  cvat_worker_webhooks:
+    profiles: ["optional-workers"]
+  cvat_worker_quality_reports:
+    profiles: ["optional-workers"]
+  cvat_worker_consensus:
+    profiles: ["optional-workers"]
+networks:
+  cvat:
+    ipam:
+      config:
+        - subnet: 10.239.44.0/24

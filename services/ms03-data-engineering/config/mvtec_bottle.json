@@ -1,0 +1,23 @@
+{
+  "_comment": "Audit configuration for MVTec AD / bottle (T2.1, hardened in T2.2). Paths are relative to the dataset root.",
+  "dataset_name": "mvtec_ad",
+  "product_category": "bottle",
+  "mask_suffix": "_mask",
+  "expected_counts": {
+    "train/good": 209,
+    "test/good": 20,
+    "test/broken_large": 20,
+    "test/broken_small": 22,
+    "test/contamination": 21,
+    "ground_truth": 63
+  },
+  "previously_seen_demo": [
+    "test/good/000.png",
+    "test/broken_large/000.png"
+  ],
+  "license_files": ["license.txt"],
+  "license_required": true,
+  "allowed_splits": ["train", "test"],
+  "allowed_defect_types": ["good", "broken_large", "broken_small", "contamination"],
+  "allowed_train_defect_types": ["good"]
+}

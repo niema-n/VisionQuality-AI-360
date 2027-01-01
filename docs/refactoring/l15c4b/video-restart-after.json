@@ -1,0 +1,8 @@
+{
+ "detail_after_restart": 200,
+ "same_sha": true,
+ "same_persisted_at": true,
+ "replay_after_restart": 200,
+ "unpersisted_session_after_ms02_restart": 404,
+ "listed": true
+}

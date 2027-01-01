@@ -1,0 +1,32 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Revue rapide Bolt/Screw</title>
+<style>body{font:16px system-ui;margin:0;background:#101418;color:#e8eef2}header{padding:8px 14px;background:#1b232b;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(360px,640px) 1fr;gap:14px;padding:12px}canvas{background:#000;max-width:100%;border-radius:6px}
+button{font:inherit;padding:8px 14px;border:0;border-radius:6px;background:#3b82f6;color:#fff;cursor:pointer;margin:3px}button.alt{background:#37424d}.ok{color:#6fdc8c}kbd{background:#37424d;padding:1px 6px;border-radius:4px}
+input,select{font:inherit;padding:5px;background:#1b232b;color:#e8eef2;border:1px solid #37424d;border-radius:4px}</style></head><body>
+<header><strong>Revue aveugle · <span id="who"></span> · règle <span id="rules"></span></strong><span id="prog"></span><span id="msg"></span></header>
+<main><section><canvas id="c" width="640" height="640"></canvas><p id="name"></p></section>
+<section><p>Appliquez la liste de décision du guide (règle 3 <span id="rules2"></span>). Vous ne voyez ni la classe d'origine ni la proposition de l'IA.</p>
+<div><button data-d="bolt">B · bolt</button><button data-d="screw">S · screw</button><button data-d="nut">N · nut</button><button data-d="washer">W · washer</button>
+<button data-d="unclear" class="alt">U · unclear</button><button data-d="not_a_fastener" class="alt">X · pas une fixation</button></div>
+<p>Indice <select id="cue"></select> Note <input id="note" size="40"></p>
+<div><button id="back" class="alt">← précédent</button><button id="finish" class="alt">Terminer et enregistrer</button></div>
+<p>Touches : <kbd>B</kbd> <kbd>S</kbd> <kbd>N</kbd> <kbd>W</kbd> <kbd>U</kbd> <kbd>X</kbd> décident et passent à l'image suivante, <kbd>←</kbd> revient. Rien n'est envoyé hors de cette machine.</p></section></main>
+<script>
+const T=new URLSearchParams(location.search).get('t')||'',api=(p,o={})=>fetch(p,{...o,headers:{'X-Token':T,...(o.headers||{})}});
+const CUES=['none','recess_drive','pointed_or_self_tapping','nut_paired_or_plain_grip','carriage_eye_or_u','fully_threaded_hex','no_head_visible','too_small_or_blurred'];
+let items=[],i=0,answers={};const $=id=>document.getElementById(id);
+$('cue').innerHTML=CUES.map(c=>`<option>${c}</option>`).join('');
+function draw(){const it=items[i];if(!it){$('name').textContent='Toutes les images sont vues : cliquez sur Terminer.';return;}
+ const im=new Image();im.onload=()=>{const c=$('c'),x=c.getContext('2d');const m=.5*Math.max(it.xbr-it.xtl,it.ybr-it.ytl)+10;
+ const sx=Math.max(0,it.xtl-m),sy=Math.max(0,it.ytl-m),sw=Math.min(im.width,it.xbr+m)-sx,sh=Math.min(im.height,it.ybr+m)-sy;const k=Math.min(640/sw,640/sh,6);
+ c.width=sw*k;c.height=sh*k;x.drawImage(im,sx,sy,sw,sh,0,0,sw*k,sh*k);x.strokeStyle='red';x.strokeRect((it.xtl-sx)*k,(it.ytl-sy)*k,(it.xbr-it.xtl)*k,(it.ybr-it.ytl)*k);};
+ im.src='/img/'+it.file+'?t='+T;$('name').textContent=it.file;$('prog').textContent=(Object.keys(answers).length)+' / '+items.length+' décidées';
+ const a=answers[it.file];$('cue').value=a?a.cue:'none';$('note').value=a?a.note:'';}
+async function decide(d){const it=items[i];if(!it)return;answers[it.file]={decision:d,cue:$('cue').value,note:$('note').value};
+ const r=await api('/api/answer',{method:'POST',body:JSON.stringify({file:it.file,...answers[it.file]})});$('msg').textContent=r.ok?'':'erreur serveur';i=Math.min(i+1,items.length);draw();}
+document.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>decide(b.dataset.d));
+$('back').onclick=()=>{i=Math.max(0,i-1);draw();};
+$('finish').onclick=async()=>{const r=await api('/api/finish',{method:'POST'});const j=await r.json();$('msg').textContent=r.ok?'Enregistré : '+j.written:'Refusé : '+j.reason;};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;const k={b:'bolt',s:'screw',n:'nut',w:'washer',u:'unclear',x:'not_a_fastener'}[e.key.toLowerCase()];if(k)decide(k);if(e.key==='ArrowLeft'){i=Math.max(0,i-1);draw();}});
+(async()=>{const s=await (await api('/api/state')).json();items=s.items;answers=s.answers;$('who').textContent=s.reviewer;$('rules').textContent=$('rules2').textContent=s.rules_version;i=Math.max(0,items.findIndex(x=>!answers[x.file]));draw();})();
+</script></body></html>

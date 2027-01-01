@@ -1,0 +1,14 @@
+# Allow-list: only what the image build needs.
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!src/**
+!config/**
+!tests/**
+!docs/**
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+.env

@@ -1,0 +1,89 @@
+# MS02 computer vision (FULL profile, NOT qualified in Kubernetes). The PatchCore / detector weights are not distributed
+# (licences, docs/refactoring/models-and-redistribution.md): /models and /detector are EMPTY volumes, so the service can
+# only abstain unless the PVCs are filled (see the end of the file).
+apiVersion: v1
+kind: Service
+metadata: {name: ms02-vision, namespace: vq360}
+spec:
+  selector: {app: ms02-vision}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ms02-vision, namespace: vq360}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: ms02-vision}}
+  template:
+    metadata: {labels: {app: ms02-vision, tier: app}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10002
+        runAsGroup: 10002
+        fsGroup: 10002
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: ms02-vision
+          image: vq360-ms02:net12
+          imagePullPolicy: IfNotPresent
+          command: ["python"]
+          args: ["-m", "uvicorn", "ms02_vision.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--no-proxy-headers", "--limit-concurrency", "12", "--ws-max-size", "2097152", "--ws-max-queue", "1", "--ws-per-message-deflate", "false"]
+          env:
+            - {name: MS02_ISSUER, value: "http://127.0.0.1:9234"}
+            - {name: MS02_JWKS_URL, value: "http://ms07-auth:8000/.well-known/jwks.json"}
+            - {name: MS02_REGISTRY_ORIGIN, value: "http://ms04-registry:8000"}
+            - {name: MS02_REGISTRY_TOKEN_ORIGIN, value: "http://ms07-auth:8000"}
+            - {name: MS02_SPOOL_DIR, value: /spool}
+            - {name: MS02_DETECTOR_DIR, value: /detector}
+            - {name: PYTHONDONTWRITEBYTECODE, value: "1"}
+          ports: [{name: http, containerPort: 8000}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {cpu: "4", memory: 2Gi}
+          startupProbe:
+            httpGet: {path: /health/ready, port: http, httpHeaders: [{name: Host, value: ms02-vision}]}
+            periodSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health/ready, port: http, httpHeaders: [{name: Host, value: ms02-vision}]}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health/live, port: http, httpHeaders: [{name: Host, value: ms02-vision}]}
+            periodSeconds: 15
+            failureThreshold: 4
+          volumeMounts:
+            - {name: spool, mountPath: /spool}
+            - {name: models, mountPath: /models, readOnly: true}
+            - {name: detector, mountPath: /detector, readOnly: true}
+            - {name: registry-credential, mountPath: /run/secrets/ms02-registry, subPath: svc-ms02-registry, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: spool, emptyDir: {sizeLimit: 128Mi}}
+        - {name: models, persistentVolumeClaim: {claimName: ms02-models, readOnly: true}}
+        - {name: detector, persistentVolumeClaim: {claimName: ms02-detector, readOnly: true}}
+        - name: registry-credential
+          secret: {secretName: ms07-service-credentials, items: [{key: svc-ms02-registry, path: svc-ms02-registry}], defaultMode: 0440}
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
+---
+# Frozen artefacts (PatchCore weights, detector): empty PVCs, filled by hand from the local evidence folders and verified
+# against artifacts/manifest.json (DEP.3B.2); mounted read-only. Weights are never redistributed.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: ms02-models, namespace: vq360}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 256Mi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: ms02-detector, namespace: vq360}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 128Mi}}

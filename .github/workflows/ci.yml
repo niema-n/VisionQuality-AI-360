@@ -1,0 +1,159 @@
+# VisionQuality AI 360 - continuous integration (L16.2). Read-only token, no secret, no publication, no deployment.
+# Local validation (actionlint + commands) is documented in docs/ci-cd.md; the first real run happens on GitHub.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  python-quality:
+    name: Ruff, typing, local locks, deployment tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the locked local tooling
+        run: python -m pip install --require-hashes -r requirements-local.lock.txt
+      - name: Ruff (lint)
+        run: python -m ruff check .
+      - name: Typing (mypy; scope in tools/ci/mypy.ini)
+        # pinned by version (not part of the hash-locked local tooling): see docs/ci-cd.md
+        run: |
+          python -m pip install "mypy==2.5.0" "types-PyYAML==6.0.12.20261229"
+          python -m mypy --config-file tools/ci/mypy.ini
+      - name: Local lock consistency (venv / Poetry)
+        run: python tools/check_local_locks.py
+      - name: Deployment tools and repository guards
+        run: python -m pytest -q -p no:cacheprovider deploy/tests tools/security/tests tools/ci/tests
+      - name: Workflow policy (pinned actions, minimal permissions)
+        run: python tools/ci/check_workflows.py
+  services:
+    name: Tests of ${{ matrix.service }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [library, ms01, ms03, ms04, ms04-tracking, ms05, ms06, ms07]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Tests in Docker, from tracked files
+        run: python tools/ci/service_tests.py "${{ matrix.service }}"
+  ms07-postgres:
+    name: MS07 integration tests (real PostgreSQL 17, no skip accepted)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      # Starts the PostgreSQL service of services/ms07-authentication/compose.yaml in a throw-away project, creates the
+      # isolated ms07_test database and runs the whole suite with MS07_REQUIRE_POSTGRES=1: a skipped test fails the job.
+      - name: MS07 suite against PostgreSQL
+        run: python tools/ci/ms07_postgres.py
+  data-quality:
+    name: Pandera schemas and the L15ter pipeline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Pipeline tests in the MS03 image (pandas, pandera, pyarrow)
+        run: |
+          docker build -q --target runtime --build-context jwt-contract=packages/vq360-jwt-contract -t vq360-ci-ms03-runtime services/ms03-data-engineering
+          docker run --rm --entrypoint sh -v "$PWD:/repo:ro" vq360-ci-ms03-runtime -c 'pip install -q --target /tmp/pt pytest && cd /repo && PYTHONPATH=/tmp/pt:/repo python -m pytest -q -p no:cacheprovider ml/l15ter/tests'
+  frontend:
+    name: Portal (typecheck, tests, build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: services/visionquality-frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: services/visionquality-frontend/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build
+  deployment:
+    name: Compose, observability rules and dashboards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Observability checks (promtool, amtool, contract, generated dashboards)
+        run: python tools/ci/deployment_checks.py
+  infrastructure:
+    name: Terraform (fmt, validate) and Kustomize (build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Terraform 1.17.3 and Kustomize 5.8.1 (SHA-256 checked)
+        run: |
+          curl -fsSL -o terraform.zip https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip
+          echo "c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510  terraform.zip" | sha256sum -c -
+          unzip -q terraform.zip terraform -d "$RUNNER_TEMP/bin"
+          curl -fsSL -o kustomize.tar.gz https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.8.1/kustomize_v5.8.1_linux_amd64.tar.gz
+          echo "029a7f0f4e1932c52a0476cf02a0fd855c0bb85694b82c338fc648dcb53a819d  kustomize.tar.gz" | sha256sum -c -
+          tar -xzf kustomize.tar.gz -C "$RUNNER_TEMP/bin" kustomize
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Terraform format and validation (providers from the committed lock file)
+        working-directory: deploy/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false -input=false -lockfile=readonly
+          terraform validate
+      - name: Kustomize build of both profiles
+        run: |
+          kustomize build deploy/k8s/overlays/light > /dev/null
+          kustomize build deploy/k8s/overlays/full > /dev/null

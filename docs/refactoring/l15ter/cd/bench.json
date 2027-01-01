@@ -1,0 +1,25 @@
+{
+ "train_rows": 6456,
+ "positives": 952,
+ "families": {
+  "RF": {
+   "configs": 12,
+   "largest_config_fit_s": 6.94,
+   "projected_grid_s_upper": 83.2
+  },
+  "XGB": {
+   "configs": 8,
+   "largest_config_fit_s": 1.37,
+   "projected_grid_s_upper": 11.0
+  },
+  "LGBM": {
+   "configs": 16,
+   "largest_config_fit_s": 2.08,
+   "projected_grid_s_upper": 33.3
+  }
+ },
+ "projected_total_s_upper": 187.5,
+ "budget_s": 7200,
+ "within_budget": true,
+ "peak_rss_mib": 313.8
+}

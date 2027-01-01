@@ -1,0 +1,6 @@
+5 tableaux provisionnés, 57 requêtes exécutées via la source de données Grafana, 0 erreur ; 41 avec données, 16 vides (métriques pilotées par des évènements sans trafic réel : vidéo, dérive, erreurs de vision, revues).
+vq360-infra: 10 requêtes, 10 avec données
+vq360-security: 11 requêtes, 5 avec données (avant le trafic de test)
+vq360-vision: 12 requêtes, 4 avec données (pas de trafic vidéo ni de détection)
+vq360-services: 10 requêtes, 8 avec données
+vq360-mlops: 14 requêtes, 11 avec données

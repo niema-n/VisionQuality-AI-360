@@ -1,0 +1,22 @@
+{
+ "secure_context": true,
+ "datasets_listed": [
+  "mvtec_ad\nCC BY-NC-SA 4.0",
+  "mvtec_ad\nCC BY-NC-SA 4.0",
+  "mvtec_ad\nCC BY-NC-SA 4.0",
+  "vq360_synthetic\nCC0-1.0"
+ ],
+ "empty_state_default_dataset": true,
+ "error_banner_visible": 0,
+ "published_dataset_rows": 2,
+ "console_errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "http_errors": [
+  [
+   404,
+   "GET",
+   "/ms03/api/v1/catalogue/mvtec_ad-bottle/versions"
+  ]
+ ]
+}

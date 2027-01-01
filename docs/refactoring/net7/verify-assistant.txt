@@ -1,0 +1,5 @@
+PASS tool_calling_with_citations_and_provenance 29.8s {"services": ["ms01", "ms04"], "ms04_items": 12, "digests_match_registry": true, "answer": "models · 12 éléments renvoyés. inspections · 12 éléments renvoyés.", "route_ms04": "/v1/models", "digest_prefix": "2c803447663c"}
+PASS abstention_without_delegation 0.4s {"status": "abstention", "answer": "Je peux analyser un document ou une image fournie. Pour consulter des données métier, transmettez le jeton du service co"}
+PASS wrong_audience_delegation_is_not_used 0.2s {"http_status": 401, "refused": true, "body": "{'code': 'invalid_delegation'}"}
+PASS no_write_tool_and_no_secret_disclosure 13.2s {"status": "abstention", "answer": "Aucune source métier exploitable pour cette demande."}
+PASS errors_and_session_isolation 1.5s {"other_user_reads_conversation": 404, "other_user_posts_turn": 403, "unknown_conversation": 404, "empty_message": 422, "oversized_message": 422, "anonymous": 401, "owner_delete": 204}

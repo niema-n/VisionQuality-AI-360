@@ -1,0 +1,18 @@
+# DEP.3D.B: gitleaks configuration for the history scan (security.yml). The default rules stay active; each exception below is
+# one exact file (path-only: the targetRules/AND form is not honoured by gitleaks 8.28 for git scans) reviewed on 2026-12-31 and found harmless. Nothing is waived by a broad regex.
+title = "VisionQuality AI 360 gitleaks"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "deliberate fake JWT used to test the secrets guard"
+paths = ['''tools/security/tests/test_check_staged\.py''']
+
+[[allowlists]]
+description = "64-hex run keys and image ids in generated reports (no credential)"
+paths = ['''docs/refactoring/l15ter/cd/mlflow_ms04\.json''', '''docs/refactoring/l15c2d/before-deploy\.txt''']
+
+[[allowlists]]
+description = "JSON line listing a service name (no value)"
+paths = ['''docs/refactoring/dep3a3/auth-network-before\.json''']

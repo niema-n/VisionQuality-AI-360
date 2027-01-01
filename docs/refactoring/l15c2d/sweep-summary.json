@@ -1,0 +1,56 @@
+{
+ "frames": 40,
+ "overall": {
+  "n": 40,
+  "no_detection": 0,
+  "top_equals_expected": 40,
+  "expected_class_among_detections": 40
+ },
+ "by_bundle_membership": {
+  "train": {
+   "n": 29,
+   "no_detection": 0,
+   "top_equals_expected": 29,
+   "expected_class_among_detections": 29
+  },
+  "valid": {
+   "n": 6,
+   "no_detection": 0,
+   "top_equals_expected": 6,
+   "expected_class_among_detections": 6
+  },
+  "not_in_bundle": {
+   "n": 5,
+   "no_detection": 0,
+   "top_equals_expected": 5,
+   "expected_class_among_detections": 5
+  }
+ },
+ "by_class": {
+  "Screw": {
+   "n": 10,
+   "no_detection": 0,
+   "top_equals_expected": 10,
+   "median_boxes": 7
+  },
+  "Nut": {
+   "n": 10,
+   "no_detection": 0,
+   "top_equals_expected": 10,
+   "median_boxes": 1
+  },
+  "Bolt": {
+   "n": 10,
+   "no_detection": 0,
+   "top_equals_expected": 10,
+   "median_boxes": 1
+  },
+  "Washer": {
+   "n": 10,
+   "no_detection": 0,
+   "top_equals_expected": 10,
+   "median_boxes": 1
+  }
+ },
+ "note": "frames captured by the portal from the simulated video (letterboxed canvas, <=640 px); 29 of 40 pack images are copies of TRAIN images, 6 of VALID: plumbing check, not accuracy"
+}

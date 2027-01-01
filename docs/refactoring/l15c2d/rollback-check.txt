@@ -1,0 +1,1 @@
+{"detections_status_after_rollback": 404, "models_status": 200, "models": ["bottle", "metal_nut", "screw"]}

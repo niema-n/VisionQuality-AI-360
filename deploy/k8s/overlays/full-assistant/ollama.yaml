@@ -1,0 +1,14 @@
+# Optional assistant backend: reuses the Ollama already installed on the workstation (Qwen3-VL 2B Instruct, digest pinned in
+# docs/refactoring/models-and-redistribution.md) instead of downloading a model into the cluster. Docker Desktop forwards
+# `host.docker.internal` (192.168.65.254) to the host loopback, so Ollama keeps listening on 127.0.0.1 only: no OLLAMA_HOST
+# change, no public exposure. A Service named `ollama` is NOT used because Ollama rejects an unknown Host header (HTTP 403):
+# MS06 calls host.docker.internal directly (patch in kustomization.yaml). Egress is limited to that single address and port.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms06-to-host-ollama, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: ms06-assistant}}
+  policyTypes: [Egress]
+  egress:
+    - to: [{ipBlock: {cidr: 192.168.65.254/32}}]
+      ports: [{protocol: TCP, port: 11434}]

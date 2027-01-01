@@ -1,0 +1,197 @@
+{
+ "products": {
+  "bottle": {
+   "gold_version": "56f3f4cc43adcd66ebabb42bf738e0eec1ed04c6c68e1e98798d10c5ddfcba73",
+   "counts": {
+    "train": 167,
+    "validation": 42,
+    "test-official": 83,
+    "test-primary": 81
+   },
+   "pandera": "PASS",
+   "leakage": {
+    "shared_file_sha256": 0,
+    "shared_pixel_sha256": 0,
+    "shared_duplicate_groups": 0
+   },
+   "test_defects": {
+    "broken_small": 22,
+    "contamination": 21,
+    "broken_large": 20,
+    "good": 20
+   },
+   "historical_status_test": {
+    "confirmed_not_used": 83
+   },
+   "image_size": [
+    900,
+    900,
+    3
+   ],
+   "files_checked": 292,
+   "files_missing": 0,
+   "files_sha256_mismatch": 0,
+   "dvc": {
+    "version": "3.67.1",
+    "pointers": {
+     "source": "55bf7b81c5d0436186845464c825673b.dir",
+     "bronze-silver": "d8b895830d69a05c76692b66ca7f0ec9.dir",
+     "gold": "893b1eb7587d66172ea7262e673daa99.dir"
+    },
+    "gold_version_matches": true,
+    "gold_pointer_matches_file": true
+   },
+   "licence_file_sha256": "a355a57937552790ebd751f8a8026b23882160ab73f1c38f8030456dfcf1a330"
+  },
+  "metal_nut": {
+   "gold_version": "95ffe9267de9e22b650da1614d0f8c8db006ff60683010162611faa969dda094",
+   "counts": {
+    "train": 176,
+    "validation": 44,
+    "test-official": 115,
+    "test-primary": 115
+   },
+   "pandera": "PASS",
+   "leakage": {
+    "shared_file_sha256": 0,
+    "shared_pixel_sha256": 0,
+    "shared_duplicate_groups": 0
+   },
+   "test_defects": {
+    "bent": 25,
+    "flip": 23,
+    "scratch": 23,
+    "color": 22,
+    "good": 22
+   },
+   "historical_status_test": {
+    "unknown": 115
+   },
+   "image_size": [
+    700,
+    700,
+    3
+   ],
+   "files_checked": 335,
+   "files_missing": 0,
+   "files_sha256_mismatch": 0,
+   "dvc": {
+    "version": "3.67.1",
+    "pointers": {
+     "source": "f3c0f1887a452b0b4ea967567be8969c.dir",
+     "bronze-silver": "127a94d5466e7c97e2a3c81ec888ba1f.dir",
+     "gold": "333389a3e0244512f0b4cddc810f5f4a.dir"
+    },
+    "gold_version_matches": true,
+    "gold_pointer_matches_file": true
+   },
+   "licence_file_sha256": "a355a57937552790ebd751f8a8026b23882160ab73f1c38f8030456dfcf1a330"
+  },
+  "screw": {
+   "gold_version": "5bc7f382713dfd14df536bd6eabdf09a67215f8d85bb04d4d988a22ab56280d8",
+   "counts": {
+    "train": 256,
+    "validation": 64,
+    "test-official": 160,
+    "test-primary": 160
+   },
+   "pandera": "PASS",
+   "leakage": {
+    "shared_file_sha256": 0,
+    "shared_pixel_sha256": 0,
+    "shared_duplicate_groups": 0
+   },
+   "test_defects": {
+    "good": 41,
+    "scratch_neck": 25,
+    "manipulated_front": 24,
+    "scratch_head": 24,
+    "thread_side": 23,
+    "thread_top": 23
+   },
+   "historical_status_test": {
+    "unknown": 160
+   },
+   "image_size": [
+    1024,
+    1024,
+    1
+   ],
+   "files_checked": 480,
+   "files_missing": 0,
+   "files_sha256_mismatch": 0,
+   "dvc": {
+    "version": "3.67.1",
+    "pointers": {
+     "source": "f6564560d68a345b13c6d5e8091af727.dir",
+     "bronze-silver": "201e67617de89ab6e63995a8d9a4b526.dir",
+     "gold": "d339aa15718f36b1716b282cba60d25e.dir"
+    },
+    "gold_version_matches": true,
+    "gold_pointer_matches_file": true
+   },
+   "licence_file_sha256": "a355a57937552790ebd751f8a8026b23882160ab73f1c38f8030456dfcf1a330"
+  }
+ },
+ "frozen_models": {
+  "keys": [
+   "configuration",
+   "preprocessing",
+   "purpose",
+   "runs",
+   "schema",
+   "seed",
+   "threshold_rule"
+  ],
+  "files": {
+   "bottle.pt": {
+    "bytes": 12499014,
+    "sha256": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d"
+   },
+   "metal_nut.pt": {
+    "bytes": 12569670,
+    "sha256": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57"
+   },
+   "screw.pt": {
+    "bytes": 13197894,
+    "sha256": "2319989ab2030bfed82f3775e8fc8f498f08ddf903ad173ec1e8e4b233a49c08"
+   }
+  }
+ },
+ "detection_bundle": {
+  "boxes_per_class": {
+   "train": {
+    "Bolt": 1524,
+    "Nut": 977,
+    "Screw": 1708,
+    "Washer": 200
+   },
+   "valid": {
+    "Bolt": 328,
+    "Nut": 541,
+    "Screw": 1056,
+    "Washer": 43
+   },
+   "test": {
+    "Bolt": 0,
+    "Nut": 0,
+    "Screw": 0,
+    "Washer": 0
+   }
+  },
+  "per_source": {
+   "mendeley_bolts": {
+    "train": 547,
+    "valid": 112
+   },
+   "mvtec_screws": {
+    "train": 128,
+    "valid": 126
+   },
+   "roboflow_mechanical_fasteners": {
+    "valid": 258,
+    "train": 1638
+   }
+  }
+ }
+}

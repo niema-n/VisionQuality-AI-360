@@ -1,0 +1,176 @@
+{
+ "containers": {
+  "vq360-l15b-verify-gateway-gateway-1": {
+   "image": "nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15b-verify-portal-studio-1": {
+   "image": "vq360-studio-workbench:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15b-verify-portal-frontend-1": {
+   "image": "vq360-frontend:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15b-verify-ms06-assistant-1": {
+   "image": "vq360-ms06:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms05-worker-1": {
+   "image": "vq360-ms05:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms05-api-1": {
+   "image": "vq360-ms05:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms05-prefect-1": {
+   "image": "vq360-ms05:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms02-api-1": {
+   "image": "vq360-ms02:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms01-inspections-1": {
+   "image": "vq360-ms01:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms01-gateway-1": {
+   "image": "nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms01-data-1": {
+   "image": "visionquality360-data-engineering:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms03-api-1": {
+   "image": "visionquality360-data-engineering:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms04-registry-api-1": {
+   "image": "vq360-ms04-registry:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms04-track-mlflow-1": {
+   "image": "vq360-ms04-tracking:net6",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms03-db-1": {
+   "image": "postgres:17-bookworm",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15c-ms03-object-storage-1": {
+   "image": "vq360-ms03-minio:l05",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15b-verify-ms07-authority-1": {
+   "image": "vq360-ms07:l15b",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15b-verify-ms07-api-1": {
+   "image": "vq360-ms07:l15b",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  },
+  "vq360-l15b-verify-ms07-db-1": {
+   "image": "postgres:17-bookworm",
+   "derived_from_studio_image": false,
+   "restart_policy": "unless-stopped",
+   "restart_count": 0,
+   "studio_markers": [],
+   "has_healthcheck": true
+  }
+ },
+ "violations": [],
+ "ms02_runtime": "/opt/venv/bin/python 3.13.18 2.9.0 /opt/venv/lib/python3.13/site-packages/anomalib []",
+ "images_in_use": [
+  "nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+  "postgres:17-bookworm",
+  "visionquality360-data-engineering:net6",
+  "vq360-frontend:net6",
+  "vq360-ms01:net6",
+  "vq360-ms02:net6",
+  "vq360-ms03-minio:l05",
+  "vq360-ms04-registry:net6",
+  "vq360-ms04-tracking:net6",
+  "vq360-ms05:net6",
+  "vq360-ms06:net6",
+  "vq360-ms07:l15b",
+  "vq360-studio-workbench:net6"
+ ],
+ "local_images_not_net6": [
+  "vq360-ms03-minio:l05"
+ ]
+}

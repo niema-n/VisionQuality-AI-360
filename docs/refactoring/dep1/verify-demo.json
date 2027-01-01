@@ -1,0 +1,62 @@
+{
+ "portal_and_anonymous_refusals": {
+  "pass": true,
+  "detail": {
+   "/ms01/v1/inspections": 401,
+   "/ms02/v1/models": 401,
+   "/ms04/v1/models": 401
+  }
+ },
+ "roles_and_audiences": {
+  "pass": true,
+  "detail": {
+   "roles": {
+    "viewer": 200,
+    "operator": 200,
+    "quality": 200,
+    "ml": 403,
+    "admin": 200
+   },
+   "wrong_audience": 401
+  }
+ },
+ "inspections_with_registry_provenance_and_screw_restriction": {
+  "pass": true,
+  "detail": {
+   "bottle": {
+    "decision": "experimental_no_anomaly",
+    "qualification": "experimental_candidate",
+    "registry_name": "vq360-bottle-patchcore",
+    "registry_version": 1,
+    "mode": "experimental"
+   },
+   "metal_nut": {
+    "decision": "experimental_no_anomaly",
+    "qualification": "experimental_candidate",
+    "registry_name": "vq360-metal_nut-patchcore",
+    "registry_version": 1,
+    "mode": "experimental"
+   },
+   "screw": {
+    "decision": "human_review_required",
+    "qualification": "predictive_no_go",
+    "registry_name": "vq360-screw-patchcore",
+    "registry_version": 1,
+    "mode": "diagnostic"
+   }
+  }
+ },
+ "registry_and_models": {
+  "pass": true,
+  "detail": {
+   "registry_versions": 16,
+   "ms02_models": 3
+  }
+ },
+ "services_outside_the_profile_are_unavailable_not_faked": {
+  "pass": true,
+  "detail": {
+   "ms05_kpis": 502
+  }
+ }
+}

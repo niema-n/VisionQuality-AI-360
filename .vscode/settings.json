@@ -1,0 +1,15 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv-vq360",
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.useEnvFile": true,
+    "python.envFile": "${workspaceFolder}/.env",
+    "search.exclude": {
+        "**/VisionQuality-AI-360": true,
+        "**/.venv*": true,
+        "**/.vq360": true
+    },
+    "files.watcherExclude": {
+        "**/.venv*/**": true,
+        "**/.vq360/**": true
+    }
+}

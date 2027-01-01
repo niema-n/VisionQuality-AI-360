@@ -1,0 +1,9 @@
+vq360-net4-ms02-api-1 0.29% 586.7MiB / 4GiB
+vq360-net4-gateway-gateway-1 0.00% 2.945MiB / 96MiB
+vq360-net4-portal-studio-1 0.25% 54.06MiB / 3GiB
+vq360-net4-portal-frontend-1 0.00% 2.266MiB / 64MiB
+vq360-net4-ms04-registry-api-1 0.29% 65.65MiB / 512MiB
+vq360-net4-ms04-track-mlflow-1 0.23% 455.2MiB / 1GiB
+vq360-net4-ms07-authority-1 38.74% 91.38MiB / 512MiB
+vq360-net4-ms07-api-1 17.84% 82.34MiB / 512MiB
+vq360-net4-ms07-db-1 0.00% 36.93MiB / 384MiB

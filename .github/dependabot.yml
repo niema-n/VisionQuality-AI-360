@@ -1,0 +1,8 @@
+# Version updates for the pinned GitHub Actions only (L16.2). Python and Docker pins are reviewed by hand against the qualified versions.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

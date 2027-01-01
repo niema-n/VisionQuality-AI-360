@@ -1,0 +1,44 @@
+name: vq360-ms06
+
+services:
+  assistant:
+    image: ${MS06_IMAGE:-vq360-ms06:l14}
+    build:
+      context: .
+      additional_contexts:
+        jwt-contract: ../../packages/vq360-jwt-contract
+    user: "10016:10016"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cpus: 2
+    mem_limit: 384m
+    pids_limit: 64
+    restart: unless-stopped
+    environment:
+      MS06_ISSUER: ${MS06_ISSUER:-http://127.0.0.1:8107}
+      MS06_OLLAMA: ${MS06_OLLAMA:-http://host.docker.internal:11434}
+      MS06_MS03: ${MS06_MS03:-http://data:8000}
+    ports:
+      - "127.0.0.1:${MS06_PORT:-8106}:8000"
+    volumes:
+      - history:/assistant
+    networks:
+      auth:
+        aliases: [ms06-assistant]
+      model: {}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready',timeout=4).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+networks:
+  auth:
+    external: true
+    name: ${VQ360_AUTH_NETWORK:-vq360-auth-services}
+  model: {}
+
+volumes:
+  history: {}

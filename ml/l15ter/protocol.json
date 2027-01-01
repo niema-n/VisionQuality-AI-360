@@ -1,0 +1,45 @@
+{
+  "id": "l15ter-ml-protocol",
+  "version": 1,
+  "status": "preregistered_not_run",
+  "preregistered": "2026-12-27",
+  "purpose": "Predict, per product and hour, whether the NEXT 24 h will contain a quality degradation (human-confirmed defect rate >= tau). Pipeline/protocol validation on SYNTHETIC data first; real data is far too small today (see feasibility).",
+  "scope_limits": ["Nothing is trained before the owner validates the dataset and this protocol.", "Synthetic results validate the pipeline only: they say nothing about real performance and must never be reported as such.", "Screw is excluded (predictive_no_go: its decisions carry no signal).", "No push, no cloud, no deployment, no promotion; frozen models untouched."],
+  "target": {
+    "name": "degradation_next_24h", "unit": "(product, hour t)", "horizon_hours": 24, "tau": 0.12, "min_inspections_next": 20, "min_reviewed_next": 15, "min_defects_next": 3, "review_lag_max_hours": 72,
+    "primary": "y_observable: 1 if, among inspections CREATED in (t, t+24h] and human-reviewed by t+24h+72h, defects/reviewed >= 0.12 with >= 3 confirmed defects. Undefined (row excluded) when the label is not mature or the sample is too small: never imputed.",
+    "secondary_simulation_only": "y_oracle: the latent truth defect rate in (t, t+24h] >= 0.12. Reported for diagnosis only, never used to select anything.",
+    "independence": "The target comes from HUMAN verdicts (or latent truth in simulation), never from model flags, MS05 alerts or KPIs: those are derived from the same scores that feed the features (circular)."
+  },
+  "features": {"count": 31, "groups": {"volume": "event counts 6/24/72 h", "model_signal": "flag rate, margin mean/std/p90, KS vs previous 14 days, flag-rate change", "acquisition": "brightness/contrast/RGB means and z-scores vs previous 14 days, inference p95", "human_feedback": "verdicts KNOWN by t about the last 72 h, review backlog", "calendar": "hour and weekday, cyclic"},
+    "window_rule": "trailing windows (t-W, t], left-open right-closed; human verdicts only when verdict_known_at <= t; baseline = the 14 days BEFORE the current 24 h window",
+    "ablation_required": ["all", "without human_feedback", "without model_signal", "calendar only"]},
+  "feasibility_real_data": {
+    "criteria": {"min_real_inspections": 2000, "min_distinct_days": 28, "min_human_verdicts": 200, "min_eligible_panel_rows": 1500, "min_positive_rows_per_split": 30, "min_products_with_qualified_model": 2, "min_production_provenance_share": 0.5},
+    "rule": "ALL criteria must hold for any real-data modelling; otherwise the real dataset is NO-GO for training and only the synthetic path may run (flagged synthetic everywhere)."
+  },
+  "split": {"type": "chronological", "train": 0.60, "validation": 0.20, "test": 0.20, "embargo_days": 4, "embargo_reason": "horizon 24 h + label lag 72 h: no target window of an earlier block overlaps a later block", "shuffle": false,
+    "rolling_origin": {"folds": 3, "note": "expanding window, each fold with the same embargo; reported next to the main split"}, "test_access": "once, after the lock file `selection_lock.json` is written; never used for tuning, features or thresholds"},
+  "datasets": {"campaign-A": "train/validation/test of the main split (seed 20260101)", "control-0": "negative control: no degradation; expected PR-AUC about the prevalence of noise positives (about 5 %)", "stress-B": "other seed, rarer and noisier signal: robustness look only after the lock"},
+  "baselines": [
+    {"id": "B0", "name": "prevalence", "rule": "constant probability = training prevalence (PR-AUC = prevalence by construction)"},
+    {"id": "B1", "name": "persistence", "rule": "y_hat = 1 if reviewed_defect_rate_72h >= tau (what a person would do today); score = reviewed_defect_rate_72h"},
+    {"id": "B2", "name": "flag-rate rule", "rule": "score = flag_rate_24h; threshold = best F1 on validation"},
+    {"id": "B3", "name": "logistic regression", "library": "scikit-learn", "params": {"penalty": "l2", "C": [0.1, 1.0, 10.0], "class_weight": "balanced", "max_iter": 2000}, "scaling": "standardisation fitted on train only"}
+  ],
+  "models": [
+    {"id": "RF", "name": "Random Forest", "library": "scikit-learn", "grid": {"n_estimators": [200, 400], "max_depth": [6, 10, null], "min_samples_leaf": [5, 20], "class_weight": ["balanced_subsample"]}, "seed": 42},
+    {"id": "XGB", "name": "XGBoost", "library": "xgboost", "grid": {"n_estimators": [300, 600], "max_depth": [3, 5], "learning_rate": [0.03, 0.1], "subsample": [0.8], "colsample_bytree": [0.8], "scale_pos_weight": "from train prevalence"}, "seed": 42},
+    {"id": "LGBM", "name": "LightGBM", "library": "lightgbm", "grid": {"n_estimators": [300, 600], "num_leaves": [15, 31], "learning_rate": [0.03, 0.1], "min_child_samples": [20, 50], "subsample": [0.8], "scale_pos_weight": "from train prevalence"}, "seed": 42}
+  ],
+  "selection": {"rule": "hyper-parameters and the candidate are chosen on VALIDATION only (PR-AUC, ties by Brier); probabilities calibrated on validation (isotonic) ; the decision threshold maximises F1 on validation and is then frozen", "tuning_budget": "grid above only, no random search, no refit on validation+test", "lock": "selection_lock.json (candidate, params, threshold, model hash, protocol hash) written BEFORE the test is read"},
+  "metrics": {"primary": "PR-AUC (average precision)", "also": ["recall at the frozen threshold", "precision", "F1", "MCC", "Brier score", "expected calibration error (10 bins)", "latency p50/p95 ms per 1000 rows, single CPU thread, features precomputed"],
+    "uncertainty": "block bootstrap over 7-day blocks, 1000 resamples, 95 % interval", "per_slice": ["product", "scenario type (gradual, step, intermittent, nuisance drift)"]},
+  "decision": {"exploratory_go": "best model beats the best of B1/B2/B3 by >= 0.05 PR-AUC on test with the block-bootstrap interval of the difference above 0, Brier not worse, AND control-0 PR-AUC within prevalence +/- 0.03, AND every leakage gate passed",
+    "scientific_qualification": "NO-GO while only synthetic data exists, whatever the numbers"},
+  "leakage_gates": ["features at t are unchanged when any event after t is altered or removed", "features at t are unchanged when the target events or verdicts of (t, t+H] are altered", "no verdict is used before its verdict_known_at", "train/validation/test never overlap in time and are separated by the embargo", "no feature name looks like a target (y_, next_, n_next)", "a dataset has a single origin; synthetic latent truth never enters events or features", "scalers, calibrators and thresholds are fitted on train/validation only"],
+  "stop_rules": ["a leakage gate fails: stop, fix, re-run the gates (no model result is kept)", "real and synthetic rows found in one dataset: stop", "the test split is read before the lock exists: the run is void", "CPU budget of 2 h exceeded: stop and report", "any frozen model or file changed: stop"],
+  "environment": {"python": "3.13", "pandas": "3.1.2", "pandera": "0.36.0", "pyarrow": "26.0.1", "numpy": "2.5.5", "scikit-learn": "1.10.0", "xgboost": "to pin (absent today)", "lightgbm": "to pin (absent today)", "note": "xgboost and lightgbm are not installed in any project environment: a pinned lock (hashes) is needed after your validation, which requires downloading their wheels."},
+  "tracking": {"mlflow_experiment": "l15ter-predictive-quality", "tags": {"stage": "exploratory", "origin": "synthetic", "promotion": "none", "qualification": "false"}},
+  "data_versioning": "DVC pointers of datasets/synthetic/l15ter and datasets/ml/l15ter (local remote), manifests with SHA-256 and the simulator version"
+}

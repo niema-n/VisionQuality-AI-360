@@ -1,0 +1,977 @@
+{
+ "summary": {
+  "candidate": "E2a",
+  "images": 82,
+  "model_sha256": "13f6095e1f7c7f5b6f4ab318f27fc9539e9cff5cedf234e18fe68265d542d55f",
+  "threshold": 1.9636362791061401,
+  "max_abs_score_diff_vs_experiment": 0.0,
+  "decisions": [
+   "human_review_required"
+  ],
+  "qualification": [
+   "predictive_no_go"
+  ],
+  "conforme_claimed": false,
+  "frozen_models_unchanged": true,
+  "frozen_files_checked": 4,
+  "confirm_images_read": 0,
+  "latency_ms": {
+   "p50": 270.5,
+   "p95": 398.5
+  },
+  "http": {
+   "no_token_status": 401,
+   "invalid_token_status": 401,
+   "read_only_token_status": 403,
+   "create_token": {
+    "status": 200,
+    "decision": "human_review_required",
+    "qualification": "predictive_no_go",
+    "model_version": "13f6095e1f7c7f5b6f4ab318f27fc9539e9cff5cedf234e18fe68265d542d55f",
+    "above_threshold": true
+   },
+   "routing_screw_declared_screw": {
+    "status": 200,
+    "analysed": 0,
+    "abstained": 1,
+    "conformity_claimed": false,
+    "items": [
+     {
+      "label": "Screw",
+      "reason": "model_not_qualified",
+      "outcome": "abstained",
+      "qualification": null,
+      "model_decision": null
+     }
+    ]
+   },
+   "routing_screw_undeclared": {
+    "status": 200,
+    "analysed": 0,
+    "abstained": 1,
+    "conformity_claimed": false,
+    "items": [
+     {
+      "label": "Screw",
+      "reason": "part_identity_unconfirmed",
+      "outcome": "abstained",
+      "qualification": null,
+      "model_decision": null
+     }
+    ]
+   }
+  },
+  "overlays": [
+   "good_mvtec_ad-screw-test-good-001.png",
+   "manipulated_front_mvtec_ad-screw-test-manipulated_front-000.png",
+   "scratch_head_mvtec_ad-screw-test-scratch_head-002.png",
+   "scratch_neck_mvtec_ad-screw-test-scratch_neck-000.png",
+   "thread_side_mvtec_ad-screw-test-thread_side-000.png",
+   "thread_top_mvtec_ad-screw-test-thread_top-003.png"
+  ]
+ },
+ "rows": [
+  {
+   "image_id": "mvtec_ad-screw-test-good-001",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.7647156715393066,
+   "score_experiment": 1.7647156715393066,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 14892.3
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-002",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.70306396484375,
+   "score_experiment": 1.70306396484375,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 316.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-004",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.939663052558899,
+   "score_experiment": 1.939663052558899,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 264.5
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-005",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 2.0255844593048096,
+   "score_experiment": 2.0255844593048096,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 239.8
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-008",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.7447190284729004,
+   "score_experiment": 1.7447190284729004,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 310.6
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-009",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.8116800785064697,
+   "score_experiment": 1.8116800785064697,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 396.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-010",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.837505578994751,
+   "score_experiment": 1.837505578994751,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 254.1
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-012",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.784302830696106,
+   "score_experiment": 1.784302830696106,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 233.9
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-013",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.7764184474945068,
+   "score_experiment": 1.7764184474945068,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 280.6
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-015",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.876361608505249,
+   "score_experiment": 1.876361608505249,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 234.3
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-019",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.8918277025222778,
+   "score_experiment": 1.8918277025222778,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 241.6
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-020",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.7506647109985352,
+   "score_experiment": 1.7506647109985352,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 272.7
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-021",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.7241584062576294,
+   "score_experiment": 1.7241584062576294,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 290.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-023",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.784794569015503,
+   "score_experiment": 1.784794569015503,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 544.7
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-025",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.8105015754699707,
+   "score_experiment": 1.8105015754699707,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 290.6
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-030",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.8061960935592651,
+   "score_experiment": 1.8061960935592651,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 239.3
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-035",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.7825109958648682,
+   "score_experiment": 1.7825109958648682,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 256.2
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-037",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.7587898969650269,
+   "score_experiment": 1.7587898969650269,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 262.2
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-038",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.8862195014953613,
+   "score_experiment": 1.8862195014953613,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 249.1
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-039",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.884954810142517,
+   "score_experiment": 1.884954810142517,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 262.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-good-040",
+   "label": "normal",
+   "defect_type": "good",
+   "score_ms02": 1.7989225387573242,
+   "score_experiment": 1.7989225387573242,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 336.6
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-000",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.0876822471618652,
+   "score_experiment": 2.0876822471618652,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 260.8
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-003",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.2407054901123047,
+   "score_experiment": 2.2407054901123047,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 258.9
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-004",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.281680107116699,
+   "score_experiment": 2.281680107116699,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 255.2
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-006",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.220797538757324,
+   "score_experiment": 2.220797538757324,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 255.2
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-007",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.389343738555908,
+   "score_experiment": 2.389343738555908,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 275.3
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-008",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.263739824295044,
+   "score_experiment": 2.263739824295044,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 263.3
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-009",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.0985076427459717,
+   "score_experiment": 2.0985076427459717,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 255.7
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-014",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.0587592124938965,
+   "score_experiment": 2.0587592124938965,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 297.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-015",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.2609777450561523,
+   "score_experiment": 2.2609777450561523,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 238.9
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-016",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.263862371444702,
+   "score_experiment": 2.263862371444702,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 299.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-021",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 1.860344648361206,
+   "score_experiment": 1.860344648361206,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 242.9
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-manipulated_front-023",
+   "label": "anomalous",
+   "defect_type": "manipulated_front",
+   "score_ms02": 2.0401322841644287,
+   "score_experiment": 2.0401322841644287,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 291.9
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-002",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.367192268371582,
+   "score_experiment": 2.367192268371582,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 289.8
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-005",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.1228461265563965,
+   "score_experiment": 2.1228461265563965,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 277.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-009",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.244847297668457,
+   "score_experiment": 2.244847297668457,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 279.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-010",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.469900131225586,
+   "score_experiment": 2.469900131225586,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 263.1
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-012",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.7204017639160156,
+   "score_experiment": 2.7204017639160156,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 328.7
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-013",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.518730878829956,
+   "score_experiment": 2.518730878829956,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 325.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-014",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.1841213703155518,
+   "score_experiment": 2.1841213703155518,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 240.9
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-015",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.6280758380889893,
+   "score_experiment": 2.6280758380889893,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 253.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-016",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.301971435546875,
+   "score_experiment": 2.301971435546875,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 299.2
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-017",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.166552782058716,
+   "score_experiment": 2.166552782058716,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 270.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-018",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.2035396099090576,
+   "score_experiment": 2.2035396099090576,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 439.1
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_head-022",
+   "label": "anomalous",
+   "defect_type": "scratch_head",
+   "score_ms02": 2.175405502319336,
+   "score_experiment": 2.175405502319336,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 328.1
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-000",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.327909469604492,
+   "score_experiment": 2.327909469604492,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 249.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-001",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.53975510597229,
+   "score_experiment": 2.53975510597229,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 340.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-002",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.241445541381836,
+   "score_experiment": 2.241445541381836,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 261.7
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-003",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.997856378555298,
+   "score_experiment": 2.997856378555298,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 404.6
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-011",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 1.9149038791656494,
+   "score_experiment": 1.9149038791656494,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 267.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-012",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.4387145042419434,
+   "score_experiment": 2.4387145042419434,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 240.6
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-014",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.6675708293914795,
+   "score_experiment": 2.6675708293914795,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 290.5
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-015",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.7126994132995605,
+   "score_experiment": 2.7126994132995605,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 398.5
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-017",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.5098154544830322,
+   "score_experiment": 2.5098154544830322,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 292.2
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-018",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.395399808883667,
+   "score_experiment": 2.395399808883667,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 291.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-020",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.7561757564544678,
+   "score_experiment": 2.7561757564544678,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 289.3
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-021",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.225085496902466,
+   "score_experiment": 2.225085496902466,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 244.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-scratch_neck-022",
+   "label": "anomalous",
+   "defect_type": "scratch_neck",
+   "score_ms02": 2.4131383895874023,
+   "score_experiment": 2.4131383895874023,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 235.1
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-000",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 1.8251736164093018,
+   "score_experiment": 1.8251736164093018,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 252.1
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-001",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.188947916030884,
+   "score_experiment": 2.188947916030884,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 247.5
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-002",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.101163148880005,
+   "score_experiment": 2.101163148880005,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 305.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-003",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.2582991123199463,
+   "score_experiment": 2.2582991123199463,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 345.5
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-004",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.077794075012207,
+   "score_experiment": 2.077794075012207,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 270.5
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-006",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.091179132461548,
+   "score_experiment": 2.091179132461548,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 237.6
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-009",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.0141894817352295,
+   "score_experiment": 2.0141894817352295,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 284.2
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-011",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.014249086380005,
+   "score_experiment": 2.014249086380005,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 267.8
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-016",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.1023237705230713,
+   "score_experiment": 2.1023237705230713,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 266.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-018",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 1.927391529083252,
+   "score_experiment": 1.927391529083252,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": false,
+   "inference_ms": 276.5
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-021",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.210719585418701,
+   "score_experiment": 2.210719585418701,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 262.8
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_side-022",
+   "label": "anomalous",
+   "defect_type": "thread_side",
+   "score_ms02": 2.0469634532928467,
+   "score_experiment": 2.0469634532928467,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 296.8
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-003",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.1333508491516113,
+   "score_experiment": 2.1333508491516113,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 342.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-004",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.52567982673645,
+   "score_experiment": 2.52567982673645,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 329.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-006",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.2958176136016846,
+   "score_experiment": 2.2958176136016846,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 311.1
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-007",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.85068416595459,
+   "score_experiment": 2.85068416595459,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 296.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-008",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.1124823093414307,
+   "score_experiment": 2.1124823093414307,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 268.9
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-011",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.2495498657226562,
+   "score_experiment": 2.2495498657226562,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 290.0
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-013",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.490722894668579,
+   "score_experiment": 2.490722894668579,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 280.8
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-014",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.045884609222412,
+   "score_experiment": 2.045884609222412,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 246.4
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-015",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.065798759460449,
+   "score_experiment": 2.065798759460449,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 249.8
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-017",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.0630741119384766,
+   "score_experiment": 2.0630741119384766,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 265.5
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-019",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.6773552894592285,
+   "score_experiment": 2.6773552894592285,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 238.9
+  },
+  {
+   "image_id": "mvtec_ad-screw-test-thread_top-020",
+   "label": "anomalous",
+   "defect_type": "thread_top",
+   "score_ms02": 2.601964235305786,
+   "score_experiment": 2.601964235305786,
+   "decision": "human_review_required",
+   "qualification": "predictive_no_go",
+   "above_threshold": true,
+   "inference_ms": 261.3
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+  "api_rbac_and_catalogue": {
+    "catalogue_200": 200,
+    "catalogue_ids": [
+      "synthetic-disc"
+    ],
+    "expired_401": 401,
+    "no_token_401": 401,
+    "publications": [
+      {
+        "decision": "PASS",
+        "layer": "gold",
+        "references": 8
+      }
+    ],
+    "publications_200": 200,
+    "unknown_dataset_404": 404,
+    "unknown_version_404": 404,
+    "versions": [
+      {
+        "parent_version": "99a949327f8837ffdd41456df6f04cc98455bd21a22bfc20d8caa1f4070110d9",
+        "version": "5a0c219f1b27671370f5073bb6646784ab7197d85f014740ed699686b182077b"
+      },
+      {
+        "parent_version": null,
+        "version": "99a949327f8837ffdd41456df6f04cc98455bd21a22bfc20d8caa1f4070110d9"
+      }
+    ],
+    "versions_200": 200,
+    "write_only_token_403": 403,
+    "wrong_audience_401": 401
+  },
+  "database_counts_after_publish": {
+    "dataset_versions": 2,
+    "datasets": 1,
+    "object_references": 85,
+    "objects": 83,
+    "operation_events": 2,
+    "operations": 1,
+    "publications": 3
+  },
+  "dvc": {
+    "bronze-silver": "7/7 identical",
+    "gold": "9/9 identical",
+    "remote_objects": 175,
+    "source": "71/71 identical"
+  },
+  "gold_first_run": {
+    "counts": {
+      "test": 20,
+      "test-primary": 20,
+      "train": 32,
+      "validation": 8
+    },
+    "elapsed_seconds": 28.74,
+    "excluded": [],
+    "gold_version": "5a0c219f1b27671370f5073bb6646784ab7197d85f014740ed699686b182077b",
+    "masks": 10,
+    "publication": "published",
+    "silver_version": "99a949327f8837ffdd41456df6f04cc98455bd21a22bfc20d8caa1f4070110d9"
+  },
+  "pipeline_first_run": {
+    "dataset_version": "99a949327f8837ffdd41456df6f04cc98455bd21a22bfc20d8caa1f4070110d9",
+    "decision": "PASS",
+    "elapsed_seconds": 21.359,
+    "images": 60,
+    "issues": [],
+    "masks": 10,
+    "publication": "published",
+    "quarantined": 0,
+    "schema_version": "1.0",
+    "source_files": 71
+  },
+  "publish_first": {
+    "elapsed_seconds": 35.694,
+    "operation_id": "3aad0801-353d-5e76-8a33-6a4585e7b90f",
+    "references": 85,
+    "reused_publication": false,
+    "state": "ready",
+    "unique_objects": 83,
+    "uploaded": 83
+  },
+  "publish_second_idempotent": {
+    "elapsed_seconds": 20.688,
+    "operation_id": "3aad0801-353d-5e76-8a33-6a4585e7b90f",
+    "references": 85,
+    "reused_publication": true,
+    "state": "ready",
+    "unique_objects": 83,
+    "uploaded": 0
+  },
+  "reruns": {
+    "gold": "reused (same Gold version)",
+    "pipeline": "reused (same Silver version)"
+  },
+  "restore": {
+    "files_without_identical_source_bytes": 0,
+    "restored_files": 85
+  },
+  "scope": "L16.5 isolated qualification of the MS03 Bronze/Silver/Gold parcours with a synthetic CC0 dataset (synthetic-disc, 60 images, 10 masks). Not a real product; no scientific value."
+}

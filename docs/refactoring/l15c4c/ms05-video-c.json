@@ -1,0 +1,26 @@
+{
+ "run_status": "succeeded",
+ "resumed_after_outage": {
+  "simulation": 2,
+  "physical_unverified": 2
+ },
+ "expected_from_the_two_new_sessions": {
+  "simulation": 2,
+  "physical_unverified": 2
+ },
+ "exact": true,
+ "last_error_cleared": {
+  "simulation": null,
+  "physical_unverified": null
+ },
+ "counts": {
+  "simulation": [
+   63,
+   9
+  ],
+  "physical_unverified": [
+   6,
+   3
+  ]
+ }
+}

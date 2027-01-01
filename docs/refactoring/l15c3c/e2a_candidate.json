@@ -1,0 +1,218 @@
+{
+ "candidate": "E2a",
+ "created": "2026-12-27T17:24:05+00:00",
+ "status": "experimental_non_promotable",
+ "promotable": false,
+ "qualification": "predictive_no_go (Screw), scientific NO-GO",
+ "parameters": {
+  "augment": "none",
+  "size": 384,
+  "backbone": "resnet18",
+  "layers": [
+   "layer2",
+   "layer3"
+  ],
+  "coreset_sampling_ratio": 0.005,
+  "neighbors": 1
+ },
+ "model_sha256": "13f6095e1f7c7f5b6f4ab318f27fc9539e9cff5cedf234e18fe68265d542d55f",
+ "model_bytes": 15715398,
+ "threshold_frozen": 1.9636362791061401,
+ "dev": {
+  "auroc": 0.985167837626854,
+  "val_q95": {
+   "threshold": 1.9636362791061401,
+   "tp": 57,
+   "fn": 4,
+   "fp": 1,
+   "tn": 20,
+   "recall": 0.9344262295081968,
+   "recall_wilson95": [
+    0.843,
+    0.974
+   ],
+   "fpr": 0.047619047619047616,
+   "fpr_wilson95": [
+    0.008,
+    0.227
+   ]
+  }
+ },
+ "confirm_single_look": {
+  "auroc": 0.9991379310344828,
+  "val_q95": {
+   "threshold": 1.9636362791061401,
+   "tp": 50,
+   "fn": 8,
+   "fp": 0,
+   "tn": 20,
+   "recall": 0.8620689655172413,
+   "recall_wilson95": [
+    0.751,
+    0.928
+   ],
+   "fpr": 0.0,
+   "fpr_wilson95": [
+    0.0,
+    0.161
+   ]
+  }
+ },
+ "latency_ms_experiment": {
+  "p50": 230.9,
+  "p95": 376.5
+ },
+ "peak_rss_mib": 3570.1,
+ "ledger_mlflow_run_ids": {
+  "E1": null,
+  "E2a": "7344c0cdbacb4efa8bf4f1482ab407ae",
+  "E2b": null,
+  "E3": null,
+  "E4": "c8be1a9190b44dd186dc5c8d3f221c87",
+  "E5": "853d711f8cfb469c9ee5d480252fe379",
+  "confirm": "daaa7db3b37c4ee5b20b8b14d23a7f64"
+ },
+ "limits": [
+  "160 images already scored by the frozen L08 model: DEV/CONFIRM is a post-hoc split, not an independent cohort",
+  "single MVTec AD source, laboratory conditions (CC BY-NC-SA 4.0), no physical screws",
+  "58 anomalous confirm images: Wilson interval about +-9 points",
+  "thread_side (0.73) and manipulated_front (0.67) recall remain weak",
+  "p95 latency about 3x the frozen model",
+  "CONFIRM must never be reused to adjust E2a"
+ ],
+ "checks": {
+  "model_sha256_matches_lock_and_result": true,
+  "plan_sha256_is_preregistered": true,
+  "split_sha256_is_preregistered": true,
+  "selection_sha256_matches_lock": true,
+  "resnet18_weights_sha256": true,
+  "thresholds_recomputed_from_validation_normals": true,
+  "dev_metrics_recomputed": true,
+  "confirm_metrics_recomputed_with_locked_thresholds": true,
+  "confirm_looked_at_once": true,
+  "lock_written_before_confirm_result": true,
+  "reproducibility_independent_refit_E5_identical_params": {
+   "model_sha256_equal": true,
+   "dev_scores_identical": true,
+   "validation_scores_identical": true
+  },
+  "ms02_isolated_parity": {
+   "candidate": "E2a",
+   "images": 82,
+   "model_sha256": "13f6095e1f7c7f5b6f4ab318f27fc9539e9cff5cedf234e18fe68265d542d55f",
+   "threshold": 1.9636362791061401,
+   "max_abs_score_diff_vs_experiment": 0.0,
+   "decisions": [
+    "human_review_required"
+   ],
+   "qualification": [
+    "predictive_no_go"
+   ],
+   "conforme_claimed": false,
+   "frozen_models_unchanged": true,
+   "frozen_files_checked": 4,
+   "confirm_images_read": 0,
+   "latency_ms": {
+    "p50": 270.5,
+    "p95": 398.5
+   },
+   "http": {
+    "no_token_status": 401,
+    "invalid_token_status": 401,
+    "read_only_token_status": 403,
+    "create_token": {
+     "status": 200,
+     "decision": "human_review_required",
+     "qualification": "predictive_no_go",
+     "model_version": "13f6095e1f7c7f5b6f4ab318f27fc9539e9cff5cedf234e18fe68265d542d55f",
+     "above_threshold": true
+    },
+    "routing_screw_declared_screw": {
+     "status": 200,
+     "analysed": 0,
+     "abstained": 1,
+     "conformity_claimed": false,
+     "items": [
+      {
+       "label": "Screw",
+       "reason": "model_not_qualified",
+       "outcome": "abstained",
+       "qualification": null,
+       "model_decision": null
+      }
+     ]
+    },
+    "routing_screw_undeclared": {
+     "status": 200,
+     "analysed": 0,
+     "abstained": 1,
+     "conformity_claimed": false,
+     "items": [
+      {
+       "label": "Screw",
+       "reason": "part_identity_unconfirmed",
+       "outcome": "abstained",
+       "qualification": null,
+       "model_decision": null
+      }
+     ]
+    }
+   },
+   "overlays": [
+    "good_mvtec_ad-screw-test-good-001.png",
+    "manipulated_front_mvtec_ad-screw-test-manipulated_front-000.png",
+    "scratch_head_mvtec_ad-screw-test-scratch_head-002.png",
+    "scratch_neck_mvtec_ad-screw-test-scratch_neck-000.png",
+    "thread_side_mvtec_ad-screw-test-thread_side-000.png",
+    "thread_top_mvtec_ad-screw-test-thread_top-003.png"
+   ]
+  }
+ },
+ "all_integrity_checks_pass": true,
+ "mlflow_run_id": "3a3d4596e1bc4dac947a6e7056dad611",
+ "ms02_isolated": {
+  "scores_identical_to_experiment": true,
+  "http": {
+   "no_token_status": 401,
+   "invalid_token_status": 401,
+   "read_only_token_status": 403,
+   "create_token": {
+    "status": 200,
+    "decision": "human_review_required",
+    "qualification": "predictive_no_go",
+    "model_version": "13f6095e1f7c7f5b6f4ab318f27fc9539e9cff5cedf234e18fe68265d542d55f",
+    "above_threshold": true
+   },
+   "routing_screw_declared_screw": {
+    "status": 200,
+    "analysed": 0,
+    "abstained": 1,
+    "conformity_claimed": false,
+    "items": [
+     {
+      "label": "Screw",
+      "reason": "model_not_qualified",
+      "outcome": "abstained",
+      "qualification": null,
+      "model_decision": null
+     }
+    ]
+   },
+   "routing_screw_undeclared": {
+    "status": 200,
+    "analysed": 0,
+    "abstained": 1,
+    "conformity_claimed": false,
+    "items": [
+     {
+      "label": "Screw",
+      "reason": "part_identity_unconfirmed",
+      "outcome": "abstained",
+      "qualification": null,
+      "model_decision": null
+     }
+    ]
+   }
+  }
+ }
+}

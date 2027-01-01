@@ -1,0 +1,80 @@
+# kubectl get pods,svc,netpol (cluster kind-vq360, DEP.3B.2C)
+NAME                                  READY   STATUS      RESTARTS      AGE
+pod/gateway-f6bfb58b-tffl2            1/1     Running     0             28m
+pod/mlflow-75b95dcc5-4r9rf            1/1     Running     0             40m
+pod/ms01-666fb574d5-nvgpk             1/1     Running     0             38m
+pod/ms02-vision-55bfcd4fd-8xd4b       1/1     Running     0             39m
+pod/ms03-api-7cf757b5cc-fz5kg         1/1     Running     0             52m
+pod/ms03-db-0                         1/1     Running     0             55m
+pod/ms03-migrate-7p6q6                0/1     Completed   1 (55m ago)   55m
+pod/ms03-minio-0                      1/1     Running     0             55m
+pod/ms03-object-init-n7dzf            0/1     Completed   0             55m
+pod/ms03-publisher-7557466954-f2472   1/1     Running     0             14m
+pod/ms04-registry-84dfcf8549-8htz8    1/1     Running     0             39m
+pod/ms05-quality-5cb97ff69c-klg8k     1/1     Running     0             38m
+pod/ms05-worker-67fd54fbcb-9h4x9      1/1     Running     0             38m
+pod/ms06-assistant-84dcc8f784-mrkdx   1/1     Running     0             38m
+pod/ms07-api-65f69cb655-wkmzd         1/1     Running     0             55m
+pod/ms07-authority-754cb96bdd-kq4cb   1/1     Running     0             55m
+pod/ms07-db-0                         1/1     Running     0             55m
+pod/ms07-migrate-c7j9r                0/1     Completed   1 (55m ago)   55m
+pod/ms07-provision-identities-klk65   0/1     Completed   1 (54m ago)   55m
+pod/portal-5b84bb8d5-l9tdd            1/1     Running     0             55m
+pod/prefect-7b8f6fd7b6-n4cwh          1/1     Running     0             38m
+
+NAME                             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/gateway                  ClusterIP   10.96.106.171   <none>        8443/TCP   38m
+service/mlflow                   ClusterIP   10.96.34.83     <none>        5000/TCP   52m
+service/ms01-inspection          ClusterIP   10.96.216.122   <none>        8000/TCP   38m
+service/ms02-vision              ClusterIP   10.96.202.60    <none>        8000/TCP   52m
+service/ms03-catalogue           ClusterIP   10.96.120.210   <none>        8000/TCP   55m
+service/ms03-db                  ClusterIP   None            <none>        5432/TCP   55m
+service/ms03-publisher           ClusterIP   10.96.75.173    <none>        8443/TCP   38m
+service/ms04-registry            ClusterIP   10.96.105.158   <none>        8000/TCP   52m
+service/ms05-quality             ClusterIP   10.96.42.237    <none>        8000/TCP   38m
+service/ms06-assistant           ClusterIP   10.96.126.40    <none>        8000/TCP   38m
+service/ms07-auth                ClusterIP   10.96.12.90     <none>        8000/TCP   55m
+service/ms07-authority           ClusterIP   10.96.156.158   <none>        8443/TCP   55m
+service/ms07-db                  ClusterIP   None            <none>        5432/TCP   55m
+service/object-storage           ClusterIP   None            <none>        9000/TCP   55m
+service/prefect                  ClusterIP   10.96.94.247    <none>        4200/TCP   38m
+service/visionquality-frontend   ClusterIP   10.96.241.6     <none>        8080/TCP   55m
+
+NAME                                                          POD-SELECTOR                             AGE
+networkpolicy.networking.k8s.io/allow-dns                     <none>                                   55m
+networkpolicy.networking.k8s.io/app-to-authority              tier=app                                 55m
+networkpolicy.networking.k8s.io/app-to-ms07                   tier=app                                 55m
+networkpolicy.networking.k8s.io/default-deny                  <none>                                   55m
+networkpolicy.networking.k8s.io/full-egress-between-tiers     tier=app                                 55m
+networkpolicy.networking.k8s.io/full-ingress-between-tiers    tier in (app,data)                       55m
+networkpolicy.networking.k8s.io/gateway-egress                app=gateway                              38m
+networkpolicy.networking.k8s.io/gateway-ingress               app=gateway                              38m
+networkpolicy.networking.k8s.io/ms01-ingress                  app=ms01                                 38m
+networkpolicy.networking.k8s.io/ms03-db-ingress               app=ms03-db                              55m
+networkpolicy.networking.k8s.io/ms03-jobs-egress              tier=job                                 55m
+networkpolicy.networking.k8s.io/ms03-minio-ingress            app=ms03-minio                           55m
+networkpolicy.networking.k8s.io/ms06-to-host-ollama           app=ms06-assistant                       38m
+networkpolicy.networking.k8s.io/ms07-api-from-services        app=ms07-api                             55m
+networkpolicy.networking.k8s.io/ms07-authority-ingress        app=ms07-authority                       55m
+networkpolicy.networking.k8s.io/ms07-db-from-identity         app=ms07-db                              55m
+networkpolicy.networking.k8s.io/ms07-db-from-ms07             app=ms07-db                              55m
+networkpolicy.networking.k8s.io/ms07-identity-to-db           app in (ms07-authority,ms07-provision)   55m
+networkpolicy.networking.k8s.io/ms07-to-db                    app in (ms07-api,ms07-migrate)           55m
+networkpolicy.networking.k8s.io/portal-from-gateway           app=portal                               38m
+networkpolicy.networking.k8s.io/portal-ingress                app=portal                               55m
+networkpolicy.networking.k8s.io/qualification-client-egress   role=qualification-client                55m
+
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-ms03-db-0      Bound    pvc-48712911-ce3e-420e-8c94-4f1f485fd2d8   1Gi        RWO            standard       <unset>                 55m
+persistentvolumeclaim/data-ms03-minio-0   Bound    pvc-ec56d8c5-1548-41b5-b060-f253110df573   2Gi        RWO            standard       <unset>                 55m
+persistentvolumeclaim/data-ms07-db-0      Bound    pvc-1829bca4-ad2c-4479-94c6-84bd13f4ddde   1Gi        RWO            standard       <unset>                 55m
+persistentvolumeclaim/mlflow-artifacts    Bound    pvc-59ffc589-29a6-4074-9525-e1f7c9e8b37a   2Gi        RWO            standard       <unset>                 52m
+persistentvolumeclaim/mlflow-tracking     Bound    pvc-1b98240f-abd5-4db8-93a2-e3fb7c9a0349   1Gi        RWO            standard       <unset>                 52m
+persistentvolumeclaim/ms01-data           Bound    pvc-31e82a92-3f08-44ed-8968-f3f3c85fddde   1Gi        RWO            standard       <unset>                 38m
+persistentvolumeclaim/ms02-detector       Bound    pvc-456d1776-9aff-446c-9293-b899fe00886e   128Mi      RWO            standard       <unset>                 52m
+persistentvolumeclaim/ms02-models         Bound    pvc-15da8812-73a1-4d1d-bd17-7f311fcf9eee   256Mi      RWO            standard       <unset>                 52m
+persistentvolumeclaim/ms03-data           Bound    pvc-68be9cfe-f8db-4f35-bf73-09f22ef83a81   256Mi      RWO            standard       <unset>                 55m
+persistentvolumeclaim/ms04-governance     Bound    pvc-e64b790f-5db0-4533-8346-a8c75b613c21   1Gi        RWO            standard       <unset>                 52m
+persistentvolumeclaim/ms05-quality        Bound    pvc-fa7e987e-2760-4231-9556-329ea41d6974   1Gi        RWO            standard       <unset>                 38m
+persistentvolumeclaim/ms06-assistant      Bound    pvc-7a2c4d07-55d0-475a-903b-b7677385dbf9   1Gi        RWO            standard       <unset>                 38m
+persistentvolumeclaim/prefect-home        Bound    pvc-da33b5d5-f9be-4d3d-b52f-9a4da1173828   512Mi      RWO            standard       <unset>                 38m

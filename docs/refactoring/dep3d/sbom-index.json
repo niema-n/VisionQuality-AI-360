@@ -1,0 +1,246 @@
+{
+ "visionquality360-data-engineering_net11": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 170,
+  "sha256": "384b66244a5f897c70d2aa9e26e5ce95ce12d6f742d0a2b7e0cd38c208ef8659",
+  "top_licenses": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "BSD-3-Clause": 47,
+   "MIT": 43
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "GPL-3.0-only": 35,
+   "LGPL-2.1-only": 29,
+   "GPL-3.0-or-later": 28,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-frontend_net12": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 72,
+  "sha256": "71f6acba3ff31490c3511c8129b5c255bd62e056e5f87217de902454662d8567",
+  "top_licenses": {
+   "MIT": 20,
+   "BSD-3-Clause": 16,
+   "GPL-2.0-only": 8,
+   "GPL-2.0-or-later": 8
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 8,
+   "GPL-2.0-or-later": 8,
+   "LGPL-2.1-or-later": 6,
+   "MPL-2.0": 2,
+   "LGPL-3.0-or-later": 2,
+   "GPL-3.0-or-later": 1
+  }
+ },
+ "vq360-ms01_net11": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 656,
+  "sha256": "b071a114365794c075a80589c75eccf71613f91a96cf13df40fab9a0485572d7",
+  "top_licenses": {
+   "(none declared)": 541,
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "BSD-3-Clause": 44
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "GPL-3.0-only": 35,
+   "LGPL-2.1-only": 29,
+   "GPL-3.0-or-later": 28,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-ms02_net12": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 764,
+  "sha256": "af83cd04a2ad917fb813a7415595a20251909a5e32297422d5939a0bd8855a05",
+  "top_licenses": {
+   "(none declared)": 556,
+   "BSD-3-Clause": 72,
+   "GPL-2.0-only": 67,
+   "MIT": 65
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "GPL-3.0-only": 35,
+   "LGPL-2.1-only": 29,
+   "GPL-3.0-or-later": 28,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-ms03-minio_l05": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 462,
+  "sha256": "74bfbcb82fc3ee4bb7dd3c0b416ecc538e74ecb19a7fbba397532deaed5b61ab",
+  "top_licenses": {
+   "(none declared)": 368,
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "BSD-3-Clause": 38
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "GPL-3.0-only": 35,
+   "LGPL-2.1-only": 29,
+   "GPL-3.0-or-later": 28,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-ms04-registry_net11": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 652,
+  "sha256": "f65edceba1486380d76856112269d7d1f40f47bb660ef0668183a1b72a516756",
+  "top_licenses": {
+   "(none declared)": 538,
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "BSD-3-Clause": 44
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "GPL-3.0-only": 35,
+   "LGPL-2.1-only": 29,
+   "GPL-3.0-or-later": 28,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-ms04-tracking_net7": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 730,
+  "sha256": "41da523672282264037dc6ede229a50bc8a9521f8de324fd6094644644846aef",
+  "top_licenses": {
+   "(none declared)": 549,
+   "GPL-2.0-only": 67,
+   "BSD-3-Clause": 66,
+   "GPL-2.0-or-later": 61
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "GPL-3.0-only": 35,
+   "LGPL-2.1-only": 29,
+   "GPL-3.0-or-later": 28,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-ms05_net13": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 944,
+  "sha256": "cf5497839c5e286cef590b81939a4804375c50dcc1d776dd579e97994feed7bd",
+  "top_licenses": {
+   "(none declared)": 550,
+   "MIT": 174,
+   "BSD-3-Clause": 104,
+   "GPL-2.0-only": 67
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 63,
+   "GPL-3.0-only": 35,
+   "GPL-3.0-or-later": 30,
+   "LGPL-2.1-only": 29,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-ms06_dep3d": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 660,
+  "sha256": "fa8771ec791029e02da2caf4a31d4cc3b6bc0a16aa0ba38318088264b33e4d54",
+  "top_licenses": {
+   "(none declared)": 541,
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "BSD-3-Clause": 47
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "GPL-3.0-only": 35,
+   "LGPL-2.1-only": 29,
+   "GPL-3.0-or-later": 28,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-ms07_net12": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 153,
+  "sha256": "2aeef7e0c39a35e260208c1c2bda32ab55bb2661139e8cd31d36c402cd2eb511",
+  "top_licenses": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "BSD-3-Clause": 45,
+   "MIT": 38
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "GPL-3.0-only": 35,
+   "LGPL-2.1-only": 29,
+   "GPL-3.0-or-later": 28,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-studio-workbench_net7": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 917,
+  "sha256": "cbc1b48e7260645136b5c2957fe1e0966c2116f9ffdf0db69aee6d5123a90f3f",
+  "top_licenses": {
+   "(none declared)": 568,
+   "MIT": 120,
+   "BSD-3-Clause": 107,
+   "GPL-2.0-only": 68
+  },
+  "copyleft_or_restricted": {
+   "GPL-2.0-only": 68,
+   "GPL-2.0-or-later": 61,
+   "GPL-3.0-only": 35,
+   "LGPL-2.1-only": 29,
+   "GPL-3.0-or-later": 28,
+   "LGPL-2.0-or-later": 24
+  }
+ },
+ "vq360-ms02_net14": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 764,
+  "sha256": "03ac1e675b9409dcc149d5db19fd7a1797fb0df0e63d9f14a716445ea429f633",
+  "top_licenses": {
+   "(none declared)": 556,
+   "BSD-3-Clause": 72,
+   "GPL-2.0-only": 67,
+   "MIT": 65
+  }
+ },
+ "vq360-ms06_net14": {
+  "format": "CycloneDX",
+  "spec": "1.6",
+  "components": 660,
+  "sha256": "077ad04e293f95152c4009dd98c8d1903aad0cb23507c988a0d3509e3101bd5c",
+  "top_licenses": {
+   "(none declared)": 541,
+   "GPL-2.0-only": 67,
+   "GPL-2.0-or-later": 61,
+   "BSD-3-Clause": 47
+  }
+ }
+}

@@ -1,0 +1,100 @@
+name: vq360-ms05
+
+x-hardened: &hardened
+  image: ${MS05_RUNTIME_IMAGE:-vq360-ms05:l12bis}
+  build:
+    context: .
+    target: runtime
+    additional_contexts:
+      jwt-contract: ../../packages/vq360-jwt-contract
+  user: "10015:10015"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=256m,mode=1777"]
+  pids_limit: 256
+  restart: unless-stopped
+
+x-environment: &environment
+  MS05_ISSUER: ${MS05_ISSUER:-http://127.0.0.1:8107}
+  MS05_SCHEDULE_SECONDS: ${MS05_SCHEDULE_SECONDS:-600}
+  MS05_PERFORMANCE_WINDOW: ${MS05_PERFORMANCE_WINDOW:-50}
+  MS05_PERFORMANCE_MINIMUM: ${MS05_PERFORMANCE_MINIMUM:-20}
+  MS05_DRIFT_MINIMUM: ${MS05_DRIFT_MINIMUM:-30}
+  MS05_BACKLOG_LIMIT: ${MS05_BACKLOG_LIMIT:-50}
+  MS05_BACKLOG_HOURS: ${MS05_BACKLOG_HOURS:-72}
+  MS05_DRIFT_WINDOW: ${MS05_DRIFT_WINDOW:-200}
+  MS05_DRIFT_SHARE: ${MS05_DRIFT_SHARE:-0.5}
+  MS05_DRIFT_P_VALUE: ${MS05_DRIFT_P_VALUE:-0.05}
+  MS05_ACCURACY_FLOOR: ${MS05_ACCURACY_FLOOR:-0.80}
+
+services:
+  api:
+    <<: *hardened
+    cpus: 1
+    mem_limit: 384m
+    environment: *environment
+    volumes:
+      - quality:/quality
+      - "${MS05_SECRETS_DIR:?set MS05_SECRETS_DIR}/ca.pem:/run/quality/ca.pem:ro"
+      - "${MS05_SECRETS_DIR}/svc-ms05-quality:/run/quality/svc-ms05-quality:ro"
+    networks:
+      auth:
+        aliases: [ms05-quality]
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready',timeout=2).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+  worker:
+    <<: *hardened
+    command: ["python","-m","ms05_quality.prefect_entry","worker"]
+    cpus: 2
+    mem_limit: 1g
+    environment:
+      <<: *environment
+      PREFECT_API_URL: http://prefect:4200/api
+    volumes:
+      - quality:/quality
+      - "${MS05_SECRETS_DIR:?set MS05_SECRETS_DIR}/svc-ms05-analytics:/run/quality/svc-ms05-analytics:ro"
+      - "${MS05_SECRETS_DIR}/prefect-auth:/run/quality/prefect-auth:ro"
+    networks: [auth, orchestration]
+    depends_on:
+      prefect: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import sqlite3; sqlite3.connect('file:/quality/quality.db?mode=ro',uri=True).execute('SELECT 1 FROM runs LIMIT 1')"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  prefect:
+    <<: *hardened
+    command: ["python","-m","ms05_quality.prefect_entry","server"]
+    cpus: 1
+    mem_limit: 768m
+    environment:
+      PREFECT_HOME: /prefect
+      PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+      PREFECT_UI_ENABLED: "false"
+    volumes:
+      - prefect:/prefect
+      - "${MS05_SECRETS_DIR}/prefect-auth:/run/quality/prefect-auth:ro"
+    networks: [orchestration]
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:4200/api/health',timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+networks:
+  auth:
+    external: true
+    name: ${VQ360_AUTH_NETWORK:-vq360-auth-services}
+  orchestration:
+    internal: true
+
+volumes:
+  quality:
+  prefect:

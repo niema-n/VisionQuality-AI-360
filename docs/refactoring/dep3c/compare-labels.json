@@ -1,0 +1,341 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "product": "bottle",
+   "metric": "labels.reviewed",
+   "expected": 7,
+   "exported": 7.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "labels.pending",
+   "expected": 13,
+   "exported": 13.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "labels.unresolved",
+   "expected": 1,
+   "exported": 1.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "labels.abstained",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "confusion.tp",
+   "expected": 3,
+   "exported": 3.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "confusion.fp",
+   "expected": 1,
+   "exported": 1.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "confusion.fn",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "confusion.tn",
+   "expected": 3,
+   "exported": 3.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "confusion.abstained_defect",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "confusion.abstained_normal",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "records",
+   "expected": 21,
+   "exported": 21.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "coverage",
+   "expected": 0.3333333333333333,
+   "exported": 0.3333333333333333,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "ratio.precision",
+   "expected": 0.75,
+   "exported": 0.75,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "ratio.recall",
+   "expected": 1.0,
+   "exported": 1.0,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "ratio.false_positive_rate",
+   "expected": 0.25,
+   "exported": 0.25,
+   "match": true
+  },
+  {
+   "product": "bottle",
+   "metric": "ratio.accuracy",
+   "expected": 0.8571428571428571,
+   "exported": 0.8571428571428571,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "labels.reviewed",
+   "expected": 5,
+   "exported": 5.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "labels.pending",
+   "expected": 8,
+   "exported": 8.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "labels.unresolved",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "labels.abstained",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "confusion.tp",
+   "expected": 2,
+   "exported": 2.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "confusion.fp",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "confusion.fn",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "confusion.tn",
+   "expected": 3,
+   "exported": 3.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "confusion.abstained_defect",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "confusion.abstained_normal",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "records",
+   "expected": 13,
+   "exported": 13.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "coverage",
+   "expected": 0.38461538461538464,
+   "exported": 0.38461538461538464,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "ratio.precision",
+   "expected": 1.0,
+   "exported": 1.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "ratio.recall",
+   "expected": 1.0,
+   "exported": 1.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "ratio.false_positive_rate",
+   "expected": 0.0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "metal_nut",
+   "metric": "ratio.accuracy",
+   "expected": 1.0,
+   "exported": 1.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "labels.reviewed",
+   "expected": 4,
+   "exported": 4.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "labels.pending",
+   "expected": 5,
+   "exported": 5.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "labels.unresolved",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "labels.abstained",
+   "expected": 9,
+   "exported": 9.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "confusion.tp",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "confusion.fp",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "confusion.fn",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "confusion.tn",
+   "expected": 0,
+   "exported": 0.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "confusion.abstained_defect",
+   "expected": 2,
+   "exported": 2.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "confusion.abstained_normal",
+   "expected": 2,
+   "exported": 2.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "records",
+   "expected": 9,
+   "exported": 9.0,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "coverage",
+   "expected": 0.4444444444444444,
+   "exported": 0.4444444444444444,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "ratio.precision",
+   "expected": null,
+   "exported": null,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "ratio.recall",
+   "expected": null,
+   "exported": null,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "ratio.false_positive_rate",
+   "expected": null,
+   "exported": null,
+   "match": true
+  },
+  {
+   "product": "screw",
+   "metric": "ratio.accuracy",
+   "expected": null,
+   "exported": null,
+   "match": true
+  }
+ ]
+}

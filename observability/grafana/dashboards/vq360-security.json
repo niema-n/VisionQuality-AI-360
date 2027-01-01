@@ -1,0 +1,409 @@
+{
+ "uid": "vq360-security",
+ "title": "VQ360 - Sécurité",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": false,
+ "timezone": "browser",
+ "refresh": "30s",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "tags": [
+  "vq360",
+  "security"
+ ],
+ "panels": [
+  {
+   "type": "row",
+   "title": "Authentification (MS07) - évènements d'audit cumulés, sans identité d'utilisateur",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 1
+  },
+  {
+   "type": "timeseries",
+   "title": "Connexions réussies / échouées (5 min)",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "increase(vq360_auth_audit_events_total{event=\"login_succeeded\"}[5m])",
+     "legendFormat": "réussies",
+     "refId": "A"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "increase(vq360_auth_audit_events_total{event=\"login_failed\"}[5m])",
+     "legendFormat": "échouées",
+     "refId": "B"
+    }
+   ],
+   "id": 2
+  },
+  {
+   "type": "stat",
+   "title": "Réutilisation de jeton de rafraîchissement",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 1,
+    "w": 4,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum(increase(vq360_auth_audit_events_total{event=\"refresh_reuse_detected\"}[24h]))",
+     "legendFormat": "24 h",
+     "refId": "A"
+    }
+   ],
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value"
+   },
+   "id": 3
+  },
+  {
+   "type": "timeseries",
+   "title": "Refus 429 (limitation de débit, 10 min)",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 1,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum(increase(vq360_auth_errors_total{code=\"rate_limited\"}[10m]))",
+     "legendFormat": "refus",
+     "refId": "A"
+    }
+   ],
+   "id": 4
+  },
+  {
+   "type": "row",
+   "title": "Refus HTTP",
+   "gridPos": {
+    "x": 0,
+    "y": 9,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 5
+  },
+  {
+   "type": "timeseries",
+   "title": "401 par service",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 10,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (service) (rate(vq360_http_requests_total{status=\"401\"}[5m]))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 6
+  },
+  {
+   "type": "timeseries",
+   "title": "403 par service",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 10,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (service) (rate(vq360_http_requests_total{status=\"403\"}[5m]))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 7
+  },
+  {
+   "type": "timeseries",
+   "title": "Erreurs d'authentification MS07 par code",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 10,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (code) (increase(vq360_auth_errors_total[10m]))",
+     "legendFormat": "{{code}}",
+     "refId": "A"
+    }
+   ],
+   "id": 8
+  },
+  {
+   "type": "row",
+   "title": "Contrôle de /metrics et de l'observabilité",
+   "gridPos": {
+    "x": 0,
+    "y": 18,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 9
+  },
+  {
+   "type": "timeseries",
+   "title": "Accès refusés à /metrics",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 19,
+    "w": 8,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (service) (increase(vq360_metrics_auth_failures_total[10m]))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 10
+  },
+  {
+   "type": "timeseries",
+   "title": "Collecteurs en erreur",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 19,
+    "w": 8,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (service) (increase(vq360_metrics_collect_errors_total[10m]))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 11
+  },
+  {
+   "type": "timeseries",
+   "title": "Débordement de cardinalité",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 19,
+    "w": 8,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum by (service) (increase(vq360_metrics_series_overflow_total[1h]))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 12
+  },
+  {
+   "type": "table",
+   "title": "Alertes actives",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 26,
+    "w": 24,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "ALERTS{alertstate=\"firing\"}",
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "id": 13
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": []
+ },
+ "description": "Généré par observability/grafana/build_dashboards.py. Aucune valeur n'est une décision de conformité pièce."
+}

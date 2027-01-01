@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "datasets": [
+    {
+      "dataset_id": "mvtec_ad-bottle",
+      "dataset_name": "mvtec_ad",
+      "product_category": "bottle",
+      "dataset_dir": "bottle",
+      "audit_config": "mvtec_bottle.json",
+      "description": "MVTec AD - bottle category (209 train/good, 83 test images, 63 masks)",
+      "license": "CC BY-NC-SA 4.0",
+      "demo_training_dir": "studio-demo/media"
+    },
+    {
+      "dataset_id": "mvtec_ad-metal_nut",
+      "dataset_name": "mvtec_ad",
+      "product_category": "metal_nut",
+      "dataset_dir": "metal_nut",
+      "audit_config": "mvtec_metal_nut.json",
+      "description": "MVTec AD Metal Nut (220 train/good, 115 test images, 93 masks)",
+      "license": "CC BY-NC-SA 4.0",
+      "source_archive": {
+        "url": "https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/metal_nut.tar.xz",
+        "sha256": "86e3c8e163ceb19146ad3ddc408e85cc34ae02e0da430e07a73bac6bbb48532a",
+        "size_bytes": 165414484
+      }
+    },
+    {
+      "dataset_id": "mvtec_ad-screw",
+      "dataset_name": "mvtec_ad",
+      "product_category": "screw",
+      "dataset_dir": "screw",
+      "audit_config": "mvtec_screw.json",
+      "description": "MVTec AD Screw (320 train/good, 160 test images, 119 masks)",
+      "license": "CC BY-NC-SA 4.0",
+      "source_archive": {
+        "url": "https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/screw.tar.xz",
+        "sha256": "0a27a365a21e472d19b9fb48cb8e4002b49fabe083bff7f4c16fa57d78154f10",
+        "size_bytes": 195344332
+      }
+    },
+    {
+      "dataset_id": "synthetic-disc",
+      "dataset_name": "vq360_synthetic",
+      "product_category": "disc",
+      "dataset_dir": "synthetic-disc",
+      "audit_config": "synthetic_disc.json",
+      "description": "Synthetic qualification dataset (60 images, 10 masks). Not a real product.",
+      "license": "CC0-1.0"
+    }
+  ]
+}

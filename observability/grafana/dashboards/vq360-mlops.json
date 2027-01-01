@@ -1,0 +1,682 @@
+{
+  "uid": "vq360-mlops",
+  "title": "VQ360 - Data Engineering / MLOps",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "tags": [
+    "vq360",
+    "mlops"
+  ],
+  "panels": [
+    {
+      "type": "row",
+      "title": "Catalogue de données (MS03)",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false,
+      "id": 1
+    },
+    {
+      "type": "stat",
+      "title": "Catalogue joignable",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 4,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "min(vq360_data_catalogue_up)",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value"
+      },
+      "id": 2
+    },
+    {
+      "type": "stat",
+      "title": "Jeux de données / versions",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 1,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "max(vq360_data_datasets_recorded)",
+          "legendFormat": "jeux",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "max(vq360_data_versions_recorded)",
+          "legendFormat": "versions",
+          "refId": "B"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value"
+      },
+      "id": 3
+    },
+    {
+      "type": "timeseries",
+      "title": "Opérations de publication",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 1,
+        "w": 14,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "sum by (state) (vq360_data_operations_recorded)",
+          "legendFormat": "{{state}}",
+          "refId": "A"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "type": "row",
+      "title": "Registre et suivi des modèles (MS04)",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false,
+      "id": 5
+    },
+    {
+      "type": "stat",
+      "title": "MLflow joignable",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 4,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "min(vq360_model_tracking_up)",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value"
+      },
+      "id": 6
+    },
+    {
+      "type": "timeseries",
+      "title": "Versions de modèles",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 8,
+        "w": 10,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "sum by (status, nature) (vq360_model_versions_recorded)",
+          "legendFormat": "{{status}} {{nature}}",
+          "refId": "A"
+        }
+      ],
+      "id": 7
+    },
+    {
+      "type": "timeseries",
+      "title": "Déploiements enregistrés",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 8,
+        "w": 10,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "sum by (environment, kind) (vq360_model_deployments_total)",
+          "legendFormat": "{{environment}} {{kind}}",
+          "refId": "A"
+        }
+      ],
+      "id": 8
+    },
+    {
+      "type": "row",
+      "title": "Qualité prédictive et dérive (MS05) - production seule, jamais mélangée à la simulation",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false,
+      "id": 9
+    },
+    {
+      "type": "stat",
+      "title": "Dernier cycle réussi (âge)",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "time() - max(vq360_quality_last_successful_run_timestamp_seconds)",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value"
+      },
+      "id": 10
+    },
+    {
+      "type": "table",
+      "title": "Sources MS05",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 15,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "vq360_quality_source_up",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "id": 11
+    },
+    {
+      "type": "timeseries",
+      "title": "Alertes qualité ouvertes",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 15,
+        "w": 12,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "sum by (kind, severity) (vq360_quality_alerts_open)",
+          "legendFormat": "{{kind}} {{severity}}",
+          "refId": "A"
+        }
+      ],
+      "id": 12
+    },
+    {
+      "type": "timeseries",
+      "title": "Dérive détectée",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "max by (product, family, data_origin) (vq360_quality_drift_detected{data_origin=~\"$data_origin\"})",
+          "legendFormat": "{{product}} {{family}} {{data_origin}}",
+          "refId": "A"
+        }
+      ],
+      "id": 13
+    },
+    {
+      "type": "timeseries",
+      "title": "Part de colonnes en dérive",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 21,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "max by (product, family, data_origin) (vq360_quality_drift_share{data_origin=~\"$data_origin\"})",
+          "legendFormat": "{{product}} {{family}} {{data_origin}}",
+          "refId": "A"
+        }
+      ],
+      "id": 14
+    },
+    {
+      "type": "timeseries",
+      "title": "Enregistrements par origine",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "sum by (product, data_origin) (vq360_quality_records{data_origin=~\"$data_origin\"})",
+          "legendFormat": "{{product}} {{data_origin}}",
+          "refId": "A"
+        }
+      ],
+      "id": 15
+    },
+    {
+      "type": "timeseries",
+      "title": "Rapports prédictifs (expérimentaux)",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "sum by (status) (vq360_quality_predictive_reports_recorded)",
+          "legendFormat": "{{status}}",
+          "refId": "A"
+        }
+      ],
+      "id": 16
+    },
+    {
+      "type": "timeseries",
+      "title": "Couverture des labels humains",
+      "description": "Part des faits portant un label définitif. Les labels de qualification ne sont pas des revues humaines.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "max by (product, data_origin) (vq360_quality_label_coverage_ratio{data_origin=~\"$data_origin\"})",
+          "legendFormat": "{{product}} {{data_origin}}",
+          "refId": "A"
+        }
+      ],
+      "id": 17
+    },
+    {
+      "type": "timeseries",
+      "title": "États de labellisation",
+      "description": "reviewed / pending / unresolved ; abstained compte tous les cas renvoyés à l'humain.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 35,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "sum by (product, state, data_origin) (vq360_quality_labelled_records{data_origin=~\"$data_origin\"})",
+          "legendFormat": "{{product}} {{state}} {{data_origin}}",
+          "refId": "A"
+        }
+      ],
+      "id": 18
+    },
+    {
+      "type": "timeseries",
+      "title": "Matrice de confusion (décisions du modèle contre labels)",
+      "description": "Les abstentions sont des cellules séparées, jamais des prédictions.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 42,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "sum by (product, cell, data_origin) (vq360_quality_confusion_records{data_origin=~\"$data_origin\"})",
+          "legendFormat": "{{product}} {{cell}} {{data_origin}}",
+          "refId": "A"
+        }
+      ],
+      "id": 19
+    },
+    {
+      "type": "timeseries",
+      "title": "Précision, rappel, FPR, exactitude (cas décidés et labellisés)",
+      "description": "Absent tant qu'aucun cas décidé n'est labellisé. Aucun seuil de modèle n'est modifié.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "vq360-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 42,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "vq360-prometheus"
+          },
+          "expr": "max by (product, metric, data_origin) (vq360_quality_performance_ratio{data_origin=~\"$data_origin\"})",
+          "legendFormat": "{{product}} {{metric}} {{data_origin}}",
+          "refId": "A"
+        }
+      ],
+      "id": 20
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "data_origin",
+        "label": "Origine des données",
+        "type": "custom",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "query": "production,simulation,qualification,physical_unverified",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "vq360-prometheus"
+        }
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "description": "Généré par observability/grafana/build_dashboards.py. Aucune valeur n'est une décision de conformité pièce."
+}

@@ -1,0 +1,12 @@
+# MS07 authority listener (HTTPS 8443, certificate signed by the session CA). Minimal supervision: reachability, HTTP and
+# process metrics. The audit-event counters are read from the same database as the API job and would be counted twice.
+scrape_configs:
+  - job_name: vq360-authority
+    scheme: https
+    metrics_path: /metrics
+    authorization: {type: Bearer, credentials_file: /run/vq360-metrics/token}
+    tls_config: {ca_file: /run/vq360-authority/ca.pem, server_name: ms07-authority}
+    static_configs:
+      - {targets: ["ms07-authority:8443"], labels: {service: ms07-authority}}
+    metric_relabel_configs:
+      - {source_labels: [__name__], regex: "vq360_auth_.*", action: drop}

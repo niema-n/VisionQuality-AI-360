@@ -1,0 +1,19 @@
+{
+  "dataset_id": "detection-roboflow_mechanical_fasteners",
+  "license": "CC BY 4.0 (README.dataset.txt and data.yaml of the export); uploader-declared, image rights not verifiable",
+  "dvc": "3.67.1",
+  "archive_name": "mechanical fasteners.v4i.yolov8.zip",
+  "archive_bytes": 32937958,
+  "sha256": {
+    "archive": "ae94ea8d6a99ef13f9f1e1bf3676fa2205326f57daf9a4ef554c50421b2da737"
+  },
+  "pointers": {
+    "source": "6991e9badfdd966dcff7fb30c9a84699"
+  },
+  "decision": {
+    "status": "GO_CONDITIONAL",
+    "scope": "train only; Washer and Nut coverage; low weight; Bolt/Screw labels follow the contributor's taxonomy and need the spot check named in the conditions",
+    "date": "2026-12-22"
+  },
+  "note": "raw archive snapshot as downloaded on 2026-12-22; the harmonised data is derived and reproducible with harmonize_source.py"
+}

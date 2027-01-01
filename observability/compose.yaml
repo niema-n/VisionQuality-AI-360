@@ -1,0 +1,91 @@
+# VisionQuality AI 360 - observability profile (L16.1). Opt-in: `docker compose -f observability/compose.yaml up -d`.
+# Pinned by digest (tag kept for readability). No port is published except Grafana on 127.0.0.1 (admin password from a secret file).
+name: ${VQ360_OBS_PROJECT:-vq360-obs}
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+services:
+  prometheus:
+    <<: *hardening
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.listen-address=:9090
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules:/etc/prometheus/rules:ro
+      - ${VQ360_METRICS_TOKEN_FILE:?path of the scrape token file}:/run/vq360-metrics/token:ro
+      - prometheus-data:/prometheus
+    networks: [services, obs]  # every instrumented API is also on the services network: the (small) auth network is left alone
+    healthcheck: {test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/ready"], interval: 10s, timeout: 3s, retries: 6}
+    mem_limit: 768m
+  alertmanager:
+    <<: *hardening
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+    command: [--config.file=/etc/alertmanager/alertmanager.yml, --storage.path=/alertmanager]
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    networks: [obs]
+    healthcheck: {test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9093/-/ready"], interval: 10s, timeout: 3s, retries: 6}
+    mem_limit: 128m
+  alert-sink:
+    <<: *hardening
+    image: python:3.13-slim
+    command: [python, /sink/sink.py]
+    volumes: ["./sink/sink.py:/sink/sink.py:ro"]
+    networks: [obs]
+    read_only: true
+    # DEP.3C: python:slim has no wget/curl; the sink answers GET with the notifications it kept (JSON list).
+    healthcheck: {test: ["CMD", "python", "-c", "import json,urllib.request as u; json.load(u.urlopen('http://127.0.0.1:9099/', timeout=2))"], interval: 10s, timeout: 3s, retries: 6}
+    mem_limit: 64m
+  cadvisor:
+    <<: *hardening
+    image: gcr.io/cadvisor/cadvisor:v0.55.1@sha256:3de2bd5203120b866d74a9b283b2ffb8ec382fbf9dc321814700c6ea6f44ec57
+    command: [--housekeeping_interval=15s, --docker_only=true, --store_container_labels=false, --disable_metrics=disk,network,tcp,udp,percpu,sched,process,hugetlb,referenced_memory,cpu_topology,resctrl,advtcp]
+    # cAdvisor reads the Docker/cgroup view of the host: read-only mounts, no published port.
+    cap_drop: []
+    privileged: false
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    devices: ["/dev/kmsg"]
+    networks: [obs]
+    mem_limit: 256m
+  grafana:
+    <<: *hardening
+    image: grafana/grafana:12.4.18@sha256:89a5cff883122647a8e6bedd628d747264cc657c0bdedc04e9e281388bff8dcc
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana-admin
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_SNAPSHOTS_EXTERNAL_ENABLED: "false"
+      GF_PLUGINS_PLUGIN_ADMIN_ENABLED: "false"
+      GF_SECURITY_COOKIE_SAMESITE: strict
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ${VQ360_GRAFANA_SECRET_FILE:?path of the Grafana admin password file}:/run/secrets/grafana-admin:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1:${VQ360_GRAFANA_PORT:-3300}:3000"]
+    networks: [obs]
+    healthcheck: {test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"], interval: 10s, timeout: 3s, retries: 10}
+    mem_limit: 384m
+    depends_on: {prometheus: {condition: service_healthy}}
+networks:
+  obs: {}
+  services: {external: true, name: "${VQ360_SERVICES_NETWORK:?services network}"}
+volumes:
+  prometheus-data: {}
+  alertmanager-data: {}
+  grafana-data: {}

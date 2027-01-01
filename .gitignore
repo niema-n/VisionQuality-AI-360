@@ -1,0 +1,331 @@
+# Project related
+datasets
+pre_trained
+results
+openvino_cache
+logs/
+
+# Test-related files and directories
+tmp*
+
+# Jupyter Notebooks
+
+# VENV
+.python-version
+.anomalib
+.toxbase
+
+# IDE (the portable VS Code settings are tracked; everything else in .vscode stays local)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+.venv-*/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+
+# Documentations
+docs/build/
+
+# Misc
+.DS_Store
+fuzz-artifacts/
+
+# logs
+wandb/
+lightning_logs/
+mlruns
+
+# application data
+application/**/data/
+application/**/logs/
+
+# =====================================================================
+# VisionQuality AI 360 — additions (T1.7, from T1.5.2 proposal, v2)
+# Principle: target artefact FILE TYPES and well-known tool directories; never ignore
+# source/config directories (src/, models/, configs/). Git rule: last match wins.
+# =====================================================================
+
+# --- Model weights and exports (PatchCore, PaDiM, EfficientAD, ...)
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.engine
+*.gguf
+# OpenVINO IR: weights (.bin) ignored; .xml NOT ignored globally (legit XML exists, e.g. AppxManifest.xml).
+*.bin
+/artifacts/*
+/exports/
+
+# --- Datasets and binary data (versioned with DVC, never with Git)
+# Root data/: content ignored, but DVC pointer files and DVC's own data/.gitignore stay tracked.
+/data/*
+!/data/*.dvc
+!/data/.gitignore
+*.parquet
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# --- Local databases (SQLite app DB, MLflow backend, Feast registry, Thumbs.db)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# --- Archives, bundles and backups
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.xz
+*.bundle
+/backups/
+/evidence/
+
+# --- MLOps tooling
+mlartifacts/
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+.prefect/
+evidently_workspace/
+events.out.tfevents.*
+qdrant_storage/
+prometheus_data/
+grafana_data/
+
+# --- Infrastructure (Terraform / Kind). .terraform.lock.hcl MUST stay tracked.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+kubeconfig
+*.kubeconfig
+
+# --- Test fixtures: small SYNTHETIC structured data only, and only under test trees
+# Re-included types: parquet, npy/npz, h5, pkl/joblib, db/sqlite, onnx (tiny models).
+!third_party/anomalib/tests/**/fixtures/**
+# ...but never real model weights, real footage or archives, even inside fixtures
+**/fixtures/**/*.ckpt
+**/fixtures/**/*.pt
+**/fixtures/**/*.pth
+**/fixtures/**/*.safetensors
+**/fixtures/**/*.gguf
+**/fixtures/**/*.engine
+**/fixtures/**/*.bin
+**/fixtures/**/*.mp4
+**/fixtures/**/*.avi
+**/fixtures/**/*.mov
+**/fixtures/**/*.mkv
+**/fixtures/**/*.tar
+**/fixtures/**/*.tar.gz
+**/fixtures/**/*.tgz
+**/fixtures/**/*.zip
+**/fixtures/**/*.7z
+**/fixtures/**/*.xz
+**/fixtures/**/*.bundle
+# ...nor upstream noise
+*.py[cod]
+*.log
+.DS_Store
+
+# --- Secrets and local credentials (LAST: wins over every re-include above)
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.netrc
+credentials.json
+.secrets/
+.git-credentials
+*.p8
+*.jks
+*.kdbx
+# local runtime state and generated secret material of deployments (any depth)
+**/.state/
+**/.secrets/
+**/service-secrets/
+**/secrets/
+# secret files without an extension: db-password, svc-ms01-token, ms03-service-secret ...
+*-password
+*_password
+*-secret
+*_secret
+*-token
+*.secret
+*.password
+.secretscan-local
+
+# --- OS / editor
+desktop.ini
+
+# L15C.2 local CPU training environment and run outputs (never committed)
+/.venv-train/
+/runs/
+
+# DEP.1: local deployment state (secrets, TLS, generated overrides, imported artifacts) and accidental nested clones
+/.vq360/
+/VisionQuality-AI-360/
+!/artifacts/manifest.json
+!/artifacts/README.md
+!/artifacts/excluded-sha256.txt
+
+# L15ter: locked training environment (matches the generic ENV/ rule on case-insensitive filesystems)
+!/ml/l15ter/env/
+.tools/

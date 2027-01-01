@@ -1,0 +1,32 @@
+{
+ "results": {
+  "feed": {
+   "status": 200,
+   "events": 6,
+   "origins": [
+    "physical_unverified",
+    "simulation"
+   ],
+   "types": [
+    "abstention",
+    "enter"
+   ],
+   "owner_field_present": false,
+   "next": true
+  },
+  "origin_separation": {
+   "simulation": 4,
+   "physical_unverified": 2,
+   "mixed_in_simulation": false,
+   "mixed_in_physical": false
+  },
+  "paging": {
+   "events_paged": 6,
+   "unique": true,
+   "complete": true
+  },
+  "human_token_refused": 403,
+  "anonymous_refused": 401
+ },
+ "ok": true
+}

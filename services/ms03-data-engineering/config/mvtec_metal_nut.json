@@ -1,0 +1,20 @@
+{
+  "dataset_name": "mvtec_ad",
+  "product_category": "metal_nut",
+  "mask_suffix": "_mask",
+  "expected_counts": {
+    "train/good": 220,
+    "test/good": 22,
+    "test/bent": 25,
+    "test/color": 22,
+    "test/flip": 23,
+    "test/scratch": 23,
+    "ground_truth": 93
+  },
+  "previously_seen_demo": [],
+  "license_files": ["license.txt"],
+  "license_required": true,
+  "allowed_splits": ["train", "test"],
+  "allowed_defect_types": ["good", "bent", "color", "flip", "scratch"],
+  "allowed_train_defect_types": ["good"]
+}

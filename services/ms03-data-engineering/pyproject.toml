@@ -1,0 +1,74 @@
+[project]
+name = "vq-ms03-data-engineering"
+version = "0.3.0"
+description = "VisionQuality AI 360 - MS03 Data Engineering Service (dataset audit + read-only API)"
+readme = "README.md"
+# 3.13: same minor as the environment that produced the T2.1 reference outputs (3.13.15), and every
+# dependency below publishes cp313 manylinux wheels (no compilation in the image build).
+requires-python = ">=3.13,<3.14"
+# Lower bounds = oldest versions whose APIs are used here; exact versions are pinned in uv.lock.
+dependencies = [
+    "alembic>=1.20,<2",
+    "boto3>=1.42,<2",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pillow>=11.0",
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "pandera[pandas]>=0.36,<0.37",
+    "psycopg[binary]>=3.3,<4",
+    "pyarrow>=18.0",
+    "sqlalchemy>=2.0.44,<2.1",
+    "vq360-jwt-contract==1.0.0",
+]
+
+[project.scripts]
+ms03-audit = "ms03_data_engineering.cli:main"
+ms03-dataset-audit = "ms03_data_engineering.dataset_audit:main"
+ms03-pipeline = "ms03_data_engineering.pipeline_cli:main"
+ms03-gold = "ms03_data_engineering.gold_cli:main"
+ms03-persistence = "ms03_data_engineering.persistence_cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "ms03_data_engineering"
+module-root = "src"
+
+[tool.uv.sources]
+vq360-jwt-contract = { path = "../../packages/vq360-jwt-contract" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-ra -p no:cacheprovider"
+junit_family = "xunit2"
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.ruff]
+# 135: the T2.1 audit engine (kept as is, per T2.2 scope) has lines up to 132 characters.
+line-length = 135
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# Correctness (F, E, W, B), import order (I), modern syntax (UP). Justified: small codebase, no style debate.
+select = ["E", "F", "W", "B", "I", "UP"]
+
+[tool.ruff.lint.isort]
+known-local-folder = ["conftest"]
+
+[tool.ruff.lint.per-file-ignores]
+# Historical T2.1 test file is preserved byte for byte.
+"tests/test_dataset_audit.py" = ["I001"]

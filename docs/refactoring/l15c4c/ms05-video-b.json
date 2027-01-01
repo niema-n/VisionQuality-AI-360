@@ -1,0 +1,28 @@
+{
+ "run_status": "succeeded",
+ "video_in_run_summary": {
+  "fetched": {
+   "simulation": 0,
+   "physical_unverified": 0
+  },
+  "failed": {
+   "simulation": "source_unavailable",
+   "physical_unverified": "source_unavailable"
+  }
+ },
+ "counts_during_outage": {
+  "simulation": [
+   61,
+   8
+  ],
+  "physical_unverified": [
+   4,
+   2
+  ]
+ },
+ "unchanged": true,
+ "last_error": {
+  "simulation": "source_unavailable",
+  "physical_unverified": "source_unavailable"
+ }
+}

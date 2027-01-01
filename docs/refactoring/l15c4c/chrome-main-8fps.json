@@ -1,0 +1,380 @@
+{
+  "simulation": true,
+  "physical_camera": false,
+  "images_saved": false,
+  "url": "https://127.0.0.1:9543/",
+  "pack_frames": 100,
+  "source_fps": 15,
+  "sampler_fps": 8,
+  "tls_note": "Chrome ran with --ignore-certificate-errors (strict CA trust is deferred to DEP.3)",
+  "recoverable_notice": "2\nSessions termin\u00e9es mais non enregistr\u00e9es (d\u00e9connexion ou incident). La r\u00e9cup\u00e9ration passe par MS01, qui relit chaque session aupr\u00e8s de MS02 : le navigateur ne peut rien d\u00e9clarer ni modifier.\nR\u00e9cup\u00e9rer",
+  "recovered_text": "2 session(s) r\u00e9cup\u00e9r\u00e9e(s).",
+  "recoverable_gone_after_recovery": true,
+  "classic_live": {
+    "ws": [
+      "wss://127.0.0.1:9543/ms02/v1/live"
+    ],
+    "statuses": [
+      "ready",
+      "unknown"
+    ],
+    "tracking_panel_visible": false
+  },
+  "tracking_notice": "EXP\u00c9RIMENTAL \u2014 suivi de pi\u00e8ces non qualifi\u00e9. Un identifiant suivi n\u2019est pas une pi\u00e8ce conforme : le suivi ne dit rien de la conformit\u00e9, et les mod\u00e8les d\u2019anomalie non qualifi\u00e9s s\u2019abstiennent. Le comptage est celui des pistes uniques, pas des pi\u00e8ces physiques (une pi\u00e8ce qui ressort puis revient re\u00e7oit un nouvel identifiant).",
+  "simulation_notice": "SIMULATION\nSIMULATION \u2014 images locales rejou\u00e9es comme un flux vid\u00e9o. Ce n\u2019est pas une validation physique : aucune cam\u00e9ra, aucun convoyeur ni aucune pi\u00e8ce r\u00e9elle.",
+  "after_stop": {
+    "overlay_gone": true,
+    "tracking_result_gone": true
+  },
+  "history": {
+    "persisted_note": "Session 4a457b312e591a31 enregistr\u00e9e dans MS01 (rejouable sans doublon).",
+    "notice": "EXP\u00c9RIMENTAL \u2014 historique de suivi vid\u00e9o. Les pistes ne sont pas des pi\u00e8ces conformes : les mod\u00e8les non qualifi\u00e9s s\u2019abstiennent et aucune conformit\u00e9 n\u2019est jamais d\u00e9clar\u00e9e. Les sessions de simulation ne valent pas validation physique ; une session \u00ab physique non v\u00e9rifi\u00e9e \u00bb n\u2019est pas qualifi\u00e9e.",
+    "rows": 20,
+    "origin_badge_simulation": true,
+    "abstentions": "pi\u00e8ce trop petite : 4\nidentit\u00e9 de la pi\u00e8ce non confirm\u00e9e : 2",
+    "classes": "Vis : 6",
+    "events": "enter #13 (image 18) \u00b7 enter #20 (image 21) \u00b7 enter #23 (image 22) \u00b7 enter #24 (image 22) \u00b7 enter #32 (image 28) \u00b7 enter #33 (image 28)",
+    "proofs": "Preuves disponibles : empreinte SHA-256 de l\u2019enregistrement, t\u00eate de cha\u00eene de hachage des images, d\u00e9tecteur et suivi versionn\u00e9s, politique de routage. Aucune image n\u2019est conserv\u00e9e.",
+    "detail_tracks": 6,
+    "detail_text_conforme": false
+  },
+  "ws_opened": [
+    "wss://127.0.0.1:9543/ms02/v1/live/tracking"
+  ],
+  "handshake": [
+    {
+      "source": "simulation",
+      "has_token": true,
+      "keys": [
+        "source",
+        "token"
+      ]
+    }
+  ],
+  "tracking_replies": 28,
+  "other_statuses": [
+    "ready"
+  ],
+  "errors": [],
+  "seconds": 4.12,
+  "fps_received": 6.55,
+  "round_trip_ms": {
+    "p50": 92,
+    "p95": 142,
+    "max": 171
+  },
+  "server_total_ms_median": 77.7,
+  "server_detect_ms_median": 66.6,
+  "single_session": true,
+  "conformity_ever_claimed": false,
+  "scope_values": [
+    "experimental_not_qualified"
+  ],
+  "unique_tracks_final": 6,
+  "distinct_ids_seen": 6,
+  "ids_seen": [
+    13,
+    20,
+    23,
+    24,
+    32,
+    33
+  ],
+  "ids_monotonic_unique": true,
+  "outcomes_seen": [
+    "abstained"
+  ],
+  "route_reasons_seen": [
+    "crop_too_small",
+    "part_identity_unconfirmed"
+  ],
+  "timeline": [
+    {
+      "frame": 1,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 2,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 3,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 4,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 5,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 6,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 7,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 8,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 9,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 10,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 11,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 12,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 13,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 14,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 15,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 16,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 17,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 18,
+      "unique": 1,
+      "ids": [
+        13
+      ],
+      "states": [
+        "visible"
+      ]
+    },
+    {
+      "frame": 19,
+      "unique": 1,
+      "ids": [
+        13
+      ],
+      "states": [
+        "visible"
+      ]
+    },
+    {
+      "frame": 20,
+      "unique": 1,
+      "ids": [
+        13
+      ],
+      "states": [
+        "visible"
+      ]
+    },
+    {
+      "frame": 21,
+      "unique": 2,
+      "ids": [
+        13,
+        20
+      ],
+      "states": [
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 22,
+      "unique": 4,
+      "ids": [
+        13,
+        20,
+        23,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 23,
+      "unique": 4,
+      "ids": [
+        13,
+        20,
+        23,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 24,
+      "unique": 4,
+      "ids": [
+        13,
+        20,
+        23,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 25,
+      "unique": 4,
+      "ids": [
+        13,
+        20,
+        23,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 26,
+      "unique": 4,
+      "ids": [
+        13,
+        20,
+        23,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 27,
+      "unique": 4,
+      "ids": [
+        13,
+        20,
+        23,
+        24
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 28,
+      "unique": 6,
+      "ids": [
+        13,
+        20,
+        23,
+        24,
+        32,
+        33
+      ],
+      "states": [
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    }
+  ],
+  "pack_duration_s": 6.7,
+  "within_first_pass": true,
+  "ui": {
+    "tracks_visible": "6",
+    "tracks_unique": "6",
+    "fps_received": "6.5",
+    "dropped": "0",
+    "counts_line": "Vis : 6"
+  },
+  "ui_rows": 6,
+  "ui_row_sample": [
+    "#13\tVis\t83 %\tvisible\tabstention \u2014 identit\u00e9 de la pi\u00e8ce non confirm\u00e9e",
+    "#20\tVis\t60 %\tvisible\tabstention \u2014 pi\u00e8ce trop petite",
+    "#23\tVis\t89 %\tvisible\tabstention \u2014 identit\u00e9 de la pi\u00e8ce non confirm\u00e9e"
+  ],
+  "ui_overlay_box_ids": [
+    "13",
+    "20",
+    "23",
+    "24",
+    "32",
+    "33"
+  ],
+  "ui_text_mentions_conforme_positively": false,
+  "ui_every_row_abstains_or_flags": true,
+  "sampler_fps_selected": 8,
+  "history_ok": true
+}

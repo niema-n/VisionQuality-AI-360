@@ -1,0 +1,150 @@
+# MS04 model registry and MLflow tracking (FULL profile, NOT qualified in Kubernetes). The registry needs the authority CA and
+# the `ms04-introspection` technical identity (not provisioned); the MLflow server is self-contained.
+apiVersion: v1
+kind: Service
+metadata: {name: ms04-registry, namespace: vq360}
+spec:
+  selector: {app: ms04-registry}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ms04-registry, namespace: vq360}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: ms04-registry}}
+  template:
+    metadata: {labels: {app: ms04-registry, tier: app}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10004
+        runAsGroup: 10004
+        fsGroup: 10004
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: ms04-registry
+          image: vq360-ms04-registry:net11
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "ms04_registry.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--no-proxy-headers", "--limit-concurrency", "24"]
+          env:
+            - {name: MS04_ISSUER, value: "http://127.0.0.1:9234"}
+            - {name: MS04_QUALIFICATION, value: "false"}
+            - {name: PYTHONPATH, value: /app/src:/app}
+          ports: [{name: http, containerPort: 8000}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "2", memory: 512Mi}
+          startupProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health/live, port: http}
+            periodSeconds: 15
+            failureThreshold: 4
+          volumeMounts:
+            - {name: governance, mountPath: /governance}
+            - {name: authority, mountPath: /run/secrets, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: governance, persistentVolumeClaim: {claimName: ms04-governance}}
+        - name: authority
+          projected:
+            defaultMode: 0440
+            sources:
+              - secret: {name: ms07-session-tls, items: [{key: ca.pem, path: ca.pem}]}
+              - secret:
+                  name: ms07-service-credentials
+                  items:
+                    - {key: svc-ms04-governance, path: ms04-introspection}
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: ms04-governance, namespace: vq360}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mlflow, namespace: vq360}
+spec:
+  selector: {app: mlflow}
+  ports: [{name: http, port: 5000, targetPort: 5000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: mlflow, namespace: vq360}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: mlflow}}
+  template:
+    metadata: {labels: {app: mlflow, tier: data}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: mlflow
+          image: vq360-ms04-tracking:net11
+          imagePullPolicy: IfNotPresent
+          command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", "--workers", "1", "--allowed-hosts", "mlflow:5000,mlflow.vq360.svc.cluster.local:5000,127.0.0.1:5000,localhost:5000", "--backend-store-uri", "sqlite:////tracking/mlflow.db", "--artifacts-destination", "/artifacts", "--serve-artifacts"]
+          env:
+            - {name: MLFLOW_SERVER_ENABLE_JOB_EXECUTION, value: "false"}
+          ports: [{name: http, containerPort: 5000}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "2", memory: 1Gi}
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 15
+            failureThreshold: 4
+          volumeMounts:
+            - {name: tracking, mountPath: /tracking}
+            - {name: artifacts, mountPath: /artifacts}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: tracking, persistentVolumeClaim: {claimName: mlflow-tracking}}
+        - {name: artifacts, persistentVolumeClaim: {claimName: mlflow-artifacts}}
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: mlflow-tracking, namespace: vq360}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: mlflow-artifacts, namespace: vq360}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 2Gi}}

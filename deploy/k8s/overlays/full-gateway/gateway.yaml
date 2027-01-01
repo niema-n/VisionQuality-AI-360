@@ -1,0 +1,96 @@
+# DEP.3B.2C: TLS gateway of the Kubernetes profile. Same allowlist, rate limits and headers as the Docker gateway
+# (configuration rendered from services/ms01-inspection/gateway/nginx.conf by scripts/render_gateway_conf.py).
+# No microservice is exposed directly: the gateway Service is ClusterIP; reach it with `kubectl port-forward svc/gateway 9443:8443`.
+apiVersion: v1
+kind: Service
+metadata: {name: gateway, namespace: vq360}
+spec:
+  selector: {app: gateway}
+  ports: [{name: https, port: 8443, targetPort: 8443}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: gateway, namespace: vq360}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: gateway}}
+  template:
+    metadata: {labels: {app: gateway, tier: edge, role: gateway}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: nginx
+          image: nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+          imagePullPolicy: IfNotPresent
+          args: ["nginx", "-g", "daemon off;", "-c", "/etc/nginx/vq360/nginx.conf"]
+          ports: [{name: https, containerPort: 8443}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+          readinessProbe:
+            httpGet: {path: /health/live, port: https, scheme: HTTPS}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health/live, port: https, scheme: HTTPS}
+            periodSeconds: 20
+          volumeMounts:
+            - {name: config, mountPath: /etc/nginx/vq360, readOnly: true}
+            - {name: tls, mountPath: /run/gateway, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: config
+          configMap: {name: gateway-config}
+        - name: tls
+          secret:
+            secretName: gateway-tls
+            defaultMode: 0444
+            items:
+              - {key: gateway.pem, path: gateway.pem}
+              - {key: gateway-key.pem, path: gateway-key.pem}
+        - {name: tmp, emptyDir: {sizeLimit: 16Mi}}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: gateway-ingress, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: gateway}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {role: qualification-client}}
+      ports: [{protocol: TCP, port: 8443}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: gateway-egress, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: gateway}}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector: {matchExpressions: [{key: tier, operator: In, values: [app, data]}]}
+      ports: [{protocol: TCP, port: 8000}]
+    - to:
+        - podSelector: {matchLabels: {app: portal}}
+      ports: [{protocol: TCP, port: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: portal-from-gateway, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: portal}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {role: gateway}}
+      ports: [{protocol: TCP, port: 8080}]

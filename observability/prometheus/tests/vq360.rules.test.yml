@@ -1,0 +1,124 @@
+# promtool unit tests: each alert fires and resolves as designed (L16.1).
+rule_files: [../rules/vq360.rules.yml]
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    name: target-down-fires-then-resolves
+    input_series:
+      - series: 'up{job="vq360", service="ms02", instance="ms02-api:8000"}'
+        values: '1x8 0x12 1x20'
+    alert_rule_test:
+      - {eval_time: 1m, alertname: VQTargetDown, exp_alerts: []}
+      - eval_time: 4m
+        alertname: VQTargetDown
+        exp_alerts:
+          - exp_labels: {severity: critical, kind: availability, job: vq360, service: ms02, instance: "ms02-api:8000"}
+            exp_annotations:
+              summary: "ms02 ne répond plus au scrape"
+              description: "La cible ms02-api:8000 est injoignable depuis plus d'une minute (ou son /metrics refuse le jeton)."
+      - {eval_time: 8m, alertname: VQTargetDown, exp_alerts: []}
+  - interval: 15s
+    name: error-ratio-needs-5-percent-and-traffic
+    input_series:
+      # 1 req/s, 20 % of them 5xx from t=2m to t=12m
+      - series: 'vq360_http_requests_total{service="ms01", status="200", route="/x", method="GET"}'
+        values: '0+60x8 480+48x40'
+      - series: 'vq360_http_requests_total{service="ms01", status="500", route="/x", method="GET"}'
+        values: '0+0x8 0+12x40'
+      # a quiet service with 100 % errors but almost no traffic must not alert
+      - series: 'vq360_http_requests_total{service="ms03", status="500", route="/y", method="GET"}'
+        values: '0+0.5x60'
+    alert_rule_test:
+      - {eval_time: 1m, alertname: VQHighErrorRatio, exp_alerts: []}
+      - eval_time: 10m
+        alertname: VQHighErrorRatio
+        exp_alerts:
+          - exp_labels: {severity: critical, kind: errors, service: ms01}
+            exp_annotations:
+              summary: "ms01 : plus de 5 % d'erreurs 5xx"
+              description: "Ratio 5xx supérieur à 5 % sur 5 minutes, avec au moins 3 requêtes par minute."
+  - interval: 1m
+    name: stale-cycle
+    input_series:
+      - series: 'vq360_quality_last_successful_run_timestamp_seconds{service="ms05"}'
+        values: '0+0x60'
+    alert_rule_test:
+      - {eval_time: 20m, alertname: VQQualityCycleStale, exp_alerts: []}
+      - eval_time: 40m
+        alertname: VQQualityCycleStale
+        exp_alerts:
+          - exp_labels: {severity: warning, kind: pipeline, service: ms05}
+            exp_annotations:
+              summary: "MS05 : aucun cycle réussi depuis plus de 30 minutes"
+              description: "Le cycle Prefect est planifié toutes les 10 minutes ; 1 800 s = trois cycles manqués."
+  - interval: 1m
+    name: refresh-reuse-is-critical-and-resolves
+    input_series:
+      - series: 'vq360_auth_audit_events_total{service="ms07", event="refresh_reuse_detected"}'
+        values: '0x5 1x30'
+    alert_rule_test:
+      - eval_time: 7m
+        alertname: VQRefreshReuseDetected
+        exp_alerts:
+          - exp_labels: {severity: critical, kind: security, service: ms07, event: refresh_reuse_detected}
+            exp_annotations:
+              summary: "MS07 : réutilisation d'un jeton de rafraîchissement détectée"
+              description: "Un jeton déjà consommé a été rejoué ; la famille de sessions a été révoquée. Une enquête est requise."
+      - {eval_time: 30m, alertname: VQRefreshReuseDetected, exp_alerts: []}
+  - interval: 1m
+    name: simulated-drift-never-alerts
+    input_series:
+      - series: 'vq360_quality_drift_detected{service="ms05", product="bottle", family="x", data_origin="simulation"}'
+        values: '1x180'
+    alert_rule_test:
+      - {eval_time: 150m, alertname: VQDriftDetectedProduction, exp_alerts: []}
+  - interval: 1m
+    name: production-drift-alerts-after-an-hour
+    input_series:
+      - series: 'vq360_quality_drift_detected{service="ms05", product="bottle", family="x", data_origin="production"}'
+        values: '1x180'
+    alert_rule_test:
+      - {eval_time: 30m, alertname: VQDriftDetectedProduction, exp_alerts: []}
+      - eval_time: 90m
+        alertname: VQDriftDetectedProduction
+        exp_alerts:
+          - exp_labels: {severity: warning, kind: drift, product: bottle, family: x}
+            exp_annotations:
+              summary: "Dérive de distribution détectée sur bottle (x)"
+              description: "Signal statistique Evidently, sans valeur industrielle : une revue humaine reste nécessaire. Les données de simulation sont exclues."
+  - interval: 1m
+    name: login-failure-burst-and-recovery
+    input_series:
+      - series: 'vq360_auth_audit_events_total{service="ms07", event="login_failed"}'
+        values: '0x5 5x40'
+    alert_rule_test:
+      - {eval_time: 4m, alertname: VQLoginFailureBurst, exp_alerts: []}
+      - eval_time: 7m
+        alertname: VQLoginFailureBurst
+        exp_alerts:
+          - exp_labels: {severity: warning, kind: security, service: ms07, event: login_failed}
+            exp_annotations:
+              summary: "MS07 : au moins 4 échecs de connexion en 5 minutes"
+              description: "MS07 verrouille une identité après 5 échecs ; 4 échecs en 5 minutes signalent un essai de mots de passe ou un compte en difficulté."
+      - {eval_time: 20m, alertname: VQLoginFailureBurst, exp_alerts: []}
+  - interval: 1m
+    name: label-coverage-alert-ignores-qualification-and-resolves-after-reviews
+    input_series:
+      - series: 'vq360_quality_labelled_records{service="ms05", product="bottle", data_origin="production", state="pending"}'
+        values: '30x700'
+      - series: 'vq360_quality_label_coverage_ratio{service="ms05", product="bottle", data_origin="production"}'
+        values: '0.05x500 0.9x200'
+      - series: 'vq360_quality_labelled_records{service="ms05", product="screw", data_origin="qualification", state="pending"}'
+        values: '30x700'
+      - series: 'vq360_quality_label_coverage_ratio{service="ms05", product="screw", data_origin="qualification"}'
+        values: '0.0x700'
+    alert_rule_test:
+      - {eval_time: 5h, alertname: VQLabelCoverageLow, exp_alerts: []}
+      - eval_time: 7h
+        alertname: VQLabelCoverageLow
+        exp_alerts:
+          - exp_labels: {severity: warning, kind: review, product: bottle}
+            exp_annotations:
+              summary: "Couverture des labels humains insuffisante sur bottle"
+              description: "Au moins 20 inspections de production attendent une revue et moins de 20 % sont labellisées : les métriques de performance ne sont pas interprétables. Aucun seuil de modèle n'est modifié ; les données de qualification et de simulation sont exclues."
+      - {eval_time: 650m, alertname: VQLabelCoverageLow, exp_alerts: []}

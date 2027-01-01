@@ -1,0 +1,11 @@
+vq360app-gateway-gateway-1 0.00% 3.184MiB / 96MiB
+vq360app-portal-frontend-1 5.69% 5.793MiB / 64MiB
+vq360app-ms01-gateway-1 0.00% 2.555MiB / 96MiB
+vq360app-ms01-inspections-1 0.53% 55.77MiB / 512MiB
+vq360app-ms01-data-1 1.35% 149.1MiB / 256MiB
+vq360app-ms02-api-1 18.15% 606MiB / 4GiB
+vq360app-ms04-registry-api-1 3.12% 55.25MiB / 512MiB
+vq360app-ms04-track-mlflow-1 0.43% 491.7MiB / 1GiB
+vq360app-ms07-authority-1 0.34% 74.17MiB / 512MiB
+vq360app-ms07-api-1 0.38% 73.78MiB / 512MiB
+vq360app-ms07-db-1 0.00% 33.7MiB / 384MiB

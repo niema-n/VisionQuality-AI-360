@@ -1,0 +1,39 @@
+default_language_version:
+  node: 24.2.0
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        exclude: '(^|/).*\.lock$' # Exclude lock files (uv.lock, package-lock.json, etc.)
+      - id: debug-statements
+      - id: detect-private-key
+
+  # Staged-content guard: blocks secrets, local state and generated environments (values are never printed).
+  - repo: local
+    hooks:
+      - id: vq-staged-guard
+        name: staged secrets and local-state guard
+        entry: python tools/security/check_staged.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+  - repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: "v0.12.0"
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        exclude: "^tests/"
+      - id: ruff-format
+        exclude: "^tests/"
+
+  # gitleaks detects secrets (API keys, tokens, credentials) in code.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

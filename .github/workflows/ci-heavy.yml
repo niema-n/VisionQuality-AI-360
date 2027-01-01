@@ -1,0 +1,34 @@
+# VisionQuality AI 360 - heavy tests (L16.2): the MS02 computer-vision service needs the PyTorch / Anomalib base image.
+# Manual and weekly only (not on every pull request): the base image build downloads several GB. Read-only token, no secret.
+# No model weight, dataset or private artifact is used or published. Local validation is documented in docs/ci-cd.md.
+name: ci-heavy
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 3 * * 0"
+permissions: {}
+concurrency:
+  group: ci-heavy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ms02:
+    name: MS02 tests (PyTorch / Anomalib base, CPU)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Free disk space (the CPU base image is large)
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          df -h /
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Build the MS02 base image from tracked files
+        run: python docker/net4/net4.py build vq360-ms02-base
+      - name: MS02 service tests (tracked tests mounted read-only; pytest is installed into a throw-away folder)
+        run: python tools/ci/service_tests.py ms02

@@ -1,0 +1,36 @@
+{
+ "before_revocation": 200,
+ "idempotent_same_operation": true,
+ "login_data": 200,
+ "login_data_other_audience": 200,
+ "login_viewer": 200,
+ "no_token": 401,
+ "publish_first": [
+  200,
+  {
+   "operation_id": "3aad0801-353d-5e76-8a33-6a4585e7b90f",
+   "references": 85,
+   "reused_publication": true,
+   "state": "ready",
+   "unique_objects": 83,
+   "uploaded": 0
+  }
+ ],
+ "publish_second": [
+  200,
+  {
+   "operation_id": "3aad0801-353d-5e76-8a33-6a4585e7b90f",
+   "references": 85,
+   "reused_publication": true,
+   "state": "ready",
+   "unique_objects": 83,
+   "uploaded": 0
+  }
+ ],
+ "revoked_session": 401,
+ "sessions_revoked": 2,
+ "strict_tls_probe": 200,
+ "tampered": 401,
+ "viewer_read_only": 403,
+ "wrong_audience": 401
+}

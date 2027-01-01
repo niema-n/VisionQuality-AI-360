@@ -1,0 +1,4 @@
+# Private subnet for the isolated MS02 project network (set ISO_HTTP_SUBNET); the auth network is external.
+networks:
+  http:
+    ipam: {config: [{subnet: "${ISO_HTTP_SUBNET:?set ISO_HTTP_SUBNET}"}]}

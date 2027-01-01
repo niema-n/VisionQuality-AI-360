@@ -1,0 +1,211 @@
+{
+ "results": [
+  {
+   "check": "gateway HTTPS health with the qualification CA",
+   "ok": true,
+   "detail": "200 71 ms"
+  },
+  {
+   "check": "strict TLS: refused without the qualification CA (no verification bypass)",
+   "ok": true,
+   "detail": "URLError"
+  },
+  {
+   "check": "non-allowlisted routes answer 404",
+   "ok": true,
+   "detail": "{'/ms03/api/v1/info': 404, '/studio/v1/releases': 404, '/metrics': 404, '/ms01/v1/admin': 404, '/ms07/internal': 404}"
+  },
+  {
+   "check": "every Service is ClusterIP (microservices not exposed directly)",
+   "ok": true,
+   "detail": "16 services, non-ClusterIP: []"
+  },
+  {
+   "check": "portal served through the gateway",
+   "ok": true,
+   "detail": "/ 200, runtime-config 200"
+  },
+  {
+   "check": "accounts provisioned (admin, operator, viewer, data engineer)",
+   "ok": true,
+   "detail": "values not printed"
+  },
+  {
+   "check": "JWT login through the gateway (admin, operator)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RBAC MS07 via the gateway: no token 401, operator 403, admin 200",
+   "ok": true,
+   "detail": "(401, 403, 200)"
+  },
+  {
+   "check": "Data Studio catalogue through the gateway: data engineer 200 and empty before publication",
+   "ok": true,
+   "detail": "200 []"
+  },
+  {
+   "check": "catalogue RBAC via the gateway: no token 401, viewer 403",
+   "ok": true,
+   "detail": "(401, 403)"
+  },
+  {
+   "check": "public session CA placed in the client pod",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "publisher certificate is bound to DNS names: the bare ClusterIP is refused (hostname mismatch)",
+   "ok": true,
+   "detail": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, cert"
+  },
+  {
+   "check": "publisher HTTPS refused without the session CA (certificate verification failed)",
+   "ok": true,
+   "detail": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issue"
+  },
+  {
+   "check": "first HTTPS transfer from an empty catalogue (FQDN SAN)",
+   "ok": true,
+   "detail": "200 references 85, unique objects 83, uploaded 83"
+  },
+  {
+   "check": "idempotent second call (short name SAN): same operation, nothing uploaded",
+   "ok": true,
+   "detail": "200 uploaded 0"
+  },
+  {
+   "check": "publisher RBAC: viewer 403",
+   "ok": true,
+   "detail": "403"
+  },
+  {
+   "check": "Data Studio catalogue through the gateway after publication: dataset, Gold with parent Silver",
+   "ok": true,
+   "detail": "200, versions 2"
+  },
+  {
+   "check": "prediction (bottle) through the gateway with an operator JWT",
+   "ok": true,
+   "detail": "200, decision experimental_no_anomaly, 1525 ms"
+  },
+  {
+   "check": "Screw restriction kept through the gateway (human_review_required, predictive_no_go)",
+   "ok": true,
+   "detail": "200 human_review_required"
+  },
+  {
+   "check": "prediction without a token refused (401)",
+   "ok": true,
+   "detail": "401"
+  },
+  {
+   "check": "known qualification inspection created (201; 200 when re-run on the same cluster) and replayed idempotently (200, same id)",
+   "ok": true,
+   "detail": "200/200 id c65e797f-e417-4be0-a3d0-d1d0b4c756c3 decision None"
+  },
+  {
+   "check": "MS06 Tool Calling reads the known MS01 inspection (sources and facts cited)",
+   "ok": true,
+   "detail": "{'status': 201, 'seconds': 2.0, 'result': 'evidence', 'tools': ['inspections'], 'facts': 1, 'answer_start': 'inspections · 1 éléments renvoyés.'}"
+  },
+  {
+   "check": "MS06 abstains on the out-of-scope request",
+   "ok": true,
+   "detail": "{'status': 201, 'seconds': 8.5, 'result': 'abstention', 'tools': [], 'facts': 0, 'answer_start': 'Aucune source métier exploitable pour cette demande.'}"
+  },
+  {
+   "check": "MS05 cycle through Prefect succeeded (flow run id recorded)",
+   "ok": true,
+   "detail": "status succeeded, prefect flow run f73eed5c-1892-42f0-9914-c56a4cf60da7"
+  },
+  {
+   "check": "the cycle is non empty: the known inspection was synchronised and feeds the KPIs (predictive stays abstained)",
+   "ok": true,
+   "detail": "runs that fetched >= 1: 1, sources [{'product': 'bottle', 'source': 'operational', 'n': 1}]"
+  }
+ ],
+ "detail": {
+  "qualification_ca_sha256": "ec8a441c2b15d50716b7756b88e615c39a8b168476082443f2cc0b6b7620485b",
+  "publication_first": {
+   "references": 85,
+   "unique_objects": 83,
+   "uploaded": 83,
+   "reused_publication": false
+  },
+  "inspection": {
+   "id": "c65e797f-e417-4be0-a3d0-d1d0b4c756c3",
+   "product": "bottle",
+   "decision": null,
+   "source": "operational",
+   "qualification": null
+  },
+  "ms06": {
+   "inspection": {
+    "status": 201,
+    "seconds": 2.0,
+    "result": "evidence",
+    "tools": [
+     "inspections"
+    ],
+    "facts": 1,
+    "answer_start": "inspections · 1 éléments renvoyés."
+   },
+   "refusal": {
+    "status": 201,
+    "seconds": 8.5,
+    "result": "abstention",
+    "tools": [],
+    "facts": 0,
+    "answer_start": "Aucune source métier exploitable pour cette demande."
+   }
+  },
+  "prefect_run": {
+   "id": "43ec74de-9445-4558-9eb7-c4009106f9a2",
+   "status": "succeeded",
+   "prefect_flow_run_id": "f73eed5c-1892-42f0-9914-c56a4cf60da7",
+   "summary": {
+    "sync": {
+     "fetched": 0
+    },
+    "video_events": {
+     "fetched": {
+      "simulation": 0,
+      "physical_unverified": 0
+     },
+     "failed": {}
+    },
+    "kpi": {
+     "scopes": 1
+    },
+    "drift": {
+     "baselines": 0
+    },
+    "performance": {
+     "scopes": 1
+    },
+    "predictive": {
+     "scopes": 1,
+     "abstained": 1,
+     "alerts_raised": 0
+    },
+    "alerts": {
+     "opened": 0,
+     "resolved": 0
+    },
+    "automatic_action": "none"
+   },
+   "runs_with_inspections_synchronised": 1,
+   "sources": [
+    {
+     "product": "bottle",
+     "source": "operational",
+     "n": 1
+    }
+   ]
+  }
+ },
+ "passed": 25,
+ "total": 25
+}

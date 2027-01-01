@@ -1,0 +1,5 @@
+# Light profile: MS07 (+PostgreSQL), MS01, portal. Qualified in kind (docs/kubernetes.md).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base

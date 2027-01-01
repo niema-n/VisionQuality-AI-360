@@ -1,0 +1,11 @@
+services:
+  api:
+    environment:
+      MS02_REGISTRY_ORIGIN: ${MS02_REGISTRY_ORIGIN:-http://ms04-registry:8000}
+      MS02_REGISTRY_TOKEN_ORIGIN: ${MS02_REGISTRY_TOKEN_ORIGIN:-http://ms07-auth:8000}
+    volumes:
+      - "${MS02_REGISTRY_SECRET_FILE:?set MS02_REGISTRY_SECRET_FILE}:/run/secrets/ms02-registry:ro"
+    networks:
+      http: {}
+      auth:
+        aliases: [ms02-vision]

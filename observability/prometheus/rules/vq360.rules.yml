@@ -1,0 +1,189 @@
+# VisionQuality AI 360 - L16.1 technical alert rules (no automatic industrial alert: nothing here concerns part conformity).
+# Thresholds are justified in docs/observability/README.md; each rule is covered by observability/prometheus/tests/*.yml.
+groups:
+  - name: vq360-availability
+    rules:
+      - alert: VQTargetDown
+        expr: up{job=~"vq360|vq360-authority"} == 0
+        for: 1m
+        labels: {severity: critical, kind: availability}
+        annotations:
+          summary: "{{ $labels.service }} ne répond plus au scrape"
+          description: "La cible {{ $labels.instance }} est injoignable depuis plus d'une minute (ou son /metrics refuse le jeton)."
+      - alert: VQMetricsCollectErrors
+        expr: increase(vq360_metrics_collect_errors_total[10m]) > 0
+        labels: {severity: warning, kind: observability}
+        annotations:
+          summary: "{{ $labels.service }} : un collecteur de métriques échoue"
+          description: "Une source de métriques (base, sonde) de {{ $labels.service }} a échoué au scrape ; les valeurs concernées sont absentes."
+      - alert: VQMetricsSeriesOverflow
+        expr: increase(vq360_metrics_series_overflow_total[1h]) > 0
+        labels: {severity: warning, kind: observability}
+        annotations:
+          summary: "{{ $labels.service }} : plafond de cardinalité atteint"
+          description: "Des séries ont été regroupées sous « overflow » : un label prend trop de valeurs distinctes."
+  - name: vq360-http
+    rules:
+      - alert: VQHighErrorRatio
+        expr: |
+          sum by (service) (rate(vq360_http_requests_total{status=~"5.."}[5m]))
+            / sum by (service) (rate(vq360_http_requests_total[5m])) > 0.05
+          and sum by (service) (rate(vq360_http_requests_total[5m])) > 0.05
+        for: 5m
+        labels: {severity: critical, kind: errors}
+        annotations:
+          summary: "{{ $labels.service }} : plus de 5 % d'erreurs 5xx"
+          description: "Ratio 5xx supérieur à 5 % sur 5 minutes, avec au moins 3 requêtes par minute."
+      - alert: VQHighLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (service, le) (rate(vq360_http_request_duration_seconds_bucket{service!~"ms02|ms06"}[5m]))) > 1
+          and sum by (service) (rate(vq360_http_requests_total{service!~"ms02|ms06"}[5m])) > 0.05
+        for: 10m
+        labels: {severity: warning, kind: latency}
+        annotations:
+          summary: "{{ $labels.service }} : p95 supérieur à 1 s"
+          description: "Latence p95 des requêtes HTTP supérieure à 1 s pendant 10 minutes."
+      - alert: VQVisionLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(vq360_http_request_duration_seconds_bucket{service="ms02"}[5m]))) > 6
+          and sum(rate(vq360_http_requests_total{service="ms02"}[5m])) > 0.05
+        for: 5m
+        labels: {severity: warning, kind: latency}
+        annotations:
+          summary: "MS02 : p95 supérieur à 6 s"
+          description: "Le délai MS01 vers MS02 est de 10 s ; à 6 s (60 %) le risque de dépassement devient réel."
+      - alert: VQAssistantTurnLatencyP95
+        expr: histogram_quantile(0.95, sum by (le) (rate(vq360_assistant_turn_seconds_bucket[10m]))) > 90
+        for: 10m
+        labels: {severity: warning, kind: latency}
+        annotations:
+          summary: "MS06 : p95 d'un tour de conversation supérieur à 90 s"
+          description: "Les tours de l'assistant (modèle local CPU) dépassent 90 s au 95e centile."
+  - name: vq360-vision
+    rules:
+      - alert: VQVisionCapacityReached
+        expr: increase(vq360_vision_errors_total{code="analysis_capacity_reached"}[5m]) > 0
+        labels: {severity: warning, kind: capacity}
+        annotations:
+          summary: "MS02 : capacité d'analyse atteinte"
+          description: "Des analyses ont été refusées faute de capacité (503 attendu) ; c'est un signal de saturation, pas un défaut pièce."
+      - alert: VQVideoFramesDropped
+        expr: |
+          sum by (service) (increase(vq360_video_frames_dropped_total[10m]))
+            / clamp_min(sum by (service) (increase(vq360_video_frames_processed_total[10m])) + sum by (service) (increase(vq360_video_frames_dropped_total[10m])), 1) > 0.3
+          and sum by (service) (increase(vq360_video_frames_dropped_total[10m])) > 20
+        for: 10m
+        labels: {severity: warning, kind: capacity}
+        annotations:
+          summary: "Flux vidéo : plus de 30 % d'images abandonnées"
+          description: "La contre-pression abandonne plus de 30 % des images sur 10 minutes."
+      - alert: VQModelsNotReady
+        expr: vq360_vision_models_ready == 0
+        for: 5m
+        labels: {severity: critical, kind: availability}
+        annotations:
+          summary: "MS02 : aucun modèle prêt"
+          description: "MS02 n'a chargé aucun modèle servable."
+  - name: vq360-data-mlops
+    rules:
+      - alert: VQQualityCycleStale
+        expr: time() - vq360_quality_last_successful_run_timestamp_seconds > 1800
+        for: 5m
+        labels: {severity: warning, kind: pipeline}
+        annotations:
+          summary: "MS05 : aucun cycle réussi depuis plus de 30 minutes"
+          description: "Le cycle Prefect est planifié toutes les 10 minutes ; 1 800 s = trois cycles manqués."
+      - alert: VQQualitySourceDown
+        expr: vq360_quality_source_up == 0
+        for: 10m
+        labels: {severity: warning, kind: pipeline}
+        annotations:
+          summary: "MS05 : source {{ $labels.source }} indisponible"
+          description: "La source de MS05 est injoignable depuis 10 minutes."
+      - alert: VQDriftDetectedProduction
+        expr: max by (product, family) (vq360_quality_drift_detected{data_origin="production"}) == 1
+        for: 1h
+        labels: {severity: warning, kind: drift}
+        annotations:
+          summary: "Dérive de distribution détectée sur {{ $labels.product }} ({{ $labels.family }})"
+          description: "Signal statistique Evidently, sans valeur industrielle : une revue humaine reste nécessaire. Les données de simulation sont exclues."
+      - alert: VQLabelCoverageLow
+        expr: |
+          max by (product) (vq360_quality_labelled_records{data_origin="production", state="pending"}) >= 20
+          and max by (product) (vq360_quality_label_coverage_ratio{data_origin="production"}) < 0.2
+        for: 6h
+        labels: {severity: warning, kind: review}
+        annotations:
+          summary: "Couverture des labels humains insuffisante sur {{ $labels.product }}"
+          description: "Au moins 20 inspections de production attendent une revue et moins de 20 % sont labellisées : les métriques de performance ne sont pas interprétables. Aucun seuil de modèle n'est modifié ; les données de qualification et de simulation sont exclues."
+      - alert: VQModelTrackingDown
+        expr: vq360_model_tracking_up == 0
+        for: 3m
+        labels: {severity: critical, kind: availability}
+        annotations:
+          summary: "MS04 : serveur MLflow injoignable"
+          description: "Le registre ne peut plus joindre MLflow Tracking."
+      - alert: VQCatalogueDown
+        expr: vq360_data_catalogue_up == 0
+        for: 3m
+        labels: {severity: critical, kind: availability}
+        annotations:
+          summary: "MS03 : catalogue PostgreSQL injoignable"
+          description: "La base du catalogue de données ne répond plus."
+      - alert: VQDataOperationsFailed
+        expr: vq360_data_operations_recorded{state="failed"} > 0
+        for: 15m
+        labels: {severity: warning, kind: pipeline}
+        annotations:
+          summary: "MS03 : des opérations de publication ont échoué"
+          description: "Au moins une opération de publication est en échec depuis 15 minutes ; elle exige une revue."
+  - name: vq360-security
+    rules:
+      - alert: VQLoginFailureBurst
+        expr: increase(vq360_auth_audit_events_total{event="login_failed"}[5m]) >= 4
+        labels: {severity: warning, kind: security}
+        annotations:
+          summary: "MS07 : au moins 4 échecs de connexion en 5 minutes"
+          description: "MS07 verrouille une identité après 5 échecs ; 4 échecs en 5 minutes signalent un essai de mots de passe ou un compte en difficulté."
+      - alert: VQRefreshReuseDetected
+        expr: increase(vq360_auth_audit_events_total{event="refresh_reuse_detected"}[15m]) > 0
+        labels: {severity: critical, kind: security}
+        annotations:
+          summary: "MS07 : réutilisation d'un jeton de rafraîchissement détectée"
+          description: "Un jeton déjà consommé a été rejoué ; la famille de sessions a été révoquée. Une enquête est requise."
+      - alert: VQRateLimited
+        expr: sum(increase(vq360_auth_errors_total{code="rate_limited"}[10m])) >= 5
+        labels: {severity: warning, kind: security}
+        annotations:
+          summary: "MS07 : limitation de débit déclenchée à répétition"
+          description: "Au moins cinq refus 429 en 10 minutes : une identité ou une adresse insiste après verrouillage."
+      - alert: VQSustainedUnauthorized
+        expr: |
+          sum by (service) (rate(vq360_http_requests_total{status="401"}[5m])) > 0.5
+        for: 10m
+        labels: {severity: warning, kind: security}
+        annotations:
+          summary: "{{ $labels.service }} : 401 soutenus"
+          description: "Plus de 0,5 refus d'authentification par seconde pendant 10 minutes."
+      - alert: VQMetricsAuthFailures
+        expr: increase(vq360_metrics_auth_failures_total[10m]) > 0
+        labels: {severity: warning, kind: security}
+        annotations:
+          summary: "{{ $labels.service }} : accès refusé à /metrics"
+          description: "Quelqu'un a présenté un mauvais jeton à /metrics (ou le scrape est mal configuré)."
+  - name: vq360-containers
+    rules:
+      - alert: VQContainerMemoryHigh
+        expr: |
+          container_memory_working_set_bytes{name=~"vq360.*"} / (container_spec_memory_limit_bytes{name=~"vq360.*"} > 0) > 0.9
+        for: 10m
+        labels: {severity: warning, kind: resources}
+        annotations:
+          summary: "{{ $labels.name }} : mémoire supérieure à 90 % de sa limite"
+          description: "Risque d'arrêt par manque de mémoire (OOM)."
+      - alert: VQContainerRestarting
+        expr: changes(container_start_time_seconds{name=~"vq360.*"}[15m]) > 1
+        labels: {severity: warning, kind: resources}
+        annotations:
+          summary: "{{ $labels.name }} : redémarrages répétés"
+          description: "Plus d'un redémarrage en 15 minutes."

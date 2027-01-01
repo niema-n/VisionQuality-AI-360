@@ -1,0 +1,23 @@
+{
+ "logins": true,
+ "anonymous_conversation": 401,
+ "conversation": 201,
+ "models": {
+  "status": 201,
+  "seconds": 3.1,
+  "result": "evidence",
+  "sources": [
+   "models"
+  ],
+  "facts": 1,
+  "answer_start": "models · 12 éléments renvoyés."
+ },
+ "refusal": {
+  "status": 201,
+  "seconds": 9.6,
+  "result": "abstention",
+  "sources": [],
+  "facts": 0,
+  "answer_start": "Aucune source métier exploitable pour cette demande."
+ }
+}

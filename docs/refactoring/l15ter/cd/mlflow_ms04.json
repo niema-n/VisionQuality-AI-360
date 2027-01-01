@@ -1,0 +1,35 @@
+{
+ "experiment": "l15ter-predictive-quality",
+ "experiment_id": "5",
+ "tracking": "MS04 MLflow (central)",
+ "protocol_sha256": "10ae75bf6ea3f6cc8d303b9d750a075f181114d27ffe12ee8bf887a6e17b8b7f",
+ "model_registry": {
+  "before": 13,
+  "after": 13,
+  "unchanged": true
+ },
+ "runs": {
+  "fit": {
+   "run_id": "a8009560632e49f4a69789d851c60f98",
+   "key": "844188a770706a5b4e2a8e5d2d4d067813001f553f9a38a47fb6781af978f8ef",
+   "action_first_publication": "created",
+   "status": "FINISHED",
+   "metrics": 89,
+   "params": 10,
+   "promotable": "false",
+   "state": "complete",
+   "artifacts": null
+  },
+  "test": {
+   "run_id": "245ca5d54fb14cbf8ee2d35200e48a01",
+   "key": "01b21e7a2f92672e329ea5fc403d2c968bb62249c7f3d4bcc2485c798ac34443",
+   "action_first_publication": "created",
+   "status": "FINISHED",
+   "metrics": 343,
+   "params": 8,
+   "promotable": "false",
+   "state": "complete",
+   "artifacts": null
+  }
+ }
+}

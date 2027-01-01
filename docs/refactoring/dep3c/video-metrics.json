@@ -1,0 +1,50 @@
+{
+ "mode": "SIMULATION",
+ "single": {
+  "frames": 40,
+  "statuses": {
+   "tracking": 38,
+   "reauth_requested": 1,
+   "dropped": 1
+  },
+  "fps": 7.23,
+  "p50_ms": 139.1,
+  "p95_ms": 212.5
+ },
+ "concurrent": [
+  {
+   "frames": 20,
+   "statuses": {
+    "tracking": 2,
+    "error": 18
+   },
+   "fps": 29.41,
+   "p50_ms": 7.2,
+   "p95_ms": 216.0
+  },
+  {
+   "frames": 20,
+   "statuses": {
+    "tracking": 17,
+    "reauth_requested": 1,
+    "dropped": 2
+   },
+   "fps": 4.74,
+   "p50_ms": 201.4,
+   "p95_ms": 347.6
+  },
+  {
+   "frames": 20,
+   "statuses": {
+    "tracking": 14,
+    "reauth_requested": 1,
+    "dropped": 5
+   },
+   "fps": 6.01,
+   "p50_ms": 203.0,
+   "p95_ms": 315.3
+  }
+ ],
+ "sessions": 4,
+ "frames_sent": 100
+}

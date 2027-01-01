@@ -1,0 +1,679 @@
+{
+ "anomalib": "2.9.1.dev0",
+ "torch": "2.15.0+cpu",
+ "python": "3.13.15",
+ "items": [
+  {
+   "label": "patchcore-frozen",
+   "product": "bottle",
+   "artefact": "ms02-l09/models/bottle.pt",
+   "sha256": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "images": [
+    {
+     "image": "broken_large/000.png",
+     "score": 3.3127737045288086,
+     "map_sha256": "4638ec5cd5c340c557b7f7a8b753ab134d75113bef08c951a6b7f45838aeb67c",
+     "decision": true
+    },
+    {
+     "image": "broken_small/000.png",
+     "score": 2.566488265991211,
+     "map_sha256": "35d2934b63dacab9dcecd83a4c336ebe8d9380e6929ba55b0281e7579955fe3a",
+     "decision": true
+    },
+    {
+     "image": "good/000.png",
+     "score": 1.5393791198730469,
+     "map_sha256": "2b6bc9fabf5ee26cc7aca90613d230c2115b5b8b7b2630e7c8ca9c1334383468",
+     "decision": false
+    },
+    {
+     "image": "good/001.png",
+     "score": 1.754218339920044,
+     "map_sha256": "82634d821b0d162aabea4b767bf103e717c416beb5dd00b358cf630f5df03e7d",
+     "decision": true
+    },
+    {
+     "image": "good/002.png",
+     "score": 1.6358433961868286,
+     "map_sha256": "68d5c5768ad6e44a4111a4dcd7f3fc69c2b2240a7aabd239e6998344345ee2d7",
+     "decision": false
+    },
+    {
+     "image": "good/003.png",
+     "score": 1.4727035760879517,
+     "map_sha256": "b8914072e843a50a5a1240281ad3373ffd7c2d2b88cdeb42cb036ed53f2c2143",
+     "decision": false
+    }
+   ],
+   "loaded": true,
+   "median_ms": 374.01
+  },
+  {
+   "label": "patchcore-ms04",
+   "product": "bottle",
+   "artefact": "ms04-l07/runs/bottle/patchcore/9d80f173f89723d8eadfcce778f7563007db08fdb9f099ac4245f83e10b8b5f6/cac7f008f3ac4a7d9f02e236d80593a1/model.pt",
+   "sha256": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+   "images": [
+    {
+     "image": "broken_large/000.png",
+     "score": 3.3127737045288086,
+     "map_sha256": "4638ec5cd5c340c557b7f7a8b753ab134d75113bef08c951a6b7f45838aeb67c",
+     "decision": null
+    },
+    {
+     "image": "broken_small/000.png",
+     "score": 2.566488265991211,
+     "map_sha256": "35d2934b63dacab9dcecd83a4c336ebe8d9380e6929ba55b0281e7579955fe3a",
+     "decision": null
+    },
+    {
+     "image": "good/000.png",
+     "score": 1.5393791198730469,
+     "map_sha256": "2b6bc9fabf5ee26cc7aca90613d230c2115b5b8b7b2630e7c8ca9c1334383468",
+     "decision": null
+    },
+    {
+     "image": "good/001.png",
+     "score": 1.754218339920044,
+     "map_sha256": "82634d821b0d162aabea4b767bf103e717c416beb5dd00b358cf630f5df03e7d",
+     "decision": null
+    },
+    {
+     "image": "good/002.png",
+     "score": 1.6358433961868286,
+     "map_sha256": "68d5c5768ad6e44a4111a4dcd7f3fc69c2b2240a7aabd239e6998344345ee2d7",
+     "decision": null
+    },
+    {
+     "image": "good/003.png",
+     "score": 1.4727035760879517,
+     "map_sha256": "b8914072e843a50a5a1240281ad3373ffd7c2d2b88cdeb42cb036ed53f2c2143",
+     "decision": null
+    }
+   ],
+   "loaded": true,
+   "median_ms": 402.14
+  },
+  {
+   "label": "padim-ms04",
+   "product": "bottle",
+   "artefact": "ms04-l07/runs/bottle/padim/565c19a0b682cfb1cc47c89d2f2389d9e14417c7f846d2c59c3543db067870a8/a38a4caa7e034e75bdd01bee2b41360a/model.pt",
+   "sha256": "60627aeff5dae1d9f1a452ed18afff39bfcf7c8a99de7f71f9e1ff9f9263eab9",
+   "images": [
+    {
+     "image": "broken_large/000.png",
+     "score": 17.211929321289062,
+     "map_sha256": "81131eaf076ca5643c8b25b9c326cbfb66c6e7bd48d840d2a6d76e6bd6fde921",
+     "decision": null
+    },
+    {
+     "image": "broken_small/000.png",
+     "score": 12.197722434997559,
+     "map_sha256": "ad4a5e0d00117c7cdd9ba1c3f1ebe56134030e538105a94dabb6d9080a80453a",
+     "decision": null
+    },
+    {
+     "image": "good/000.png",
+     "score": 6.542720317840576,
+     "map_sha256": "47bc55d4960ddba21efa16dddd27077bebfe6085079ff5a113a6b72101531f22",
+     "decision": null
+    },
+    {
+     "image": "good/001.png",
+     "score": 5.642275333404541,
+     "map_sha256": "e615f1a4593ebfaf4d67261bd140392cc765dff41159b2bf6701e2a91023d138",
+     "decision": null
+    },
+    {
+     "image": "good/002.png",
+     "score": 7.049885272979736,
+     "map_sha256": "68cb5051f27aaceda58ea19559523d86b703bb92d1b590d4cbc0af1317e3e20f",
+     "decision": null
+    },
+    {
+     "image": "good/003.png",
+     "score": 4.278936386108398,
+     "map_sha256": "bb5f504531f154e304bc4030cf53a59ccba68013bf410c94b45520e238c01ecc",
+     "decision": null
+    }
+   ],
+   "loaded": true,
+   "median_ms": 257.69
+  },
+  {
+   "label": "knn-baseline",
+   "product": "bottle",
+   "artefact": "ms04-l07/runs/bottle/baseline/328fc6a35c124c17b08df09d41dfab1b4138320c29cf7c4083f02bc89e284d1b/58ce47cad0c34ec5857e6d0effbf7662/model.joblib",
+   "sha256": "8a2b9bbda364aac57782ba0f2bbf22e2df86e2289a0f5b9b94849f397a521e3b",
+   "images": [
+    {
+     "image": "broken_large/000.png",
+     "score": 258.13931908036665,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "broken_small/000.png",
+     "score": 109.91047504805097,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/000.png",
+     "score": 48.7395588681574,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/001.png",
+     "score": 49.97548838180343,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/002.png",
+     "score": 46.87251888882141,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/003.png",
+     "score": 46.30201411648285,
+     "map_sha256": null,
+     "decision": null
+    }
+   ],
+   "loaded": true,
+   "median_ms": 53.04
+  },
+  {
+   "label": "patchcore-frozen",
+   "product": "metal_nut",
+   "artefact": "ms02-l09/models/metal_nut.pt",
+   "sha256": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+   "images": [
+    {
+     "image": "bent/000.png",
+     "score": 2.9548373222351074,
+     "map_sha256": "8821ed8cbf29cd139c93a2f26924752ce66e0067c26196e2d99638e95c0430df",
+     "decision": true
+    },
+    {
+     "image": "color/000.png",
+     "score": 2.6961264610290527,
+     "map_sha256": "e2e0d9ef4040813354ca3bdb166e453ad3b1cd05d4ee578007812cfbbbba0632",
+     "decision": true
+    },
+    {
+     "image": "flip/000.png",
+     "score": 3.281179428100586,
+     "map_sha256": "a503ce444be68bebd1b29f69e8abf9872a47f4ed39b1bd15b7f658fdb5dcd3f6",
+     "decision": true
+    },
+    {
+     "image": "good/000.png",
+     "score": 2.2018024921417236,
+     "map_sha256": "f4e880e39180799aec524e5d6fc8a2b729d007497a0992776953b42c9ec9c041",
+     "decision": false
+    },
+    {
+     "image": "good/001.png",
+     "score": 2.2115843296051025,
+     "map_sha256": "a4a3a2b1c2cf5a70504f040b29de6ddb0e98db1d4e7f4d81f9c234e5097f5a59",
+     "decision": false
+    },
+    {
+     "image": "good/002.png",
+     "score": 2.2508127689361572,
+     "map_sha256": "7a9c890f1f1d17bbd9322162b45d0d773a2d638717126b398c617ba667b7e1c5",
+     "decision": false
+    },
+    {
+     "image": "good/003.png",
+     "score": 2.106336832046509,
+     "map_sha256": "75afbc8b0199ad5780bf48dbceb6cd2d90de26e2c468b62e8b4541cacd0e68fa",
+     "decision": false
+    },
+    {
+     "image": "scratch/000.png",
+     "score": 2.5923314094543457,
+     "map_sha256": "65e41216bff44c794a5cde09c6474034f26c2010523909f37ed5604b06d0b96b",
+     "decision": true
+    }
+   ],
+   "loaded": true,
+   "median_ms": 193.58
+  },
+  {
+   "label": "patchcore-ms04",
+   "product": "metal_nut",
+   "artefact": "ms04-l07/runs/metal_nut/patchcore/8ebf02076ab7a31b9fed95fc0512d007806574fcbd41679a43ffd68114fbf6fa/276230bcb8fd4a60b9a53c622809121e/model.pt",
+   "sha256": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+   "images": [
+    {
+     "image": "bent/000.png",
+     "score": 2.9548373222351074,
+     "map_sha256": "8821ed8cbf29cd139c93a2f26924752ce66e0067c26196e2d99638e95c0430df",
+     "decision": null
+    },
+    {
+     "image": "color/000.png",
+     "score": 2.6961264610290527,
+     "map_sha256": "e2e0d9ef4040813354ca3bdb166e453ad3b1cd05d4ee578007812cfbbbba0632",
+     "decision": null
+    },
+    {
+     "image": "flip/000.png",
+     "score": 3.281179428100586,
+     "map_sha256": "a503ce444be68bebd1b29f69e8abf9872a47f4ed39b1bd15b7f658fdb5dcd3f6",
+     "decision": null
+    },
+    {
+     "image": "good/000.png",
+     "score": 2.2018024921417236,
+     "map_sha256": "f4e880e39180799aec524e5d6fc8a2b729d007497a0992776953b42c9ec9c041",
+     "decision": null
+    },
+    {
+     "image": "good/001.png",
+     "score": 2.2115843296051025,
+     "map_sha256": "a4a3a2b1c2cf5a70504f040b29de6ddb0e98db1d4e7f4d81f9c234e5097f5a59",
+     "decision": null
+    },
+    {
+     "image": "good/002.png",
+     "score": 2.2508127689361572,
+     "map_sha256": "7a9c890f1f1d17bbd9322162b45d0d773a2d638717126b398c617ba667b7e1c5",
+     "decision": null
+    },
+    {
+     "image": "good/003.png",
+     "score": 2.106336832046509,
+     "map_sha256": "75afbc8b0199ad5780bf48dbceb6cd2d90de26e2c468b62e8b4541cacd0e68fa",
+     "decision": null
+    },
+    {
+     "image": "scratch/000.png",
+     "score": 2.5923314094543457,
+     "map_sha256": "65e41216bff44c794a5cde09c6474034f26c2010523909f37ed5604b06d0b96b",
+     "decision": null
+    }
+   ],
+   "loaded": true,
+   "median_ms": 179.95
+  },
+  {
+   "label": "padim-ms04",
+   "product": "metal_nut",
+   "artefact": "ms04-l07/runs/metal_nut/padim/3c993815e7432f8c0cfe663c89e915acb85d8f45c3676b2e216ef510ee85c383/92cc0f5c8ad94035a8c44007236e880a/model.pt",
+   "sha256": "56a4b53bc432958e635c771877d0ab0971b0fca753b0168ec12671f66cc61a03",
+   "images": [
+    {
+     "image": "bent/000.png",
+     "score": 14.79911994934082,
+     "map_sha256": "a27789ea01e070da08daeb76dd5d81018fbcc1176b9be4a7b6fbc79a4772131d",
+     "decision": null
+    },
+    {
+     "image": "color/000.png",
+     "score": 13.149299621582031,
+     "map_sha256": "0ed554ac263c4fa04c1849dae27b4671921fbbe9e58233d7d285bd45b852ab19",
+     "decision": null
+    },
+    {
+     "image": "flip/000.png",
+     "score": 13.558050155639648,
+     "map_sha256": "6c2f0a72bedc7258ed396c203bdf52de907c0e5ca233409ebc4683ade7e3c5c7",
+     "decision": null
+    },
+    {
+     "image": "good/000.png",
+     "score": 6.870325088500977,
+     "map_sha256": "4f20b6aa126215ee0bbde9fb9745faa2c19fac47dedca279b9b14d1f2355dc2e",
+     "decision": null
+    },
+    {
+     "image": "good/001.png",
+     "score": 6.519529342651367,
+     "map_sha256": "53817907c76fa60bfdc993bd7934a6a0aa8ac8fb6759494b751c5e1fe5d818ad",
+     "decision": null
+    },
+    {
+     "image": "good/002.png",
+     "score": 7.497188568115234,
+     "map_sha256": "9c8204d1e7cb550a1f7d1202e52f7729b31290ed32487d1f3d780603f38486b1",
+     "decision": null
+    },
+    {
+     "image": "good/003.png",
+     "score": 9.132247924804688,
+     "map_sha256": "afe413f8d0804700f6e18bb46f8dc8963a358e9b8733ebb5b557c3892986a407",
+     "decision": null
+    },
+    {
+     "image": "scratch/000.png",
+     "score": 7.275440216064453,
+     "map_sha256": "2eccdc821c234847b06bc9407c74894e624dc545183bea2d9fe6d10f01ea76fb",
+     "decision": null
+    }
+   ],
+   "loaded": true,
+   "median_ms": 165.55
+  },
+  {
+   "label": "knn-baseline",
+   "product": "metal_nut",
+   "artefact": "ms04-l07/runs/metal_nut/baseline/47295c2ebb6d18416e10b9b523a2dd65cd019efeb355c82bcf466e9e82e2c2be/a3631a0d93274793a7a9cee8d3469ba0/model.joblib",
+   "sha256": "5c73f4066bf3440cfcc419a1d9e1f0f214e80b281da2edb96949810d80e153d1",
+   "images": [
+    {
+     "image": "bent/000.png",
+     "score": 43.1529675797499,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "color/000.png",
+     "score": 35.56380656181526,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "flip/000.png",
+     "score": 76.69389092790259,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/000.png",
+     "score": 35.62841209142268,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/001.png",
+     "score": 37.90238520953701,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/002.png",
+     "score": 36.485893647926574,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/003.png",
+     "score": 44.867231704613346,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "scratch/000.png",
+     "score": 38.731344404240204,
+     "map_sha256": null,
+     "decision": null
+    }
+   ],
+   "loaded": true,
+   "median_ms": 29.81
+  },
+  {
+   "label": "patchcore-frozen",
+   "product": "screw",
+   "artefact": "ms02-l09/models/screw.pt",
+   "sha256": "2319989ab2030bfed82f3775e8fc8f498f08ddf903ad173ec1e8e4b233a49c08",
+   "images": [
+    {
+     "image": "good/000.png",
+     "score": 1.8345204591751099,
+     "map_sha256": "923ae8c8658440115fdb4736794d5c8aca87d207bd42d2449771c5d17aa84be4",
+     "decision": false
+    },
+    {
+     "image": "good/001.png",
+     "score": 1.9642053842544556,
+     "map_sha256": "9e54affa8c4c58f97ac3f4aaf1acccf276ce3702577de7ae37395011bba8329a",
+     "decision": false
+    },
+    {
+     "image": "good/002.png",
+     "score": 1.824202060699463,
+     "map_sha256": "6972bb036177a20a745826fbe56b38207beda6a3cfdc20e7aa3ff6694b807edc",
+     "decision": false
+    },
+    {
+     "image": "good/003.png",
+     "score": 1.9504307508468628,
+     "map_sha256": "9a0c004b36b3092fc1822f576a8e533097ab16c09e3983c7c03fcf435c1aa29b",
+     "decision": false
+    },
+    {
+     "image": "manipulated_front/000.png",
+     "score": 1.9364885091781616,
+     "map_sha256": "dec91abb75be926acef6c8dce36b58e093d9aaf342f13f8eb768b7f65ff61faf",
+     "decision": false
+    },
+    {
+     "image": "scratch_head/000.png",
+     "score": 2.132129669189453,
+     "map_sha256": "1cb64a5d500634ec6d616d8400967280feac8f2bd590a276e6c1c63991bb903b",
+     "decision": true
+    },
+    {
+     "image": "scratch_neck/000.png",
+     "score": 2.0761306285858154,
+     "map_sha256": "d5fa7df20890cdb51995c4b07f03e9bee957d2bcccb32d4634e9955358f6c141",
+     "decision": true
+    },
+    {
+     "image": "thread_side/000.png",
+     "score": 1.8273332118988037,
+     "map_sha256": "2bfb5e90090a94b8558b054343380f5fb2cd000f020c06dbb22e4f4b4a11dc59",
+     "decision": false
+    },
+    {
+     "image": "thread_top/000.png",
+     "score": 2.077641725540161,
+     "map_sha256": "c8033ce27333ca6e2bd84be3d418bf2d1f0a5b8be5f4f4b46604cc8acb7a5fb7",
+     "decision": true
+    }
+   ],
+   "loaded": true,
+   "median_ms": 536.68
+  },
+  {
+   "label": "patchcore-ms04",
+   "product": "screw",
+   "artefact": "ms04-l07/runs/screw/patchcore/90b3c76690bc4dc103a891114a492416cf4d15f5362e678790a198ea68a06a4a/8f7d42eff5a94a54a3dcbf53947dc29e/model.pt",
+   "sha256": "2319989ab2030bfed82f3775e8fc8f498f08ddf903ad173ec1e8e4b233a49c08",
+   "images": [
+    {
+     "image": "good/000.png",
+     "score": 1.8345204591751099,
+     "map_sha256": "923ae8c8658440115fdb4736794d5c8aca87d207bd42d2449771c5d17aa84be4",
+     "decision": null
+    },
+    {
+     "image": "good/001.png",
+     "score": 1.9642053842544556,
+     "map_sha256": "9e54affa8c4c58f97ac3f4aaf1acccf276ce3702577de7ae37395011bba8329a",
+     "decision": null
+    },
+    {
+     "image": "good/002.png",
+     "score": 1.824202060699463,
+     "map_sha256": "6972bb036177a20a745826fbe56b38207beda6a3cfdc20e7aa3ff6694b807edc",
+     "decision": null
+    },
+    {
+     "image": "good/003.png",
+     "score": 1.9504307508468628,
+     "map_sha256": "9a0c004b36b3092fc1822f576a8e533097ab16c09e3983c7c03fcf435c1aa29b",
+     "decision": null
+    },
+    {
+     "image": "manipulated_front/000.png",
+     "score": 1.9364885091781616,
+     "map_sha256": "dec91abb75be926acef6c8dce36b58e093d9aaf342f13f8eb768b7f65ff61faf",
+     "decision": null
+    },
+    {
+     "image": "scratch_head/000.png",
+     "score": 2.132129669189453,
+     "map_sha256": "1cb64a5d500634ec6d616d8400967280feac8f2bd590a276e6c1c63991bb903b",
+     "decision": null
+    },
+    {
+     "image": "scratch_neck/000.png",
+     "score": 2.0761306285858154,
+     "map_sha256": "d5fa7df20890cdb51995c4b07f03e9bee957d2bcccb32d4634e9955358f6c141",
+     "decision": null
+    },
+    {
+     "image": "thread_side/000.png",
+     "score": 1.8273332118988037,
+     "map_sha256": "2bfb5e90090a94b8558b054343380f5fb2cd000f020c06dbb22e4f4b4a11dc59",
+     "decision": null
+    },
+    {
+     "image": "thread_top/000.png",
+     "score": 2.077641725540161,
+     "map_sha256": "c8033ce27333ca6e2bd84be3d418bf2d1f0a5b8be5f4f4b46604cc8acb7a5fb7",
+     "decision": null
+    }
+   ],
+   "loaded": true,
+   "median_ms": 1444.25
+  },
+  {
+   "label": "padim-ms04",
+   "product": "screw",
+   "artefact": "ms04-l07/runs/screw/padim/a300de88eb37edd5cfea143b94b57bd6d1cb0411a40c98dcc5a2272ba6aacc1d/d2b07c8fa1734703b2f7d9750600f55c/model.pt",
+   "sha256": "1330f8b597e844b5bdcb2403630be23905fb86ff5d44fe7a93251f90fb967079",
+   "images": [
+    {
+     "image": "good/000.png",
+     "score": 9.245316505432129,
+     "map_sha256": "fbc3af9f47dd4160ae961965f2d9f2173da0ae64de2a90179dfbef023fe58ac4",
+     "decision": null
+    },
+    {
+     "image": "good/001.png",
+     "score": 11.674837112426758,
+     "map_sha256": "7f25979f74025342ed7b1df1be23a93673b85bc87011822f5ce8f07fdd1e4a30",
+     "decision": null
+    },
+    {
+     "image": "good/002.png",
+     "score": 9.71430778503418,
+     "map_sha256": "24e1195391880dfaa2174a3cb8ed73756a6af947841eca901fc3544b9f77d15f",
+     "decision": null
+    },
+    {
+     "image": "good/003.png",
+     "score": 20.75319480895996,
+     "map_sha256": "3b4ef4f17e9172a79bf1011792beed6eca41ce367c2a31830455f127f4112adb",
+     "decision": null
+    },
+    {
+     "image": "manipulated_front/000.png",
+     "score": 14.274211883544922,
+     "map_sha256": "e87a80fe48bf05d39f268cb993fb9eca5341cdec739451635da3f653b241d605",
+     "decision": null
+    },
+    {
+     "image": "scratch_head/000.png",
+     "score": 8.82824993133545,
+     "map_sha256": "f361b891c0dc001f5083fdae8ac6d2ce45f4c1515eb7d43e409db41501f4d888",
+     "decision": null
+    },
+    {
+     "image": "scratch_neck/000.png",
+     "score": 8.8464994430542,
+     "map_sha256": "bc906779d3df24e8cff7b8e945e0d6d0fdc7ca9fb65578a76de41803370fdcd1",
+     "decision": null
+    },
+    {
+     "image": "thread_side/000.png",
+     "score": 10.471518516540527,
+     "map_sha256": "94a69fa445fce6e3a9802f49d08cc3adfcab40792590e8f197902baa03eb7bbb",
+     "decision": null
+    },
+    {
+     "image": "thread_top/000.png",
+     "score": 9.333295822143555,
+     "map_sha256": "abba18d1e4662ba5569df7a9b89c47d0e383eab2e779a6ed6aad6ac131e204f1",
+     "decision": null
+    }
+   ],
+   "loaded": true,
+   "median_ms": 1269.69
+  },
+  {
+   "label": "knn-baseline",
+   "product": "screw",
+   "artefact": "ms04-l07/runs/screw/baseline/bb0d806f09e2297d3ebf234de342ecdefcc0006f42996db1644b379e16d032d4/a278e004c63645c99e281c4c36102d33/model.joblib",
+   "sha256": "13a2b84001f0920879f2756a5a3cdd613fb6258555b158b6f3f5073df0b9d377",
+   "images": [
+    {
+     "image": "good/000.png",
+     "score": 24.12691263040329,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/001.png",
+     "score": 26.795462351098557,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/002.png",
+     "score": 26.815514106353124,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "good/003.png",
+     "score": 34.00213842476489,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "manipulated_front/000.png",
+     "score": 25.199050436971966,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "scratch_head/000.png",
+     "score": 23.434792478009378,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "scratch_neck/000.png",
+     "score": 23.489906453229047,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "thread_side/000.png",
+     "score": 22.312959308964853,
+     "map_sha256": null,
+     "decision": null
+    },
+    {
+     "image": "thread_top/000.png",
+     "score": 22.171854385419504,
+     "map_sha256": null,
+     "decision": null
+    }
+   ],
+   "loaded": true,
+   "median_ms": 68.97
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "simulation": true,
+ "physical_validation": false,
+ "results": {
+  "persist_idempotent_isolated_and_gateway_scope": {
+   "pass": true,
+   "detail": {
+    "first": 201,
+    "replay": 200,
+    "tracks": 1,
+    "abstentions": {
+     "crop_too_small": 1
+    },
+    "operator_list": 2,
+    "viewer_list": 0,
+    "viewer_detail": 404,
+    "reviewer_detail": 200,
+    "forged_session": 404,
+    "viewer_post": 403,
+    "invalid_id": 422,
+    "anonymous": 401,
+    "video_file_origin": "physical_unverified",
+    "ms02_registry_via_gateway": 404,
+    "chain_head": "6fd42b9a0a01510b"
+   }
+  },
+  "revocation_window_is_bounded_and_fail_closed": {
+   "pass": true,
+   "detail": {
+    "mint_after_revocation": 401,
+    "recycled_token_reply": {
+     "status": "error",
+     "code": "stale_token"
+    },
+    "stream_closed_with": 4401,
+    "seconds_from_revocation_to_cut": 90.5,
+    "configured_window_s": 90.0,
+    "frames_served_after_revocation": 85,
+    "persist_with_revoked_session": 401
+   }
+  }
+ }
+}

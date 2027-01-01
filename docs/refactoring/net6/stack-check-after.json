@@ -1,0 +1,128 @@
+{
+ "ms07/db": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms07/migrate": {
+  "state": "OK",
+  "declared_issuer_mismatch": {}
+ },
+ "ms07/api": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms07/authority": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms04-tracking/mlflow": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms04-registry/api": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms03/db": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms03/migrate": {
+  "state": "OK",
+  "declared_issuer_mismatch": {}
+ },
+ "ms03/api": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms03/object-storage": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms03/object-init": {
+  "state": "OK",
+  "declared_issuer_mismatch": {}
+ },
+ "ms01/data": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms01/gateway": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms01/inspections": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms02/api": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms05/api": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms05/prefect": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms05/worker": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "ms06/assistant": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "portal/frontend": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "portal/studio": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ },
+ "gateway/gateway": {
+  "state": "OK",
+  "declared_issuer_mismatch": {},
+  "container_state": "running",
+  "restart_count": 0
+ }
+}

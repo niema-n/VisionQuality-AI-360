@@ -1,0 +1,1 @@
+[["critical", "firing", ["VQTargetDown"]], ["warning", "firing", ["VQLabelCoverageLow"]], ["warning", "firing", ["VQDriftDetectedProduction"]], ["warning", "resolved", ["VQDriftDetectedProduction"]]]

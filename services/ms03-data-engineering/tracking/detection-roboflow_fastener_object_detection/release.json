@@ -1,0 +1,19 @@
+{
+  "dataset_id": "detection-roboflow_fastener_object_detection",
+  "license": "CC BY 4.0 (README.dataset.txt and data.yaml of the export); uploader-declared, images look scraped from shops",
+  "dvc": "3.67.1",
+  "archive_name": "Fastener Object Detection.v1i.yolov8.zip",
+  "archive_bytes": 122678332,
+  "sha256": {
+    "archive": "7da90044c03814654c77caecc225d9f2882400845e9dcf0b28e3caa2f2118e81"
+  },
+  "pointers": {
+    "source": "5a72d783db577592b4ab592d92e36e7b"
+  },
+  "decision": {
+    "status": "NO_GO",
+    "scope": "not mergeable: 90 % of boxes are class 'undefined'. Kept only for a human relabelling review in CVAT",
+    "date": "2026-12-22"
+  },
+  "note": "raw archive snapshot as downloaded on 2026-12-22; the harmonised data is derived and reproducible with harmonize_source.py"
+}

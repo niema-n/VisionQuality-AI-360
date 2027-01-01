@@ -1,0 +1,114 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms01-ingress, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: ms01}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {tier: edge}}
+        - podSelector: {matchLabels: {role: qualification-client}}
+      ports: [{protocol: TCP, port: 8000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: full-ingress-between-tiers, namespace: vq360}
+spec:
+  podSelector:
+    matchExpressions: [{key: tier, operator: In, values: [app, data]}]
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchExpressions: [{key: tier, operator: In, values: [app, data, edge]}]}
+        - podSelector: {matchLabels: {role: qualification-client}}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: full-egress-between-tiers, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {tier: app}}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector: {matchExpressions: [{key: tier, operator: In, values: [app, data, database]}]}
+---
+# DEP.3B.1: flows of the identity and storage manifests (default deny stays in force for everything else).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms07-authority-ingress, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: ms07-authority}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {tier: app}}
+        - podSelector: {matchLabels: {role: qualification-client}}
+      ports: [{protocol: TCP, port: 8443}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: app-to-authority, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {tier: app}}
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: ms07-authority}}}]
+      ports: [{protocol: TCP, port: 8443}]
+    - to: [{podSelector: {matchLabels: {tier: storage}}}]
+      ports: [{protocol: TCP, port: 9000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms07-identity-to-db, namespace: vq360}
+spec:
+  podSelector:
+    matchExpressions: [{key: app, operator: In, values: [ms07-authority, ms07-provision]}]
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: ms07-db}}}]
+      ports: [{protocol: TCP, port: 5432}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms07-db-from-identity, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: ms07-db}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchExpressions: [{key: app, operator: In, values: [ms07-authority, ms07-provision]}]}
+      ports: [{protocol: TCP, port: 5432}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms03-db-ingress, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: ms03-db}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchExpressions: [{key: app, operator: In, values: [ms03-api, ms03-publisher, ms03-migrate]}]}
+      ports: [{protocol: TCP, port: 5432}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms03-jobs-egress, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {tier: job}}
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: ms03-db}}}]
+      ports: [{protocol: TCP, port: 5432}]
+    - to: [{podSelector: {matchLabels: {app: ms03-minio}}}]
+      ports: [{protocol: TCP, port: 9000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ms03-minio-ingress, namespace: vq360}
+spec:
+  podSelector: {matchLabels: {app: ms03-minio}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchExpressions: [{key: app, operator: In, values: [ms03-publisher, ms03-object-init]}]}
+      ports: [{protocol: TCP, port: 9000}]

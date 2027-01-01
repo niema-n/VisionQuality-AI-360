@@ -1,0 +1,6 @@
+# Optional Prefect orchestration for MS05 (server + worker of the Docker stack, translated in DEP.3B.2B). Add it to the full profile.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../full-assistant
+  - prefect.yaml

@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "description": "Artifacts required or optionally used by a deployment. Files are looked up under the artifacts directory (VQ360_ARTIFACTS_DIR, default ./artifacts) and verified by SHA-256 before use. Artifacts marked not_established are never published by this repository.",
+  "artifacts": [
+    {
+      "id": "ms02-model-bottle",
+      "path": "models/bottle.pt",
+      "sha256": "854dc5d088a6b49132576ec9d3caa614cc70ca1eab7ed77c84ae66ba470f170d",
+      "bytes": 12499014,
+      "kind": "file",
+      "needed_for": [
+        "demo",
+        "full"
+      ],
+      "purpose": "MS02 PatchCore Bottle (L07 run cac7f008…)",
+      "redistribution": "not_established",
+      "rights_note": "trained on MVTec AD training images (ResNet-18 ImageNet backbone embedded in the state dict). Official MVTec AD page (read 2026-12-25): dataset released under CC BY-NC-SA 4.0, no commercial use. Redistribution of derived weights not verified: do not publish; private academic hand-over only after the owner has confirmed the terms with MVTec (see docs/refactoring/models-and-redistribution.md)."
+    },
+    {
+      "id": "ms02-model-metal-nut",
+      "path": "models/metal_nut.pt",
+      "sha256": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+      "bytes": 12569670,
+      "kind": "file",
+      "needed_for": [
+        "demo",
+        "full"
+      ],
+      "purpose": "MS02 PatchCore Metal Nut (run 276230bc…)",
+      "redistribution": "not_established",
+      "rights_note": "trained on MVTec AD training images (ResNet-18 ImageNet backbone embedded in the state dict). Official MVTec AD page (read 2026-12-25): dataset released under CC BY-NC-SA 4.0, no commercial use. Redistribution of derived weights not verified: do not publish; private academic hand-over only after the owner has confirmed the terms with MVTec (see docs/refactoring/models-and-redistribution.md)."
+    },
+    {
+      "id": "ms02-model-screw",
+      "path": "models/screw.pt",
+      "sha256": "2319989ab2030bfed82f3775e8fc8f498f08ddf903ad173ec1e8e4b233a49c08",
+      "bytes": 13197894,
+      "kind": "file",
+      "needed_for": [
+        "demo",
+        "full"
+      ],
+      "purpose": "MS02 PatchCore Screw (diagnostic only, human review mandatory)",
+      "redistribution": "not_established",
+      "rights_note": "trained on MVTec AD training images (ResNet-18 ImageNet backbone embedded in the state dict). Official MVTec AD page (read 2026-12-25): dataset released under CC BY-NC-SA 4.0, no commercial use. Redistribution of derived weights not verified: do not publish; private academic hand-over only after the owner has confirmed the terms with MVTec (see docs/refactoring/models-and-redistribution.md)."
+    },
+    {
+      "id": "ms02-frozen-manifest",
+      "path": "models/frozen-l08.json",
+      "sha256": "61544055326a6d967bd94a12826062593adfe68102566a4b49e8651acde9d619",
+      "bytes": 24389,
+      "kind": "file",
+      "needed_for": [
+        "demo",
+        "full"
+      ],
+      "purpose": "Frozen L08 manifest pinned in MS02 (prepare_models.FROZEN_SHA256)",
+      "redistribution": "not_established",
+      "rights_note": "trained on MVTec AD training images (ResNet-18 ImageNet backbone embedded in the state dict). Official MVTec AD page (read 2026-12-25): dataset released under CC BY-NC-SA 4.0, no commercial use. Redistribution of derived weights not verified: do not publish; private academic hand-over only after the owner has confirmed the terms with MVTec (see docs/refactoring/models-and-redistribution.md)."
+    },
+    {
+      "id": "ms01-excluded-hashes",
+      "path": "excluded-sha256.txt",
+      "sha256": "17a0edf3503b5b5fc13b8186cb8ef2c144fe0449be55a84b1528fb0ab3b13b35",
+      "bytes": 46540,
+      "kind": "file",
+      "needed_for": [
+        "demo",
+        "full"
+      ],
+      "purpose": "SHA-256 digests of evaluation images that MS01 refuses as operational input (digests only, no image)",
+      "redistribution": "yes",
+      "rights_note": "digests contain no image data; tracked in Git"
+    },
+    {
+      "id": "resnet18-backbone",
+      "path": "models/resnet18-f37072fd.pth",
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "bytes": 46830571,
+      "kind": "file",
+      "needed_for": [
+        "full"
+      ],
+      "purpose": "ResNet-18 ImageNet backbone used by the Data/ML Studio workbench (training is never started by the launcher)",
+      "redistribution": "public_download",
+      "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "rights_note": "torchvision ResNet-18 ImageNet weights from the public PyTorch URL, verified by SHA-256. No official licence statement found for the weights (code BSD-3; ImageNet carries a non-commercial research condition): fetched by each user, never stored in Git."
+    },
+    {
+      "id": "ms04-seed-tracking",
+      "path": "ms04/tracking.tgz",
+      "sha256": "0a873d6418ce6174d16959a429e4365a5f5a98ab284aa992c56dab7ba532a2a4",
+      "bytes": 118696,
+      "kind": "volume_archive",
+      "volume": "tracking",
+      "needed_for": [
+        "demo",
+        "full"
+      ],
+      "purpose": "MLflow tracking database (experiments, runs, Model Registry)",
+      "redistribution": "not_established",
+      "rights_note": "metadata of the runs above (MLflow database / governance registry with actor identifiers); not suitable for delivery before review"
+    },
+    {
+      "id": "ms04-seed-artifacts",
+      "path": "ms04/artifacts.tgz",
+      "sha256": "00a137cdbb757faf069211af24fdd744d36ce15d0fec35b920ae3cd50e2fd0c7",
+      "bytes": 380084120,
+      "kind": "volume_archive",
+      "volume": "artifacts",
+      "needed_for": [
+        "demo",
+        "full"
+      ],
+      "purpose": "MLflow artifact store (328 files: L07/L08 runs, qualification products)",
+      "redistribution": "not_established",
+      "rights_note": "contains weights derived from MVTec AD, 5 evaluation example PNGs per run (images of the MVTec test split) and anomaly maps; four isolation.json files hold the author's local paths. Not suitable for delivery as is."
+    },
+    {
+      "id": "ms04-seed-governance",
+      "path": "ms04/governance.tgz",
+      "sha256": "c56ba961427281c56b70329ffd5b4d5b543c76ef2074ea04f0aeba04bfcf3bb8",
+      "bytes": 14870,
+      "kind": "volume_archive",
+      "volume": "governance",
+      "needed_for": [
+        "demo",
+        "full"
+      ],
+      "purpose": "MS04 governance registry (approvals, deployments, rollback history)",
+      "redistribution": "not_established",
+      "rights_note": "metadata of the runs above (MLflow database / governance registry with actor identifiers); not suitable for delivery before review"
+    },
+    {
+      "id": "ollama-qwen3-vl-2b-instruct",
+      "path": null,
+      "sha256": null,
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "bytes": 1930568531,
+      "kind": "ollama_model",
+      "model": "qwen3-vl:2b-instruct",
+      "needed_for": [
+        "assistant"
+      ],
+      "purpose": "MS06 assistant (optional); pinned by digest",
+      "redistribution": "not_applicable",
+      "rights_note": "Apache-2.0 (Qwen3-VL, Ollama library page); fetched from the Ollama registry, never stored in Git"
+    }
+  ]
+}

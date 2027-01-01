@@ -1,0 +1,20 @@
+{
+  "dataset_id": "mvtec_ad-bottle",
+  "license": "CC BY-NC-SA 4.0",
+  "dvc": "3.67.1",
+  "versions": {
+    "bronze": "ad1eb658faaa60b6ccde6be02147b1312af6037d218a26c2b35e544610f2cd08",
+    "silver": "ad1eb658faaa60b6ccde6be02147b1312af6037d218a26c2b35e544610f2cd08",
+    "gold": "56f3f4cc43adcd66ebabb42bf738e0eec1ed04c6c68e1e98798d10c5ddfcba73"
+  },
+  "sha256": {
+    "source_inventory": "30815df4d823276a3f1e451fe9ea73462b163c7d934dbfbd4dd4599fb18213c7",
+    "bronze_silver_checksums": "2be7ea29c56961e4dadf72ddcd366a9bfd26686190d80c808e8e889d0202e936",
+    "gold_checksums": "60ca80c40f0b6aa9f6b84a0fac65a3c8b2b1fc31a9cd35e6aaa5e99659f19b85"
+  },
+  "pointers": {
+    "source": "55bf7b81c5d0436186845464c825673b.dir",
+    "bronze-silver": "d8b895830d69a05c76692b66ca7f0ec9.dir",
+    "gold": "893b1eb7587d66172ea7262e673daa99.dir"
+  }
+}

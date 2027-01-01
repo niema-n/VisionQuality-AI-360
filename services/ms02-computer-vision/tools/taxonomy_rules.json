@@ -1,0 +1,85 @@
+{
+ "classes": [
+  "Bolt",
+  "Nut",
+  "Screw",
+  "Washer"
+ ],
+ "note": "Rule 3 is versioned. v2 is the adopted operational rule for the academic exploration (owner's written approval, 2026-12-22); v1 is kept, superseded, for traceability and as the evidence of the conflict (docs/l15c-ai-assisted-review.md).",
+ "versions": {
+  "v1": {
+   "status": "superseded",
+   "since": "2026-12-22",
+   "rule_3": "Hexagon, square, flange, carriage, eye or U fastener made for a nut: **Bolt** if a nut is paired, the shank has a plain grip, or it is a carriage, eye or U type. A fully threaded hex-head part alone is by designation a Screw but weak: choose `fully_threaded_hex` as the cue and your best decision.",
+   "superseded": "2026-12-22",
+   "superseded_by": "v2"
+  },
+  "v2": {
+   "status": "adopted",
+   "rule_3": "A hexagon-head or square-head fastener made to be turned with a wrench is a **Bolt**, even when it is threaded over its whole length and seen without a nut. Carriage, eye and U fasteners are **Bolt**. Rules 1 and 2 still come first: a recess drive in the head (hexagon socket, Torx, Phillips, slot), a sharp or self-tapping point (hexagon-head tapping or wood screws), or a countersunk, pan, button or cheese head make it a **Screw**. Flange hexagon heads are Bolt; mark them `disputed` if unsure.",
+   "scope": "A visual convention for this project's detector, not a universal mechanical definition: standards classify fully threaded hexagon-head parts as screws (for example ISO 4017) and partly threaded ones as bolts (ISO 4014). The convention follows head type because the detector sees heads, not thread length, and because the main source of Bolt images uses that cut.",
+   "exceptions": [
+    "hexagon socket or other recess in the head: Screw (rule 1)",
+    "pointed or self-tapping tip: Screw (rule 2)",
+    "countersunk, pan, button, cheese head: Screw (rule 1)",
+    "head not visible: unclear"
+   ],
+   "adopted": "2026-12-22",
+   "adopted_by": "project owner, written instruction of 2026-12-22 ('Je valide l'adoption de la taxonomie operationnelle v2'), for the academic exploration only",
+   "proposed": "2026-12-22"
+  }
+ },
+ "adopted": "v2",
+ "light_protocol": {
+  "status": "adopted",
+  "adopted": "2026-12-22",
+  "scope": "academic exploration only, never the final qualification",
+  "adopted_by": "project owner, written instruction of 2026-12-22",
+  "boxes_per_class": 30,
+  "max_disagree_per_class": 3,
+  "systematic_share": 0.8,
+  "min_seconds_per_image_warning": 2,
+  "human_tools": [
+   "review_ui",
+   "cvat-export"
+  ],
+  "ai_names_refused_as_human": [
+   "ai",
+   "claude",
+   "assistant",
+   "gpt",
+   "llm",
+   "model",
+   "bot"
+  ]
+ },
+ "assisted_protocol": {
+  "status": "adopted",
+  "proposed": "2026-12-23",
+  "scope": "academic exploration only, never the final qualification",
+  "description": "AI-assisted review: AI proposals pre-fill the decisions, only the uncertain, low-confidence or disagreeing boxes plus a random audit of AI-accepted boxes go to a human. NOT independent of the AI and not a human review of every image.",
+  "max_disagree_per_class": 3,
+  "audit_per_class": 5,
+  "max_audit_disagree": 1,
+  "audit_seed": 42,
+  "external_assistance": {
+   "images": [
+    "SC-001.jpg",
+    "SC-002.jpg"
+   ],
+   "by": "ChatGPT",
+   "source": "stated by the project owner on 2026-12-23; excluded from the audit sample"
+  },
+  "adopted": "2026-12-23",
+  "adopted_by": "project owner, written approval of 2026-12-23 ('J'approuve le protocole de revue assistee par IA exclusivement pour l'entrainement exploratoire academique')"
+ },
+ "ai_delegated_exploratory": {
+  "status": "accepted",
+  "scope": "academic, local, non-commercial exploration only; never the final scientific qualification, a model promotion or a distribution",
+  "description": "AI-delegated arbitration: at the owner's request an AI assistant decided the 11 queue images instead of a person. NOT independent of the AI proposals, NOT a human validation; it never replaces the human review required for a final qualification.",
+  "verdict": "AI_DELEGATED_EXPLORATORY_ACCEPTED",
+  "accepted": "2026-12-26",
+  "accepted_by": "project owner, written acceptance of 2026-12-26 (\"J'accepte explicitement l'arbitrage IA des 11 images realise a ma demande, avec ses limites scientifiques\")",
+  "final_qualification_eligible": false
+ }
+}

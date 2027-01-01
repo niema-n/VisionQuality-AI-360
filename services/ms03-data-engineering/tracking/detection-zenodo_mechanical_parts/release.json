@@ -1,0 +1,19 @@
+{
+  "dataset_id": "detection-zenodo_mechanical_parts",
+  "license": "CC BY-NC-SA 4.0 (stated in every _annotations.coco.json; the record text says CC BY 4.0, the stricter applies); images scraped from internet shops and platforms",
+  "dvc": "3.67.1",
+  "archive_name": "Mechanical Parts_coco_json.rar",
+  "archive_bytes": 92749519,
+  "sha256": {
+    "archive": "60c79280287826d90587b81bda50f694a50878a51aa4466246b45edd9ecf5482"
+  },
+  "pointers": {
+    "source": "b2964da3c2e8171b63849f6d15c6e733"
+  },
+  "decision": {
+    "status": "NO_GO",
+    "scope": "rights chain unclear and non-commercial share-alike, bolt class contradicts the taxonomy, missing nut boxes. Kept only for a human review in CVAT",
+    "date": "2026-12-22"
+  },
+  "note": "raw archive snapshot as downloaded on 2026-12-22; the harmonised data is derived and reproducible with harmonize_source.py"
+}

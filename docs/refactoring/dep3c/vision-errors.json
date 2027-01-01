@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"code":"models_not_ready","service":"ms02"},"value":[1798676691.006,"24"]},{"metric":{"code":"registry_unavailable","service":"ms02"},"value":[1798676691.006,"1"]}]}}

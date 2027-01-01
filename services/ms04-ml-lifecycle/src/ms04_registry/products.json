@@ -1,0 +1,5 @@
+[
+  {"code":"bottle","name":"Bottle","mode":"experimental","origin":"mvtec_ad"},
+  {"code":"metal_nut","name":"Metal Nut","mode":"experimental","origin":"mvtec_ad"},
+  {"code":"screw","name":"Screw","mode":"diagnostic","origin":"mvtec_ad"}
+]

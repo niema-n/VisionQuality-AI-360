@@ -1,0 +1,13 @@
+# L15C.2D: opt-in exploratory detector in MS02 (OpenVINO FP32, not promoted). Absent when L15C_DETECTOR=off (rollback).
+services:
+  api:
+    environment:
+      MS02_DETECTOR_DIR: /detector
+      MS02_DETECTOR_SHA256: ${MS02_DETECTOR_SHA256:?set by l15c_stack.py from the detector manifest}
+    volumes:
+      - type: bind
+        source: ${MS02_DETECTOR_HOST_DIR:?set by l15c_stack.py}
+        target: /detector
+        read_only: true
+        bind:
+          create_host_path: false

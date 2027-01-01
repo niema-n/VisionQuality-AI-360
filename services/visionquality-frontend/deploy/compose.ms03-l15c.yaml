@@ -1,0 +1,36 @@
+services:
+  api:
+    environment:
+      MS03_JWT_ISSUER: ${L15C_ISSUER:-http://127.0.0.1:9234}
+    # L16.5B: the tracked catalogue (config/catalog.json) is the single source, so the synthetic CC0 qualification dataset
+    # is listed without rebuilding the image; the read API keeps /data read-only.
+    volumes:
+      - ${MS03_CONFIG_HOST_DIR:?set MS03_CONFIG_HOST_DIR}:/app/config:ro
+    ports: !override
+      - "127.0.0.1:${MS03_PERSISTENCE_PORT:-8133}:8000"
+    networks: !override
+      database: {}
+      auth: {aliases: [ms03-catalogue]}
+      http: {}
+      storage: {}
+      l15c-services: {aliases: [ms03-catalogue]}
+  # DEP.3A.2: the optional HTTPS publisher (profile "publication") must trust the stack's token issuer and read the same tracked catalogue.
+  publisher:
+    image: ${L15C_PUBLISHER_IMAGE:-visionquality360-data-engineering:net11}  # profile services are not retagged by l15c_stack
+    environment:
+      MS03_JWT_ISSUER: ${L15C_ISSUER:-http://127.0.0.1:9234}
+    volumes:
+      - ${MS03_CONFIG_HOST_DIR:?set MS03_CONFIG_HOST_DIR}:/app/config:ro
+networks:
+  database:
+    ipam: {config: [{subnet: "${L15C_SUBNET_BASE:-10.239.42}.128/28"}]}
+  storage:
+    ipam: {config: [{subnet: "${L15C_SUBNET_BASE:-10.239.42}.144/28"}]}
+  http:
+    ipam: {config: [{subnet: "${L15C_SUBNET_BASE:-10.239.42}.160/28"}]}
+  auth:
+    external: true
+    name: ${VQ360_AUTH_NETWORK:-vq360-l15b-verify-auth}
+  l15c-services:
+    external: true
+    name: vq360-l15c-services

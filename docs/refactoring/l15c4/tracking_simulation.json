@@ -1,0 +1,202 @@
+{
+ "simulation": true,
+ "physical_validation": false,
+ "detector_sha256": "84726bc94bb609420231ad1e3790dd7e394485bf7d3e222d5e444c2a4f1ff9ce",
+ "results": [
+  {
+   "scenario": "A_static_two_tiles",
+   "frames": 40,
+   "ground_truth_instances": 2,
+   "ground_truth_instances_tracked": 2,
+   "unique_tracks_confirmed": 2,
+   "count_error": 0,
+   "extra_tracks_never_matched_to_truth": 0,
+   "id_switches": 0,
+   "fragmentations": 0,
+   "tracks_per_instance": {
+    "bolt#0": 1,
+    "nut#0": 1
+   },
+   "counts_by_class": {
+    "Nut": 1,
+    "Bolt": 1
+   },
+   "exits": 0,
+   "line_crossings": null,
+   "latency_ms": {
+    "p50": 87.9,
+    "p95": 219.5,
+    "detect_p50": 75.2
+   },
+   "server_fps_last": 5.9,
+   "route_reasons": [
+    "crop_too_small"
+   ],
+   "conformity_ever_claimed": false,
+   "chain_head": "9a4fe17e27da4a51",
+   "dropped": 0
+  },
+  {
+   "scenario": "B_belt_four_tiles",
+   "frames": 230,
+   "ground_truth_instances": 9,
+   "ground_truth_instances_tracked": 9,
+   "unique_tracks_confirmed": 9,
+   "count_error": 0,
+   "extra_tracks_never_matched_to_truth": 0,
+   "id_switches": 0,
+   "fragmentations": 0,
+   "tracks_per_instance": {
+    "p0#0": 1,
+    "p2#5": 1,
+    "p2#3": 1,
+    "p2#1": 1,
+    "p2#6": 1,
+    "p2#0": 1,
+    "p2#2": 1,
+    "p2#4": 1,
+    "p3#0": 1
+   },
+   "counts_by_class": {
+    "Bolt": 1,
+    "Screw": 7,
+    "Washer": 1
+   },
+   "exits": 8,
+   "line_crossings": {
+    "positive": 8,
+    "negative": 0
+   },
+   "latency_ms": {
+    "p50": 80.2,
+    "p95": 145.9,
+    "detect_p50": 67.2
+   },
+   "server_fps_last": 9.05,
+   "route_reasons": [
+    "crop_too_small",
+    "low_detection_confidence",
+    "no_anomaly_model",
+    "part_identity_unconfirmed"
+   ],
+   "conformity_ever_claimed": false,
+   "chain_head": "4eb6323180f385da",
+   "dropped": 0
+  },
+  {
+   "scenario": "C_short_occlusion_12_frames",
+   "frames": 120,
+   "ground_truth_instances": 9,
+   "ground_truth_instances_tracked": 8,
+   "unique_tracks_confirmed": 10,
+   "count_error": 1,
+   "extra_tracks_never_matched_to_truth": 2,
+   "id_switches": 0,
+   "fragmentations": 0,
+   "tracks_per_instance": {
+    "screw#0": 1,
+    "screw#1": 1,
+    "screw#2": 1,
+    "screw#4": 1,
+    "screw#5": 1,
+    "screw#8": 1,
+    "screw#3": 1,
+    "screw#6": 1
+   },
+   "counts_by_class": {
+    "Screw": 10
+   },
+   "exits": 5,
+   "line_crossings": null,
+   "latency_ms": {
+    "p50": 115.7,
+    "p95": 185.6,
+    "detect_p50": 97.2
+   },
+   "server_fps_last": 6.11,
+   "route_reasons": [
+    "crop_too_small",
+    "low_detection_confidence",
+    "part_identity_unconfirmed"
+   ],
+   "conformity_ever_claimed": false,
+   "chain_head": "3cd8f42189b988b7",
+   "dropped": 0
+  },
+  {
+   "scenario": "D_long_occlusion_40_frames",
+   "frames": 260,
+   "ground_truth_instances": 9,
+   "ground_truth_instances_tracked": 9,
+   "unique_tracks_confirmed": 19,
+   "count_error": 10,
+   "extra_tracks_never_matched_to_truth": 3,
+   "id_switches": 7,
+   "fragmentations": 5,
+   "tracks_per_instance": {
+    "screw#0": 1,
+    "screw#1": 2,
+    "screw#2": 2,
+    "screw#4": 2,
+    "screw#5": 2,
+    "screw#6": 2,
+    "screw#8": 2,
+    "screw#7": 1,
+    "screw#3": 2
+   },
+   "counts_by_class": {
+    "Screw": 19
+   },
+   "exits": 12,
+   "line_crossings": null,
+   "latency_ms": {
+    "p50": 90.9,
+    "p95": 162.7,
+    "detect_p50": 76.9
+   },
+   "server_fps_last": 5.76,
+   "route_reasons": [
+    "crop_too_small",
+    "low_detection_confidence",
+    "part_identity_unconfirmed"
+   ],
+   "conformity_ever_claimed": false,
+   "chain_head": "8e045d033ee114e4",
+   "dropped": 0
+  },
+  {
+   "scenario": "E_opposite_directions_overlap",
+   "frames": 130,
+   "ground_truth_instances": 2,
+   "ground_truth_instances_tracked": 2,
+   "unique_tracks_confirmed": 2,
+   "count_error": 0,
+   "extra_tracks_never_matched_to_truth": 0,
+   "id_switches": 0,
+   "fragmentations": 0,
+   "tracks_per_instance": {
+    "bolt#0": 1,
+    "nut#0": 1
+   },
+   "counts_by_class": {
+    "Bolt": 1,
+    "Nut": 1
+   },
+   "exits": 1,
+   "line_crossings": null,
+   "latency_ms": {
+    "p50": 96.9,
+    "p95": 249.1,
+    "detect_p50": 86.2
+   },
+   "server_fps_last": 5.76,
+   "route_reasons": [
+    "crop_too_small",
+    "low_detection_confidence"
+   ],
+   "conformity_ever_claimed": false,
+   "chain_head": "1dca1cd96c723ff9",
+   "dropped": 0
+  }
+ ]
+}

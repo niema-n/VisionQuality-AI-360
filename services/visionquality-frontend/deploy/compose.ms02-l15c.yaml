@@ -1,0 +1,22 @@
+services:
+  api:
+    image: ${MS02_RUNTIME_IMAGE:-vq360-ms02-computer-vision:l09}
+    environment:
+      MS02_ISSUER: ${L15C_ISSUER:-http://127.0.0.1:9234}
+      # live-inspection WebSocket origins: the isolated gateway ports, not the QA gateway's 8443
+      MS02_LIVE_ORIGINS: '["https://127.0.0.1:9543","https://localhost:9543","https://127.0.0.1:8453","https://localhost:8453"]'
+    networks: !override
+      http: {}
+      auth: {aliases: [ms02-vision]}
+      l15c-services: {aliases: [ms02-vision]}
+    ports: !override
+      - "127.0.0.1:${MS02_HOST_PORT:-8129}:8000"
+networks:
+  auth:
+    external: true
+    name: ${VQ360_AUTH_NETWORK:-vq360-l15b-verify-auth}
+  http:
+    ipam: {config: [{subnet: "${L15C_SUBNET_BASE:-10.239.42}.112/28"}]}
+  l15c-services:
+    external: true
+    name: vq360-l15c-services

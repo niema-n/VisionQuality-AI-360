@@ -1,0 +1,19 @@
+Initialized DVC repository.
+
+What's next?
+------------
+- Check out the documentation: <https://dvc.org/doc>
+- Get help and share ideas: <https://dvc.org/chat>
+- Star us on GitHub: <https://github.com/treeverse/dvc>
+Setting 'local' as a default remote.
+88 files pushed
+A       datasets/
+A       gold/
+A       silver/
+88 files fetched and 87 files added
+files=87 remote_objects=88
+before=9d21830e2350f3bf7f4f7877de82cded3b8b52567aeb055021d826597952983b
+after=9d21830e2350f3bf7f4f7877de82cded3b8b52567aeb055021d826597952983b
+RESULT identical
+3.67.1
+

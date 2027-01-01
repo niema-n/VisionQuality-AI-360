@@ -1,0 +1,90 @@
+{
+ "seconds": 73.2,
+ "checks": [
+  {
+   "check": "accounts provisioned",
+   "ok": true,
+   "detail": "values not printed"
+  },
+  {
+   "check": "JWT login (admin, operator) through ms07-auth",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RBAC on MS07: no token 401, operator 403, admin 200",
+   "ok": true,
+   "detail": "(401, 403, 200)"
+  },
+  {
+   "check": "MS07 authority over TLS: verified with the CA, refused without it",
+   "ok": true,
+   "detail": "with CA=200, default trust store=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce"
+  },
+  {
+   "check": "MS02 ready via Service DNS",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "MS03 ready via Service DNS",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "MS04 ready via Service DNS",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "MS05 ready via Service DNS",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "MS06 ready via Service DNS",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "MS03 catalogue: no token 401, admin 200",
+   "ok": true,
+   "detail": "(401, 200); datasets listed: 0"
+  },
+  {
+   "check": "MS02 bottle: authenticated inference",
+   "ok": true,
+   "detail": "status 200, decision experimental_no_anomaly, qualification experimental_candidate, 1416.4 ms"
+  },
+  {
+   "check": "MS02 metal_nut: authenticated inference",
+   "ok": true,
+   "detail": "status 200, decision experimental_no_anomaly, qualification experimental_candidate, 1378.4 ms"
+  },
+  {
+   "check": "MS02 screw: authenticated inference",
+   "ok": true,
+   "detail": "status 200, decision human_review_required, qualification predictive_no_go, 2520.6 ms"
+  },
+  {
+   "check": "Screw restriction preserved (human_review_required, predictive_no_go)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "MS02 model catalogue via MS04 registry",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "check": "API key: create 201, exchange 200, prediction 200, revoke 204, exchange after revocation 401, bad key 401",
+   "ok": true,
+   "detail": "(201, 200, 200, 204, 401, 401)"
+  },
+  {
+   "check": "MS05: anonymous refused, admin token accepted",
+   "ok": true,
+   "detail": "401/200"
+  }
+ ]
+}

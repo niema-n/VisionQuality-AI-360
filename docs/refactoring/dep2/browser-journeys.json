@@ -1,0 +1,30 @@
+{
+ "operator": {
+  "login_s": 8.9,
+  "screens": [
+   "Vue d’ensemble",
+   "Inspection image",
+   "Inspection en direct",
+   "Historique & révisions",
+   "Assistant IA",
+   "Administration"
+  ],
+  "console_errors": []
+ },
+ "admin": {
+  "login_s": 12.8,
+  "screens": [
+   "Vue d’ensemble",
+   "Catalogue produits",
+   "Inspection image",
+   "Inspection en direct",
+   "Historique & révisions",
+   "Quality Intelligence",
+   "Data Studio",
+   "ML Studio",
+   "Assistant IA",
+   "Administration"
+  ],
+  "console_errors": []
+ }
+}

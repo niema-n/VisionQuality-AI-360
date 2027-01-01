@@ -1,0 +1,11 @@
+{
+  "01-connexion": true,
+  "02-dashboard": true,
+  "06-image-unknown": true,
+  "07-image-heatmap-masque": true,
+  "inspection": "de3ca71c-1d70-4bf0-a699-550929eb19f5",
+  "08-historique-active-learning": true,
+  "10-websocket-video": true,
+  "13-dashboard-mobile": true,
+  "exit": 0
+}

@@ -1,0 +1,22 @@
+# Technical alerts only. The single receiver is a local sink (no mail, no chat, no cloud): nothing leaves the machine.
+global: {resolve_timeout: 5m}
+route:
+  receiver: sink-warning
+  group_by: [alertname, service]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 4h
+  routes:
+    - matchers: [severity="critical"]
+      receiver: sink-critical
+      repeat_interval: 1h
+receivers:
+  - name: sink-critical
+    webhook_configs: [{url: "http://alert-sink:9099/critical", send_resolved: true}]
+  - name: sink-warning
+    webhook_configs: [{url: "http://alert-sink:9099/warning", send_resolved: true}]
+inhibit_rules:
+  # A service that does not answer makes its other alerts redundant.
+  - source_matchers: [alertname="VQTargetDown"]
+    target_matchers: [severity=~"warning|critical"]
+    equal: [service]

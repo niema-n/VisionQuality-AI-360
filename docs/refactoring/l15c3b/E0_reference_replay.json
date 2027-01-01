@@ -1,0 +1,150 @@
+{
+ "dev": {
+  "auroc": 0.8641686182669789,
+  "policies": {
+   "val_q95": {
+    "threshold": 2.042280912399292,
+    "tp": 34,
+    "fn": 27,
+    "fp": 0,
+    "tn": 21,
+    "recall": 0.5573770491803278,
+    "recall_wilson95": [
+     0.433,
+     0.675
+    ],
+    "fpr": 0.0,
+    "fpr_wilson95": [
+     0.0,
+     0.155
+    ]
+   }
+  },
+  "by_defect_type": {
+   "manipulated_front": {
+    "n": 12,
+    "recall": 0.5,
+    "auroc_vs_good": 0.861,
+    "median_score": 2.0587
+   },
+   "scratch_head": {
+    "n": 12,
+    "recall": 0.667,
+    "auroc_vs_good": 0.933,
+    "median_score": 2.129
+   },
+   "scratch_neck": {
+    "n": 13,
+    "recall": 0.769,
+    "auroc_vs_good": 0.879,
+    "median_score": 2.283
+   },
+   "thread_side": {
+    "n": 12,
+    "recall": 0.25,
+    "auroc_vs_good": 0.726,
+    "median_score": 1.9759
+   },
+   "thread_top": {
+    "n": 12,
+    "recall": 0.583,
+    "auroc_vs_good": 0.921,
+    "median_score": 2.2114
+   }
+  },
+  "by_area_tertile": {
+   "small": {
+    "n": 21,
+    "recall": 0.381,
+    "auroc_vs_good": 0.803,
+    "median_area_ratio": 0.00195217
+   },
+   "medium": {
+    "n": 20,
+    "recall": 0.55,
+    "auroc_vs_good": 0.883,
+    "median_area_ratio": 0.003184795
+   },
+   "large": {
+    "n": 20,
+    "recall": 0.75,
+    "auroc_vs_good": 0.91,
+    "median_area_ratio": 0.00554514
+   }
+  }
+ },
+ "confirm_metrics_not_used_for_selection": {
+  "auroc": 0.9275862068965517,
+  "policies": {
+   "val_q95": {
+    "threshold": 2.042280912399292,
+    "tp": 32,
+    "fn": 26,
+    "fp": 0,
+    "tn": 20,
+    "recall": 0.5517241379310345,
+    "recall_wilson95": [
+     0.425,
+     0.673
+    ],
+    "fpr": 0.0,
+    "fpr_wilson95": [
+     0.0,
+     0.161
+    ]
+   }
+  },
+  "by_defect_type": {
+   "manipulated_front": {
+    "n": 12,
+    "recall": 0.25,
+    "auroc_vs_good": 0.858,
+    "median_score": 1.9576
+   },
+   "scratch_head": {
+    "n": 12,
+    "recall": 0.583,
+    "auroc_vs_good": 0.954,
+    "median_score": 2.0553
+   },
+   "scratch_neck": {
+    "n": 12,
+    "recall": 0.833,
+    "auroc_vs_good": 1.0,
+    "median_score": 2.3012
+   },
+   "thread_side": {
+    "n": 11,
+    "recall": 0.364,
+    "auroc_vs_good": 0.823,
+    "median_score": 1.9535
+   },
+   "thread_top": {
+    "n": 11,
+    "recall": 0.727,
+    "auroc_vs_good": 1.0,
+    "median_score": 2.1509
+   }
+  },
+  "by_area_tertile": {
+   "small": {
+    "n": 20,
+    "recall": 0.3,
+    "auroc_vs_good": 0.958,
+    "median_area_ratio": 0.0016746550000000002
+   },
+   "medium": {
+    "n": 19,
+    "recall": 0.579,
+    "auroc_vs_good": 0.871,
+    "median_area_ratio": 0.0028429
+   },
+   "large": {
+    "n": 19,
+    "recall": 0.789,
+    "auroc_vs_good": 0.953,
+    "median_area_ratio": 0.00435543
+   }
+  }
+ }
+}

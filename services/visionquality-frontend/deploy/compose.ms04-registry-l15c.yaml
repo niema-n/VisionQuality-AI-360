@@ -1,0 +1,27 @@
+services:
+  api:
+    environment:
+      MS04_ISSUER: ${L15C_ISSUER:-http://127.0.0.1:9234}
+    ports: !override
+      - "127.0.0.1:${MS04_HOST_PORT:-8134}:8000"
+    networks: !override
+      auth: {aliases: [ms04-registry]}
+      tracking: {}
+      http: {}
+      l15c-services: {aliases: [ms04-registry]}
+networks:
+  auth:
+    external: true
+    name: ${VQ360_AUTH_NETWORK:-vq360-l15b-verify-auth}
+  tracking:
+    external: true
+    name: ${MS04_TRACKING_NETWORK:-vq360-l15c-ms04-tracking}
+  http:
+    ipam: {config: [{subnet: "${L15C_SUBNET_BASE:-10.239.42}.192/28"}]}
+  l15c-services:
+    external: true
+    name: vq360-l15c-services
+volumes:
+  governance:
+    external: true
+    name: vq360-l15c-bundle-ms04_governance

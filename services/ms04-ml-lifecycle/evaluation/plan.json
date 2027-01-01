@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "seed": 42,
+  "replicates": 2000,
+  "pixel_bins": 65536,
+  "aupro_limit": 0.30,
+  "warmup": 5,
+  "products": {
+    "bottle": {"official": 83, "primary": 81, "normal": 20, "anomalous": 63},
+    "metal_nut": {"official": 115, "primary": 115, "normal": 22, "anomalous": 93},
+    "screw": {"official": 160, "primary": 160, "normal": 41, "anomalous": 119}
+  },
+  "targets": {"auroc": 0.90, "recall": 0.90, "fpr": 0.10, "p95_ms": 2000}
+}

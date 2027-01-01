@@ -1,0 +1,9 @@
+idle:
+vq360-l15c-ms02-api-1 cpu=0.34% mem=640MiB / 4GiB
+vq360-l15b-verify-ms07-api-1 cpu=0.29% mem=74.84MiB / 512MiB
+1 stream:
+vq360-l15c-ms02-api-1 cpu=181.91% mem=649.2MiB / 4GiB
+vq360-l15b-verify-ms07-api-1 cpu=66.43% mem=85.29MiB / 512MiB
+3 streams:
+vq360-l15c-ms02-api-1 cpu=348.47% mem=677.5MiB / 4GiB
+vq360-l15b-verify-ms07-api-1 cpu=3.92% mem=73.19MiB / 512MiB

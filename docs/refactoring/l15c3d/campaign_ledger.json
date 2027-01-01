@@ -1,0 +1,139 @@
+{
+ "plan_sha256": "d5dce927c699fb91a0ee80e3743ffa04a6507f8edd1b65afb4a3cefe1b95a022",
+ "created": "2026-12-27T18:36:04+00:00",
+ "budget_s": 3600,
+ "spent_s": 527.0645312999259,
+ "fit": {
+  "C1": {
+   "status": "ok",
+   "seconds": 216.1,
+   "finished": "2026-12-27T18:40:40+00:00",
+   "gates": {
+    "split_half": true,
+    "latency_p95": true,
+    "peak_rss": true,
+    "fit_seconds": true,
+    "passed": true
+   },
+   "model_sha256": "e5577d288c44654dd4317c3ca7659722dc8cf52459fffb9a8348459d471fb5d2",
+   "test_images_read": 0,
+   "mlflow_run_id": "f142447f0263413f90f92f1e712127ea"
+  },
+  "C2": {
+   "status": "ok",
+   "seconds": 102.3,
+   "finished": "2026-12-27T18:43:27+00:00",
+   "gates": {
+    "split_half": true,
+    "latency_p95": true,
+    "peak_rss": true,
+    "fit_seconds": true,
+    "passed": true
+   },
+   "model_sha256": "65b0df74f6048db5620386d665f1437be2f5f14a1e34e5df0b29f07a9858bcc0",
+   "test_images_read": 0,
+   "mlflow_run_id": "bdeace607b7b44359ba7d42ebe0d8929"
+  },
+  "C3": {
+   "status": "ok",
+   "seconds": 38.7,
+   "finished": "2026-12-27T18:45:06+00:00",
+   "gates": {
+    "split_half": true,
+    "latency_p95": true,
+    "peak_rss": true,
+    "fit_seconds": true,
+    "passed": true
+   },
+   "model_sha256": "9d7aaa4c1535dbfa3b12165b47ed8c87910763e54c0e48d5fa8f8bd3464491ae",
+   "test_images_read": 0,
+   "mlflow_run_id": "6a02145f2cab4bd9aafb6dad824ac76b"
+  }
+ },
+ "test": {
+  "C1": {
+   "status": "ok",
+   "seconds": 68.3,
+   "auroc": 0.8281112091791704,
+   "second_look": false,
+   "mlflow_run_id": "5b67dece1a92476a842ace22f37c18c5"
+  },
+  "C2": {
+   "status": "ok",
+   "seconds": 69.2,
+   "auroc": 0.594991173874669,
+   "second_look": false,
+   "mlflow_run_id": "6a33b738c6cd482c83f08de190bee1a9"
+  },
+  "C3": {
+   "status": "ok",
+   "seconds": 32.4,
+   "auroc": 0.659973521624007,
+   "second_look": false,
+   "mlflow_run_id": "5dcc504d597f43e9bf46f88f5d1a7cbf"
+  }
+ },
+ "events": [
+  {
+   "at": "2026-12-27T18:36:04+00:00",
+   "event": "ram_floor",
+   "min_free_ram_gib": 5.0,
+   "default": 8.0,
+   "note": "owner-approved exception for L15C.3D"
+  },
+  {
+   "at": "2026-12-27T18:37:04+00:00",
+   "event": "l15c3d-c1-fit start",
+   "free_ram_gib": 7.36
+  },
+  {
+   "at": "2026-12-27T18:40:45+00:00",
+   "event": "C1 fit ok"
+  },
+  {
+   "at": "2026-12-27T18:41:45+00:00",
+   "event": "l15c3d-c2-fit start",
+   "free_ram_gib": 7.05
+  },
+  {
+   "at": "2026-12-27T18:43:28+00:00",
+   "event": "C2 fit ok"
+  },
+  {
+   "at": "2026-12-27T18:44:28+00:00",
+   "event": "l15c3d-c3-fit start",
+   "free_ram_gib": 6.3
+  },
+  {
+   "at": "2026-12-27T18:45:07+00:00",
+   "event": "C3 fit ok"
+  },
+  {
+   "at": "2026-12-27T18:45:07+00:00",
+   "event": "lock written",
+   "retained": "C1"
+  },
+  {
+   "at": "2026-12-27T18:46:07+00:00",
+   "event": "l15c3d-c1-test start",
+   "free_ram_gib": 6.55
+  },
+  {
+   "at": "2026-12-27T18:48:16+00:00",
+   "event": "l15c3d-c2-test start",
+   "free_ram_gib": 6.54
+  },
+  {
+   "at": "2026-12-27T18:50:25+00:00",
+   "event": "l15c3d-c3-test start",
+   "free_ram_gib": 6.56
+  }
+ ],
+ "ram_floor_exception": {
+  "min_free_ram_gib": 5.0,
+  "default": 8.0,
+  "scope": "L15C.3D C1-C3 campaign only",
+  "hold_seconds": 60,
+  "monitor_interval_s": 2
+ }
+}

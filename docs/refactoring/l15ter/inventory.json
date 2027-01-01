@@ -1,0 +1,341 @@
+{
+ "sources": {
+  "ms01": {
+   "inspections": {
+    "total": 222,
+    "by_source_product": [
+     {
+      "source": "operational",
+      "product": "bottle",
+      "n": 73,
+      "first": "2026-12-25T14:45:48.287183+00:00",
+      "last": "2026-12-26T13:08:47.217045+00:00"
+     },
+     {
+      "source": "operational",
+      "product": "metal_nut",
+      "n": 74,
+      "first": "2026-12-25T14:45:52.548522+00:00",
+      "last": "2026-12-26T13:08:48.284966+00:00"
+     },
+     {
+      "source": "operational",
+      "product": "screw",
+      "n": 75,
+      "first": "2026-12-21T17:40:10.372745+00:00",
+      "last": "2026-12-26T13:08:49.781245+00:00"
+     }
+    ],
+    "distinct_days": 3,
+    "per_day": [
+     {
+      "d": "2026-12-21",
+      "n": 1
+     },
+     {
+      "d": "2026-12-25",
+      "n": 4
+     },
+     {
+      "d": "2026-12-26",
+      "n": 217
+     }
+    ],
+    "largest_day_share": 0.9774774774774775,
+    "decisions": [
+     {
+      "decision": "experimental_anomaly",
+      "qualification": "experimental_candidate",
+      "n": 12
+     },
+     {
+      "decision": "experimental_no_anomaly",
+      "qualification": "experimental_candidate",
+      "n": 135
+     },
+     {
+      "decision": "human_review_required",
+      "qualification": "predictive_no_go",
+      "n": 75
+     }
+    ],
+    "nature": "real images from public lab datasets (MVTec AD) played through the portal and QA scripts: NOT a production line"
+   },
+   "human_labels": {
+    "reviews": 1,
+    "verdicts": [
+     {
+      "verdict": null,
+      "n": 221
+     },
+     {
+      "verdict": "normal",
+      "n": 1
+     }
+    ]
+   },
+   "video_sessions": [
+    {
+     "origin": "physical_unverified",
+     "source_declared": "video_file",
+     "sessions": 2,
+     "frames": 26,
+     "tracks": 2,
+     "first": "2026-12-27T20:44:24+00:00",
+     "last": "2026-12-27T20:48:44+00:00"
+    },
+    {
+     "origin": "physical_unverified",
+     "source_declared": "webcam",
+     "sessions": 6,
+     "frames": 15,
+     "tracks": 1,
+     "first": "2026-12-27T20:41:56+00:00",
+     "last": "2026-12-27T20:42:06+00:00"
+    },
+    {
+     "origin": "simulation",
+     "source_declared": "simulation",
+     "sessions": 13,
+     "frames": 430,
+     "tracks": 39,
+     "first": "2026-12-27T20:41:53+00:00",
+     "last": "2026-12-27T20:49:19+00:00"
+    }
+   ],
+   "video_events": [
+    {
+     "origin": "physical_unverified",
+     "type": "abstention",
+     "n": 3
+    },
+    {
+     "origin": "physical_unverified",
+     "type": "enter",
+     "n": 3
+    },
+    {
+     "origin": "simulation",
+     "type": "abstention",
+     "n": 39
+    },
+    {
+     "origin": "simulation",
+     "type": "enter",
+     "n": 39
+    },
+    {
+     "origin": "simulation",
+     "type": "exit",
+     "n": 2
+    },
+    {
+     "origin": "simulation",
+     "type": "line_crossing",
+     "n": 1
+    }
+   ],
+   "video_nature": "every video session of the platform comes from the simulation pack or QA scripts; sessions declared webcam/video_file are `physical_unverified` labels, not physical captures",
+   "images": 38
+  },
+  "ms03": {
+   "datasets": [
+    {
+     "dataset_id": "mvtec_ad-bottle",
+     "product_category": "bottle",
+     "license": "CC BY-NC-SA 4.0"
+    },
+    {
+     "dataset_id": "mvtec_ad-metal_nut",
+     "product_category": "metal_nut",
+     "license": "CC BY-NC-SA 4.0"
+    },
+    {
+     "dataset_id": "mvtec_ad-screw",
+     "product_category": "screw",
+     "license": "CC BY-NC-SA 4.0"
+    }
+   ],
+   "published_catalogue_versions": 0,
+   "usability": "image datasets (MVTec AD train/validation/test, Gold manifests): the substrate of the anomaly models, not a production-time series; the published catalogue is empty"
+  },
+  "ms04": {
+   "experiments": [
+    {
+     "name": "Default",
+     "runs": 0
+    },
+    {
+     "name": "vq360-custom-experimental",
+     "runs": 14
+    },
+    {
+     "name": "vq360-l07",
+     "runs": 9
+    },
+    {
+     "name": "vq360-l07-smoke",
+     "runs": 10
+    },
+    {
+     "name": "vq360-l08-scientific-evaluation",
+     "runs": 9
+    }
+   ],
+   "registered_models": 13,
+   "model_versions": 16,
+   "metrics_rows": 955,
+   "usability": "training/benchmark metadata of the anomaly models (one row per experiment run): not a time series of production quality"
+  },
+  "ms05": {
+   "records_mirror_of_ms01": 222,
+   "reports": [
+    {
+     "kind": "kpi",
+     "status": "ok",
+     "n": 973
+    },
+    {
+     "kind": "performance",
+     "status": "insufficient_data",
+     "n": 973
+    }
+   ],
+   "alerts": [
+    {
+     "kind": "review_backlog",
+     "status": "open",
+     "n": 3
+    },
+    {
+     "kind": "source_unavailable",
+     "status": "resolved",
+     "n": 4
+    }
+   ],
+   "runs": [
+    {
+     "status": "failed",
+     "n": 3,
+     "first": "2026-12-23T10:27:39.407957+00:00",
+     "last": "2026-12-26T23:49:51.967364+00:00"
+    },
+    {
+     "status": "succeeded",
+     "n": 597,
+     "first": "2026-12-21T01:25:28.628316+00:00",
+     "last": "2026-12-27T21:03:42.091904+00:00"
+    }
+   ],
+   "video_events": [
+    {
+     "origin": "physical_unverified",
+     "n": 6
+    },
+    {
+     "origin": "simulation",
+     "n": 81
+    }
+   ],
+   "usability": "derived from MS01 (records are a copy; KPIs, drift and alerts are computed from the same scores): useful as monitoring context, CIRCULAR as a prediction target; reports are not independent data"
+  }
+ },
+ "by_nature": {
+  "real_lab_inspections": 222,
+  "simulation_video_sessions": 13,
+  "declared_physical_unverified_video_sessions": 8,
+  "physical_verified": 0,
+  "synthetic_datasets": {
+   "synthetic-campaign-A": {
+    "events": 85855,
+    "rows": 12956,
+    "eligible": 10945,
+    "prevalence_observable": 0.1457286432160804
+   },
+   "synthetic-control-0": {
+    "events": 86263,
+    "rows": 12956,
+    "eligible": 10999,
+    "prevalence_observable": 0.0486407855259569
+   },
+   "synthetic-stress-B": {
+    "events": 52931,
+    "rows": 12958,
+    "eligible": 1261,
+    "prevalence_observable": 0.11974623314829501
+   }
+  },
+  "human_labels": {
+   "verdicts_real": 1,
+   "reviews_real": 1
+  }
+ },
+ "real_panel": {
+  "rows": 46,
+  "eligible_rows": 0,
+  "by_split": {
+   "train": {
+    "rows": 0,
+    "eligible": 0,
+    "positives": 0
+   },
+   "validation": {
+    "rows": 0,
+    "eligible": 0,
+    "positives": 0
+   },
+   "test": {
+    "rows": 10,
+    "eligible": 0,
+    "positives": 0
+   },
+   "embargo": {
+    "rows": 36,
+    "eligible": 0,
+    "positives": 0
+   }
+  },
+  "provenance": "ms01_lab_dataset_not_production"
+ },
+ "feasibility_real_data": {
+  "criteria": {
+   "min_real_inspections": {
+    "required": 2000,
+    "measured": 222,
+    "met": false
+   },
+   "min_distinct_days": {
+    "required": 28,
+    "measured": 3,
+    "met": false
+   },
+   "min_human_verdicts": {
+    "required": 200,
+    "measured": 1,
+    "met": false
+   },
+   "min_eligible_panel_rows": {
+    "required": 1500,
+    "measured": 0,
+    "met": false
+   },
+   "min_positive_rows_per_split": {
+    "required": 30,
+    "measured": 0,
+    "met": false
+   },
+   "min_products_with_qualified_model": {
+    "required": 2,
+    "measured": 2,
+    "met": true
+   },
+   "min_production_provenance_share": {
+    "required": 0.5,
+    "measured": 0.0,
+    "met": false
+   }
+  },
+  "all_met": false,
+  "verdict": "NO-GO for real-data modelling: use the synthetic path only (flagged synthetic)"
+ }
+}

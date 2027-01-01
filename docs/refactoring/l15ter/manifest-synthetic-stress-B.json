@@ -1,0 +1,42 @@
+{
+ "dataset": "synthetic-stress-B",
+ "origin": "synthetic",
+ "rows": 12958,
+ "eligible_rows": 1261,
+ "events": 52931,
+ "prevalence_observable": 0.11974623314829501,
+ "prevalence_oracle": 0.06632573996590733,
+ "by_split": {
+  "train": {
+   "rows": 7582,
+   "eligible": 830,
+   "positives": 85
+  },
+  "validation": {
+   "rows": 2400,
+   "eligible": 276,
+   "positives": 53
+  },
+  "test": {
+   "rows": 2592,
+   "eligible": 149,
+   "positives": 12
+  },
+  "embargo": {
+   "rows": 384,
+   "eligible": 6,
+   "positives": 1
+  }
+ },
+ "horizon_h": 24,
+ "tau": 0.12,
+ "features": 31,
+ "excluded_products": [
+  "screw"
+ ],
+ "files": {
+  "panel.parquet": "7b8c1241844624cf27d060be889006f8707a2d21419b4d789dc026712c4e746a",
+  "splits.parquet": "faa7ae4d0c5f6442f40734decbe3802e22b965458ed57379e444dce7c87dfd1c"
+ },
+ "simulator": "l15ter-sim-1"
+}

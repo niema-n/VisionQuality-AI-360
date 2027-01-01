@@ -1,0 +1,21 @@
+{
+ "parquet_hashes_match_preregistration": true,
+ "counts": {
+  "train": 217,
+  "validation": 54,
+  "test": 191,
+  "quarantine": 2,
+  "test_normal": 88,
+  "test_anomalous": 103
+ },
+ "counts_match_preregistration": true,
+ "train_validation_normal_only": true,
+ "test_is_official_testing_set": true,
+ "duplicate_group_overlap_train_validation_test": 0,
+ "image_sha256_shared_between_partitions": 0,
+ "images_rehashed": 464,
+ "images_with_wrong_sha256": 0,
+ "licence_decision": "TRAINING_ALLOWED_LOCAL_ACADEMIC",
+ "training_allowed": true,
+ "ok": true
+}

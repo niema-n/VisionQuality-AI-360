@@ -1,0 +1,95 @@
+{
+ "dataset": "edge_impulse_flat_washers_497653",
+ "pandera": "PASS",
+ "counts": [
+  {
+   "scientific_split": "quarantine",
+   "label": "normal",
+   "n": 2
+  },
+  {
+   "scientific_split": "test",
+   "label": "anomalous",
+   "n": 103
+  },
+  {
+   "scientific_split": "test",
+   "label": "normal",
+   "n": 88
+  },
+  {
+   "scientific_split": "train",
+   "label": "normal",
+   "n": 217
+  },
+  {
+   "scientific_split": "validation",
+   "label": "normal",
+   "n": 54
+  }
+ ],
+ "near_duplicate_pairs": 6,
+ "duplicate_groups": 458,
+ "groups_spanning_official_train_and_test": 2,
+ "train_images_quarantined": 2,
+ "background_by_split": [
+  {
+   "scientific_split": "quarantine",
+   "background": "dark_textured",
+   "n": 1
+  },
+  {
+   "scientific_split": "quarantine",
+   "background": "white",
+   "n": 1
+  },
+  {
+   "scientific_split": "test",
+   "background": "dark_textured",
+   "n": 115
+  },
+  {
+   "scientific_split": "test",
+   "background": "white",
+   "n": 76
+  },
+  {
+   "scientific_split": "train",
+   "background": "dark_textured",
+   "n": 143
+  },
+  {
+   "scientific_split": "train",
+   "background": "white",
+   "n": 74
+  },
+  {
+   "scientific_split": "validation",
+   "background": "dark_textured",
+   "n": 36
+  },
+  {
+   "scientific_split": "validation",
+   "background": "white",
+   "n": 18
+  }
+ ],
+ "image_sizes": [
+  "512x512"
+ ],
+ "exact_duplicate_sha256": 0,
+ "test_anomalous": 103,
+ "test_normal": 88,
+ "leakage": {
+  "group_overlap_between_partitions": 0,
+  "test_used_for_train_or_threshold": false
+ },
+ "seed": 42,
+ "hamming_fraction": 0.08,
+ "background_brightness_cut": 150.58,
+ "caveats": [
+  "anomaly type is not labelled (single 'anomaly' label): no per-defect-type analysis possible",
+  "one washer type, two backgrounds, laboratory capture: not a conformity cohort",
+  "official test normals/anomalies are NOT separated by session in the metadata"
+ ]
+}

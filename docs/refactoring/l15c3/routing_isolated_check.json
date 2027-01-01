@@ -1,0 +1,385 @@
+{
+ "summary": {
+  "catalogue": {
+   "bottle": "experimental_candidate",
+   "metal_nut": "experimental_candidate",
+   "screw": "predictive_no_go"
+  },
+  "manual": [
+   {
+    "case": "manual_metal_nut_train_declared_metal_nut",
+    "ms": 20447,
+    "analysed": 1,
+    "conformity_claimed": false,
+    "item": {
+     "label": "Nut",
+     "reason": "eligible",
+     "outcome": "no_anomaly_signal_experimental",
+     "product": "metal_nut",
+     "raw_score": 2.138962507247925,
+     "image_threshold": 2.341545581817627,
+     "qualification": "experimental_candidate",
+     "model_decision": "experimental_no_anomaly"
+    }
+   },
+   {
+    "case": "manual_metal_nut_train_declared_bottle",
+    "ms": 0,
+    "analysed": 0,
+    "conformity_claimed": false,
+    "item": {
+     "label": "Nut",
+     "reason": "declared_product_mismatch",
+     "outcome": "abstained",
+     "product": "metal_nut",
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null,
+     "model_decision": null
+    }
+   },
+   {
+    "case": "manual_screw_train_declared_screw",
+    "ms": 0,
+    "analysed": 0,
+    "conformity_claimed": false,
+    "item": {
+     "label": "Screw",
+     "reason": "model_not_qualified",
+     "outcome": "abstained",
+     "product": "screw",
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null,
+     "model_decision": null
+    }
+   }
+  ],
+  "cases": 12,
+  "all_200": true,
+  "conformity_ever_claimed": false,
+  "reasons": [
+   "crop_too_small",
+   "low_detection_confidence",
+   "model_not_qualified",
+   "no_anomaly_model"
+  ],
+  "outcomes": [
+   "abstained"
+  ]
+ },
+ "cases": [
+  {
+   "case": "pack_bolt_undeclared",
+   "status": 200,
+   "ms": 252,
+   "objects": 1,
+   "analysed": 0,
+   "abstained": 1,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Bolt",
+     "confidence": 0.8514593243598938,
+     "reason": "crop_too_small",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "pack_washer_declared_washer",
+   "status": 200,
+   "ms": 110,
+   "objects": 1,
+   "analysed": 0,
+   "abstained": 1,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Washer",
+     "confidence": 0.8909527063369751,
+     "reason": "no_anomaly_model",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "pack_nut_undeclared",
+   "status": 200,
+   "ms": 228,
+   "objects": 1,
+   "analysed": 0,
+   "abstained": 1,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Nut",
+     "confidence": 0.8849387168884277,
+     "reason": "crop_too_small",
+     "outcome": "abstained",
+     "product": "metal_nut",
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "pack_nut_declared_metal_nut",
+   "status": 200,
+   "ms": 116,
+   "objects": 1,
+   "analysed": 0,
+   "abstained": 1,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Nut",
+     "confidence": 0.8849387168884277,
+     "reason": "crop_too_small",
+     "outcome": "abstained",
+     "product": "metal_nut",
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "pack_screw_declared_screw",
+   "status": 200,
+   "ms": 114,
+   "objects": 1,
+   "analysed": 0,
+   "abstained": 1,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Screw",
+     "confidence": 0.8378002047538757,
+     "reason": "model_not_qualified",
+     "outcome": "abstained",
+     "product": "screw",
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "metal_nut_train_0_declared_metal_nut",
+   "status": 200,
+   "ms": 395,
+   "objects": 2,
+   "analysed": 0,
+   "abstained": 2,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Bolt",
+     "confidence": 0.630659282207489,
+     "reason": "no_anomaly_model",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    },
+    {
+     "label": "Bolt",
+     "confidence": 0.47061267495155334,
+     "reason": "low_detection_confidence",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "metal_nut_train_1_declared_metal_nut",
+   "status": 200,
+   "ms": 495,
+   "objects": 2,
+   "analysed": 0,
+   "abstained": 2,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Bolt",
+     "confidence": 0.586418092250824,
+     "reason": "no_anomaly_model",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    },
+    {
+     "label": "Bolt",
+     "confidence": 0.42379090189933777,
+     "reason": "low_detection_confidence",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "metal_nut_train_2_declared_metal_nut",
+   "status": 200,
+   "ms": 479,
+   "objects": 2,
+   "analysed": 0,
+   "abstained": 2,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Bolt",
+     "confidence": 0.5358405113220215,
+     "reason": "no_anomaly_model",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    },
+    {
+     "label": "Bolt",
+     "confidence": 0.42549848556518555,
+     "reason": "low_detection_confidence",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "metal_nut_train_3_declared_metal_nut",
+   "status": 200,
+   "ms": 498,
+   "objects": 2,
+   "analysed": 0,
+   "abstained": 2,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Bolt",
+     "confidence": 0.5170053243637085,
+     "reason": "no_anomaly_model",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    },
+    {
+     "label": "Bolt",
+     "confidence": 0.2889215052127838,
+     "reason": "low_detection_confidence",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "metal_nut_train_0_undeclared",
+   "status": 200,
+   "ms": 443,
+   "objects": 2,
+   "analysed": 0,
+   "abstained": 2,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Bolt",
+     "confidence": 0.630659282207489,
+     "reason": "no_anomaly_model",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    },
+    {
+     "label": "Bolt",
+     "confidence": 0.47061267495155334,
+     "reason": "low_detection_confidence",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "screw_train_0_declared_screw",
+   "status": 200,
+   "ms": 458,
+   "objects": 2,
+   "analysed": 0,
+   "abstained": 2,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Bolt",
+     "confidence": 0.8134881258010864,
+     "reason": "no_anomaly_model",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    },
+    {
+     "label": "Bolt",
+     "confidence": 0.3296639323234558,
+     "reason": "low_detection_confidence",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  },
+  {
+   "case": "screw_train_1_declared_screw",
+   "status": 200,
+   "ms": 619,
+   "objects": 1,
+   "analysed": 0,
+   "abstained": 1,
+   "conformity_claimed": false,
+   "items": [
+    {
+     "label": "Bolt",
+     "confidence": 0.8583918809890747,
+     "reason": "no_anomaly_model",
+     "outcome": "abstained",
+     "product": null,
+     "raw_score": null,
+     "image_threshold": null,
+     "qualification": null
+    }
+   ]
+  }
+ ]
+}

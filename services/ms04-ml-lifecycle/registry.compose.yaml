@@ -1,0 +1,63 @@
+name: vq360-ms04-registry
+
+x-runtime: &runtime
+  image: ${MS04_RUNTIME_IMAGE:-vq360-ms04-registry:l10}
+  user: "10004:10004"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:mode=1777"]
+  cpus: 2
+  mem_limit: 512m
+  pids_limit: 96
+
+services:
+  api:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: Dockerfile.registry
+      additional_contexts:
+        jwt-contract: ../../packages/vq360-jwt-contract
+    environment:
+      MS04_ISSUER: ${MS04_ISSUER:-http://127.0.0.1:8107}
+      MS04_QUALIFICATION: ${MS04_QUALIFICATION:-false}
+    ports: ["127.0.0.1:${MS04_HOST_PORT:-8104}:8000"]
+    networks:
+      auth:
+        aliases: [ms04-registry]
+      tracking: {}
+      http: {}
+    volumes:
+      - governance:/governance
+      - "${MS04_SECRETS_DIR:-../../.secrets/ms04}/ca.pem:/run/secrets/ca.pem:ro"
+      - "${MS04_SECRETS_DIR:-../../.secrets/ms04}/ms04-introspection:/run/secrets/ms04-introspection:ro"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  enrollment:
+    <<: *runtime
+    profiles: [enrollment]
+    networks: [tracking]
+    volumes:
+      - governance:/governance
+      - "${MS04_EVIDENCE_DIR:-../../evidence}/ms04-l07/frozen-l08.json:/evidence/l07/frozen-l08.json:ro"
+      - "${MS04_EVIDENCE_DIR:-../../evidence}/ms04-l08/scientific-lock.json:/evidence/l08/scientific-lock.json:ro"
+      - "${MS04_EVIDENCE_DIR:-../../evidence}/ms04-l08/persistence.json:/evidence/l08/persistence.json:ro"
+    entrypoint: ["python", "-m", "ms04_registry.enroll", "--mlflow", "http://mlflow:5000", "--database", "/governance/registry.db", "--l07", "/evidence/l07", "--l08", "/evidence/l08"]
+    command: []
+
+networks:
+  auth:
+    external: true
+    name: ${VQ360_AUTH_NETWORK:-vq360-auth-services}
+  tracking:
+    external: true
+    name: vq360-ms04-tracking_default
+  http:
+
+volumes:
+  governance:

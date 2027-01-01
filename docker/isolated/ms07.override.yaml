@@ -1,0 +1,18 @@
+# Isolated qualification stack: private image tag (never the main stack's visionquality360-authentication:dev)
+# and a 15 s access-token lifetime so that expiry can be checked.
+services:
+  migrate:
+    image: vq360-iso-ms07:runtime
+  api:
+    image: vq360-iso-ms07:runtime
+    environment:
+      MS07_ACCESS_TTL_SECONDS: "15"
+
+# Explicit subnets: Docker's default address pools may be exhausted on a machine with many projects.
+networks:
+  auth:
+    ipam: {config: [{subnet: 10.250.1.0/28}]}
+  database:
+    ipam: {config: [{subnet: 10.250.1.16/28}]}
+  http:
+    ipam: {config: [{subnet: 10.250.1.32/28}]}

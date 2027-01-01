@@ -1,0 +1,49 @@
+{
+  "model_metrics": {
+    "screw": {
+      "n": 64,
+      "max_score_error": 0.0,
+      "alert_agreement": 64,
+      "alerts": 3,
+      "p50_ms": 988.4699805002128,
+      "p95_ms": 2463.0734253998517,
+      "http_p95_ms": 2550.9244849963566,
+      "model_bytes": 13197894
+    },
+    "bottle": {
+      "n": 42,
+      "max_score_error": 0.0,
+      "alert_agreement": 42,
+      "alerts": 2,
+      "p50_ms": 1243.3186624998598,
+      "p95_ms": 2424.6757309501386,
+      "http_p95_ms": 2515.6411949894386,
+      "model_bytes": 12499014
+    },
+    "metal_nut": {
+      "n": 44,
+      "max_score_error": 0.0,
+      "alert_agreement": 44,
+      "alerts": 2,
+      "p50_ms": 950.3703309997036,
+      "p95_ms": 2713.407181250023,
+      "http_p95_ms": 2791.085755010136,
+      "model_bytes": 12569670
+    }
+  },
+  "seconds": 237.203138700017,
+  "reload_exact": true,
+  "checked_http": {
+    "live": 200,
+    "ready": 200,
+    "missing": 401,
+    "wrong_audience": 401,
+    "expired": "skipped",
+    "scope": 403,
+    "unknown_product": 404,
+    "corrupt": 422,
+    "size": 413,
+    "oversize_dimensions": 413,
+    "media": 415
+  }
+}

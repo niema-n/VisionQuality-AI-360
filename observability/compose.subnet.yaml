@@ -1,0 +1,6 @@
+# Optional override, only when Docker reports "all predefined address pools have been fully subnetted":
+#   VQ360_OBS_SUBNET=10.239.45.0/28 docker compose -f observability/compose.yaml -f observability/compose.subnet.yaml up -d
+networks:
+  obs:
+    ipam:
+      config: [{subnet: "${VQ360_OBS_SUBNET:?free subnet, e.g. 10.239.45.0/28}"}]

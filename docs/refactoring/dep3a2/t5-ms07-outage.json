@@ -1,0 +1,13 @@
+{
+ "cleanup_revoked": 3,
+ "outage": {
+  "closed_code": 4401,
+  "fps": 4.37,
+  "frames": 45,
+  "p50_ms": 157,
+  "p95_ms": 253,
+  "renew_failures": 2,
+  "seconds": 10.3,
+  "seconds_from_revocation_to_close": 3.49
+ }
+}

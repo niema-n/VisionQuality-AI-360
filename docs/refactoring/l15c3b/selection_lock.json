@@ -1,0 +1,11 @@
+{
+ "candidate": "E2a",
+ "locked_at": "2026-12-27T17:00:27+00:00",
+ "threshold": 1.9636362791061401,
+ "val_q99": 2.228605031967163,
+ "norm_q90": 1.9410591125488281,
+ "model_sha256": "13f6095e1f7c7f5b6f4ab318f27fc9539e9cff5cedf234e18fe68265d542d55f",
+ "plan_sha256": "8eaa8c65dabf75f46a4354f662ac05e2f54f0e94e1555a9fff2a5941a3d802b7",
+ "selection_sha256": "6a7a7e4dea700bce05e453433b75ecea26168efda34291a3d3de698e65e1d896",
+ "rule": "threshold frozen from validation normals (val_q95); no recalibration on confirm"
+}

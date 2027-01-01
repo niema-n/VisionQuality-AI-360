@@ -1,0 +1,33 @@
+VisionQuality AI 360
+Copyright (C) 2026 the VisionQuality AI 360 authors
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software developed by third parties:
+
+Anomalib
+  Copyright (C) 2022-2026 Intel Corporation and contributors (OpenVINO Toolkit)
+  Licensed under the Apache License, Version 2.0
+  https://github.com/open-edge-platform/anomalib
+  Use: anomaly-detection library (PatchCore, PaDiM), installed from PyPI as the pinned dependency
+  anomalib==2.9.0 in docker/ms02-base. Anomalib is not an original work of this project and its source is no
+  longer embedded in this repository (removed from the tree in the "phase B" refactoring; the full history keeps it).
+  Files derived from upstream Anomalib that remain here, with their copyright headers intact (Apache-2.0,
+  Intel Corporation): third_party/anomalib/tests/ (compatibility tests run against the pinned library) and
+  third_party/anomalib/examples/configs/model/ (model configuration files read by one of those tests). They are not part
+  of the VisionQuality AI 360 product and are isolated in third_party/anomalib/ (see its README.md).
+
+Further third-party programs and their notices: see third-party-programs.txt (a file inherited from the Anomalib
+distribution and kept unchanged: it lists the third-party programs of that distribution, not of this platform).
+
+ByteTrack (algorithm)
+  Zhang et al., "ByteTrack: Multi-Object Tracking by Associating Every Detection Box", ECCV 2022
+  (https://arxiv.org/abs/2110.06864); reference implementation MIT-licensed, Copyright (c) 2021 Yifu Zhang
+  (https://github.com/FoundationVision/ByteTrack, licence text kept in docs/refactoring/l15c4/bytetrack_LICENSE.txt).
+  Use: the association scheme of the exploratory video tracker (services/ms02-computer-vision/src/ms02_vision/tracking.py).
+  The code is an original NumPy/SciPy implementation of the published scheme; no ByteTrack, DeepSORT (GPL-3.0) or
+  Ultralytics tracker (AGPL-3.0) source is copied or imported.
+
+Ultralytics YOLO (AGPL-3.0) is used only for exploratory academic experiments; see
+docs/l15c-yolo-license.md. Datasets used for the fastener experiments keep their own
+licences; see docs/l15c-source-qualification.md.

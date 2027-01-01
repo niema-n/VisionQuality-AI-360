@@ -1,0 +1,148 @@
+{
+ "metal_nut_declared_analysis_on": {
+  "declared": "metal_nut",
+  "frames": 18,
+  "analysis_by_frame": [
+   "no_track",
+   "no_track",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending",
+   "pending"
+  ],
+  "analyses_submitted": 1,
+  "tracks": [
+   {
+    "id": 1,
+    "outcome": "no_anomaly_signal_experimental",
+    "route_reason": "eligible",
+    "analysis": {
+     "status": "done",
+     "frame_index": 3,
+     "outcome": "no_anomaly_signal_experimental",
+     "error": null,
+     "reason": "eligible",
+     "model_decision": "experimental_no_anomaly",
+     "raw_score": 2.31309175491333,
+     "image_threshold": 2.341545581817627,
+     "qualification": "experimental_candidate",
+     "model_version": "e570b24b2e46b87cbb29bde62ed14c52e15fbdafb586bbce7018e3c0c4c77e57",
+     "registry_version": null,
+     "conformity_claimed": false
+    }
+   }
+  ],
+  "analyses": {
+   "enabled": true,
+   "done": 1,
+   "failed": 0,
+   "unfinished": 0
+  },
+  "frame_ms_median": 25.8,
+  "frame_ms_max": 122.5,
+  "conformity_claimed": false
+ },
+ "metal_nut_declared_analysis_off": {
+  "declared": "metal_nut",
+  "frames": 18,
+  "analysis_by_frame": [
+   "no_track",
+   "no_track",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested"
+  ],
+  "analyses_submitted": 0,
+  "tracks": [
+   {
+    "id": 1,
+    "outcome": "eligible_not_run_in_stream",
+    "route_reason": "eligible",
+    "analysis": {
+     "status": "not_requested"
+    }
+   }
+  ],
+  "analyses": {
+   "enabled": false,
+   "done": 0,
+   "failed": 0,
+   "unfinished": 0
+  },
+  "frame_ms_median": 25.9,
+  "frame_ms_max": 60.3,
+  "conformity_claimed": false
+ },
+ "screw_declared_analysis_on": {
+  "declared": "screw",
+  "frames": 12,
+  "analysis_by_frame": [
+   "no_track",
+   "no_track",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested",
+   "not_requested"
+  ],
+  "analyses_submitted": 0,
+  "tracks": [
+   {
+    "id": 1,
+    "outcome": "abstained",
+    "route_reason": "model_not_qualified",
+    "analysis": {
+     "status": "not_requested"
+    }
+   }
+  ],
+  "analyses": {
+   "enabled": true,
+   "done": 0,
+   "failed": 0,
+   "unfinished": 0
+  },
+  "frame_ms_median": 53.7,
+  "frame_ms_max": 100.6,
+  "conformity_claimed": false
+ },
+ "undeclared_cannot_enable": "a handshake with analyze=true and no declared product is refused (parse_handshake, unit-tested)",
+ "checks": {
+  "exactly_one_analysis_for_the_track": true,
+  "never_conformity": true,
+  "outcome_is_a_signal_not_a_conformity": true,
+  "screw_never_analysed": true,
+  "analysis_off_means_none": true,
+  "stream_not_blocked": true
+ }
+}

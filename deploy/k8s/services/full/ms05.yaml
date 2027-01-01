@@ -1,0 +1,87 @@
+# MS05 quality intelligence API (FULL profile, NOT qualified in Kubernetes). The Prefect server and worker of the Docker stack
+# are NOT translated here, and the technical identity `svc-ms05-quality` and the authority CA are not provisioned.
+apiVersion: v1
+kind: Service
+metadata: {name: ms05-quality, namespace: vq360}
+spec:
+  selector: {app: ms05-quality}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ms05-quality, namespace: vq360}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: ms05-quality}}
+  template:
+    metadata: {labels: {app: ms05-quality, tier: app}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10015
+        runAsGroup: 10015
+        fsGroup: 10015
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: ms05-quality
+          image: vq360-ms05:net11
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "ms05_quality.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--no-proxy-headers", "--limit-concurrency", "32"]
+          env:
+            - {name: MS05_ISSUER, value: "http://127.0.0.1:9234"}
+            - {name: MS05_DRIFT_P_VALUE, value: "0.05"}
+            - {name: MS05_SCHEDULE_SECONDS, value: "600"}
+            - {name: MS05_BACKLOG_HOURS, value: "72"}
+            - {name: MS05_ACCURACY_FLOOR, value: "0.80"}
+            - {name: MS05_DRIFT_SHARE, value: "0.5"}
+            - {name: MS05_DRIFT_WINDOW, value: "200"}
+            - {name: MS05_DRIFT_MINIMUM, value: "30"}
+            - {name: MS05_PERFORMANCE_WINDOW, value: "50"}
+            - {name: MS05_PERFORMANCE_MINIMUM, value: "20"}
+            - {name: MS05_BACKLOG_LIMIT, value: "50"}
+            - {name: PREFECT_HOME, value: /tmp/prefect}
+            - {name: PYTHONPATH, value: /app/src}
+          ports: [{name: http, containerPort: 8000}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "2", memory: 1Gi}
+          startupProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health/live, port: http}
+            periodSeconds: 15
+            failureThreshold: 4
+          volumeMounts:
+            - {name: quality, mountPath: /quality}
+            - {name: authority, mountPath: /run/quality, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: quality, persistentVolumeClaim: {claimName: ms05-quality}}
+        - name: authority
+          projected:
+            defaultMode: 0440
+            sources:
+              - secret: {name: ms07-session-tls, items: [{key: ca.pem, path: ca.pem}]}
+              - secret:
+                  name: ms07-service-credentials
+                  items:
+                    - {key: svc-ms05-quality, path: svc-ms05-quality}
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: ms05-quality, namespace: vq360}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}

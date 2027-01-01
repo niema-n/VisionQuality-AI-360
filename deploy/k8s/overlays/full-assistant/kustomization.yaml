@@ -1,0 +1,19 @@
+# Full profile plus the optional assistant backend (host Ollama). Qualified in DEP.3B.2 (see docs/refactoring/dep3b2-report.md).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../full
+  - ollama.yaml
+patches:
+  - target: {kind: Deployment, name: ms06-assistant}
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: {name: ms06-assistant}
+      spec:
+        template:
+          spec:
+            containers:
+              - name: ms06-assistant
+                env:
+                  - {name: MS06_OLLAMA, value: "http://host.docker.internal:11434"}

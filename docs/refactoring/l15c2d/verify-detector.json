@@ -1,0 +1,96 @@
+{
+ "authentication_and_rbac": {
+  "pass": true,
+  "detail": {
+   "operator": 200,
+   "anonymous": 401,
+   "garbage_token": 401,
+   "viewer_read_only": 403,
+   "weights_sha256": "84726bc94bb60942"
+  }
+ },
+ "input_limits": {
+  "pass": true,
+  "detail": {
+   "not_png": 422,
+   "wrong_media_type": 415,
+   "confidence_too_high": 422,
+   "confidence_not_a_number": 422,
+   "oversize_9_mib": 413,
+   "wrong_method": 405
+  }
+ },
+ "simulation_pack_through_gateway": {
+  "pass": true,
+  "detail": {
+   "images": 40,
+   "round_trip_ms": {
+    "p50": 82.6,
+    "p95": 121.0,
+    "p99": 140.2,
+    "max": 140.2
+   },
+   "ms02_inference_ms_median": 70.3,
+   "throughput_img_s": 11.82,
+   "images_with_no_detection": 0,
+   "top_label_equals_expected": 40,
+   "by_expected_class": {
+    "Bolt": {
+     "images": 10,
+     "top_equals": 10
+    },
+    "Nut": {
+     "images": 10,
+     "top_equals": 10
+    },
+    "Screw": {
+     "images": 10,
+     "top_equals": 10
+    },
+    "Washer": {
+     "images": 10,
+     "top_equals": 10
+    }
+   },
+   "note": "simulation pack: local dataset images, some possibly in the training bundle; not a generalisation measure"
+  }
+ },
+ "concurrency_is_bounded_not_failing": {
+  "pass": true,
+  "detail": {
+   "200": 2,
+   "503": 14
+  }
+ },
+ "anomaly_models_not_regressed": {
+  "pass": true,
+  "detail": {
+   "catalogue": {
+    "screw": [
+     "patchcore",
+     true,
+     "predictive_no_go"
+    ],
+    "bottle": [
+     "patchcore",
+     true,
+     "experimental_candidate"
+    ],
+    "metal_nut": [
+     "patchcore",
+     true,
+     "experimental_candidate"
+    ]
+   }
+  }
+ },
+ "revocation_behaves_like_the_existing_analyses": {
+  "pass": true,
+  "detail": {
+   "access_token_ttl_s": 300,
+   "sessions_revoked": 4,
+   "status_detections_after_revocation": 200,
+   "status_existing_endpoint_after_revocation": 200
+  }
+ }
+}

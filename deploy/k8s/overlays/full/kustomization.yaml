@@ -1,0 +1,15 @@
+# Full profile: the light profile plus MS01..MS06, the MS07 authority and technical identities, MS03 storage (DEP.3B.1).
+# Started and partially qualified in DEP.3B.2 (docs/kubernetes.md). Needs ~8 GB of free RAM in the Docker VM.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - ../../services/full
+patches:
+  # the declared limits of the full profile (audit_manifests.py) exceed the light quota: raised here only, requests unchanged
+  - target: {kind: ResourceQuota, name: vq360-quota}
+    patch: |-
+      - {op: replace, path: /spec/hard/limits.cpu, value: "32"}
+      - {op: replace, path: /spec/hard/limits.memory, value: 12Gi}
+      - {op: replace, path: /spec/hard/pods, value: "60"}
+      - {op: replace, path: /spec/hard/persistentvolumeclaims, value: "20"}

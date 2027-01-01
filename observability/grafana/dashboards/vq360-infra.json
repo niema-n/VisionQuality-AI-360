@@ -1,0 +1,408 @@
+{
+ "uid": "vq360-infra",
+ "title": "VQ360 - Infrastructure",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": false,
+ "timezone": "browser",
+ "refresh": "30s",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "tags": [
+  "vq360",
+  "infrastructure"
+ ],
+ "panels": [
+  {
+   "type": "row",
+   "title": "Disponibilité",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 1
+  },
+  {
+   "type": "stat",
+   "title": "Cibles en ligne",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 1,
+    "w": 6,
+    "h": 5
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "sum(up{job=\"vq360\"})",
+     "legendFormat": "up",
+     "refId": "A"
+    }
+   ],
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value"
+   },
+   "id": 2
+  },
+  {
+   "type": "stat",
+   "title": "Cibles hors ligne",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 6,
+    "y": 1,
+    "w": 6,
+    "h": 5
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "count(up{job=\"vq360\"} == 0) or vector(0)",
+     "legendFormat": "down",
+     "refId": "A"
+    }
+   ],
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value"
+   },
+   "id": 3
+  },
+  {
+   "type": "table",
+   "title": "État des cibles",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 1,
+    "w": 12,
+    "h": 5
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "up{job=\"vq360\"}",
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "id": 4
+  },
+  {
+   "type": "row",
+   "title": "Conteneurs (cAdvisor)",
+   "gridPos": {
+    "x": 0,
+    "y": 6,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 5
+  },
+  {
+   "type": "timeseries",
+   "title": "Mémoire (working set)",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 7,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "container_memory_working_set_bytes{name=~\"vq360.*\"}",
+     "legendFormat": "{{name}}",
+     "refId": "A"
+    }
+   ],
+   "id": 6
+  },
+  {
+   "type": "timeseries",
+   "title": "CPU",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 7,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "rate(container_cpu_usage_seconds_total{name=~\"vq360.*\"}[1m])",
+     "legendFormat": "{{name}}",
+     "refId": "A"
+    }
+   ],
+   "id": 7
+  },
+  {
+   "type": "timeseries",
+   "title": "Mémoire / limite",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 15,
+    "w": 12,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "container_memory_working_set_bytes{name=~\"vq360.*\"} / (container_spec_memory_limit_bytes{name=~\"vq360.*\"} > 0)",
+     "legendFormat": "{{name}}",
+     "refId": "A"
+    }
+   ],
+   "id": 8
+  },
+  {
+   "type": "timeseries",
+   "title": "Redémarrages (15 min)",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 15,
+    "w": 12,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "changes(container_start_time_seconds{name=~\"vq360.*\"}[15m])",
+     "legendFormat": "{{name}}",
+     "refId": "A"
+    }
+   ],
+   "id": 9
+  },
+  {
+   "type": "row",
+   "title": "Processus applicatifs",
+   "gridPos": {
+    "x": 0,
+    "y": 22,
+    "w": 24,
+    "h": 1
+   },
+   "collapsed": false,
+   "id": 10
+  },
+  {
+   "type": "timeseries",
+   "title": "Mémoire résidente par service",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 23,
+    "w": 8,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "vq360_process_resident_memory_bytes",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 11
+  },
+  {
+   "type": "timeseries",
+   "title": "CPU par service",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 23,
+    "w": 8,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "rate(vq360_process_cpu_seconds_total[1m])",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 12
+  },
+  {
+   "type": "timeseries",
+   "title": "Descripteurs de fichiers",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vq360-prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 23,
+    "w": 8,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "vq360-prometheus"
+     },
+     "expr": "vq360_process_open_fds",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 13
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": []
+ },
+ "description": "Généré par observability/grafana/build_dashboards.py. Aucune valeur n'est une décision de conformité pièce."
+}

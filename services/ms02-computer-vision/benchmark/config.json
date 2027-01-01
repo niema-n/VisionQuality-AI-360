@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "size": 256,
+  "normal_quantile": 0.95,
+  "normal_pixel_quantile": 0.995,
+  "warmup": 5,
+  "cpu_threads": 4,
+  "memory_gib": 8,
+  "timeout_seconds": 3600,
+  "batch_size": 8,
+  "resnet18_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "products": {
+    "bottle": {"train": 167, "validation": 42},
+    "metal_nut": {"train": 176, "validation": 44},
+    "screw": {"train": 256, "validation": 64}
+  },
+  "models": {
+    "baseline": {"neighbors": 5, "histogram_bins": 16, "hog_pixels_per_cell": 32},
+    "patchcore": {"backbone": "resnet18", "layers": ["layer2", "layer3"], "coreset_sampling_ratio": 0.005, "neighbors": 1},
+    "padim": {"backbone": "resnet18", "layers": ["layer1", "layer2", "layer3"], "n_features": 32}
+  }
+}

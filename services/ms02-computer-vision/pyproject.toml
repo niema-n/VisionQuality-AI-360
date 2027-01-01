@@ -1,0 +1,25 @@
+[project]
+name = "vq360-ms02-computer-vision"
+version = "0.1.0"
+description = "Experimental VisionQuality AI 360 anomaly inference API"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.168,<1",
+    "pydantic-settings>=2.10,<3",
+    "uvicorn>=0.35,<1",
+    "websockets>=15,<18",  # /v1/live is a WebSocket endpoint: uvicorn needs a WebSocket implementation
+    "vq360-jwt-contract==1.0.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+vq360-jwt-contract = { path = "../../packages/vq360-jwt-contract" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "W"]

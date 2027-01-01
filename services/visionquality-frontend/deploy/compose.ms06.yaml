@@ -1,0 +1,15 @@
+# Overlay for services/ms06-assistant/compose.yaml: pinned subnet for the private model network.
+networks:
+  model:
+    ipam: {config: [{subnet: "${VQ_SUBNET_BASE}.64/28"}]}
+  l15c-services:
+    external: true
+    name: vq360-l15c-services
+services:
+  assistant:
+    environment:
+      MS06_ISSUER: ${MS06_ISSUER:-http://127.0.0.1:9234}
+    networks:
+      auth: {aliases: [ms06-assistant]}
+      model: {}
+      l15c-services: {aliases: [ms06-assistant]}

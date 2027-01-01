@@ -1,0 +1,200 @@
+{
+ "locked_at": "2026-12-28T15:00:28.583504+00:00",
+ "protocol_sha256": "10ae75bf6ea3f6cc8d303b9d750a075f181114d27ffe12ee8bf887a6e17b8b7f",
+ "origin": "synthetic",
+ "promotable": false,
+ "candidate": "LGBM",
+ "candidate_params": {
+  "n_estimators": 300,
+  "num_leaves": 15,
+  "learning_rate": 0.03,
+  "min_child_samples": 50,
+  "subsample": 0.8
+ },
+ "best_baseline": "B3",
+ "selected_params": {
+  "B3": {
+   "C": 0.1
+  },
+  "RF": {
+   "n_estimators": 200,
+   "max_depth": null,
+   "min_samples_leaf": 20,
+   "class_weight": "balanced_subsample"
+  },
+  "XGB": {
+   "n_estimators": 600,
+   "max_depth": 3,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  "LGBM": {
+   "n_estimators": 300,
+   "num_leaves": 15,
+   "learning_rate": 0.03,
+   "min_child_samples": 50,
+   "subsample": 0.8
+  }
+ },
+ "thresholds": {
+  "B0": 0.0,
+  "B1": 0.12,
+  "B2": 0.36363636363636365,
+  "B3": 0.46153846153846156,
+  "RF": 0.45454545454545453,
+  "XGB": 0.1788617968559265,
+  "LGBM": 0.3333333333333333
+ },
+ "validation": {
+  "B0": {
+   "pr_auc": 0.1407907425265188,
+   "threshold": 0.0,
+   "recall": 1.0,
+   "precision": 0.1407907425265188,
+   "f1": 0.24683009298393913,
+   "mcc": 0.0,
+   "brier": 0.12101318470439798,
+   "ece10": 0.006668984858859167,
+   "alerts": 2074,
+   "false_alerts": 1782,
+   "n": 2074,
+   "positives": 292
+  },
+  "B1": {
+   "pr_auc": 0.4701285569025353,
+   "threshold": 0.12,
+   "recall": 0.4691780821917808,
+   "precision": 0.5372549019607843,
+   "f1": 0.5009140767824497,
+   "mcc": 0.4267967956720629,
+   "brier": 0.1139192317306354,
+   "ece10": 0.0829522214144255,
+   "alerts": 255,
+   "false_alerts": 118,
+   "n": 2074,
+   "positives": 292
+  },
+  "B2": {
+   "pr_auc": 0.3133842748797758,
+   "threshold": 0.36363636363636365,
+   "recall": 0.7123287671232876,
+   "precision": 0.39245283018867927,
+   "f1": 0.5060827250608273,
+   "mcc": 0.4239313735580672,
+   "brier": 0.09733401596455817,
+   "ece10": 1.3623517828693459e-17,
+   "alerts": 530,
+   "false_alerts": 322,
+   "n": 2074,
+   "positives": 292
+  },
+  "B3": {
+   "pr_auc": 0.554204142018551,
+   "threshold": 0.46153846153846156,
+   "recall": 0.702054794520548,
+   "precision": 0.6949152542372882,
+   "f1": 0.6984667802385008,
+   "mcc": 0.6487746499658738,
+   "brier": 0.06882097891889079,
+   "ece10": 1.1910541127246738e-17,
+   "alerts": 295,
+   "false_alerts": 90,
+   "n": 2074,
+   "positives": 292
+  },
+  "RF": {
+   "pr_auc": 0.6360643132819578,
+   "threshold": 0.45454545454545453,
+   "recall": 0.589041095890411,
+   "precision": 0.7049180327868853,
+   "f1": 0.6417910447761194,
+   "mcc": 0.5922566618516668,
+   "brier": 0.07142829020273464,
+   "ece10": 2.1385443507123916e-17,
+   "alerts": 244,
+   "false_alerts": 72,
+   "n": 2074,
+   "positives": 292
+  },
+  "XGB": {
+   "pr_auc": 0.6325057950864528,
+   "threshold": 0.1788617968559265,
+   "recall": 0.6404109589041096,
+   "precision": 0.6254180602006689,
+   "f1": 0.6328257191201354,
+   "mcc": 0.5718837850612449,
+   "brier": 0.07435909658670425,
+   "ece10": 8.657617761108705e-09,
+   "alerts": 299,
+   "false_alerts": 112,
+   "n": 2074,
+   "positives": 292
+  },
+  "LGBM": {
+   "pr_auc": 0.652738735564653,
+   "threshold": 0.3333333333333333,
+   "recall": 0.5616438356164384,
+   "precision": 0.8,
+   "f1": 0.6599597585513078,
+   "mcc": 0.6277100094793768,
+   "brier": 0.06874996989115613,
+   "ece10": 1.790261392469025e-17,
+   "alerts": 205,
+   "false_alerts": 41,
+   "n": 2074,
+   "positives": 292
+  }
+ },
+ "fitted_pkl_sha256": "d37434a8fcaf239ea434c04334e50b45e0955f633012776818f5f16ee7a77c1e",
+ "panel_sha256": {
+  "synthetic-campaign-A": "b117c715b61083e41f1469d98e326c55e1f54a8d93ae628bfab74814ec5d22b4",
+  "synthetic-control-0": "1df9ea72d99e5f14f227fc8967ce6af925e2604719735e3cccfc1dafbee28603",
+  "synthetic-stress-B": "7b8c1241844624cf27d060be889006f8707a2d21419b4d789dc026712c4e746a"
+ },
+ "splits_sha256": {
+  "synthetic-campaign-A": "08a91ee8712058a65b8b594384e4f9e8627eb28fca6d03c5a4956c613985ef40",
+  "synthetic-control-0": "4a5daacbd89d59fb5ac2216d8b0fc75430fa0ea4024e751b6f4f8bcc0d81d112",
+  "synthetic-stress-B": "faa7ae4d0c5f6442f40734decbe3802e22b965458ed57379e444dce7c87dfd1c"
+ },
+ "features": [
+  "n_6h",
+  "n_24h",
+  "n_72h",
+  "flag_rate_6h",
+  "flag_rate_24h",
+  "flag_rate_72h",
+  "margin_mean_6h",
+  "margin_mean_24h",
+  "margin_mean_72h",
+  "margin_std_6h",
+  "margin_std_24h",
+  "margin_std_72h",
+  "margin_p90_24h",
+  "brightness_mean_24h",
+  "contrast_mean_24h",
+  "red_mean_24h",
+  "green_mean_24h",
+  "blue_mean_24h",
+  "brightness_z_24h",
+  "contrast_z_24h",
+  "ks_margin_24h_vs_14d",
+  "inference_ms_p95_24h",
+  "flag_rate_change_24h",
+  "reviewed_n_72h",
+  "reviewed_defect_rate_72h",
+  "review_backlog_n",
+  "review_backlog_oldest_h",
+  "hour_sin",
+  "hour_cos",
+  "dow_sin",
+  "dow_cos"
+ ],
+ "train_rows": 6456,
+ "validation_rows": 2074,
+ "test_rows_read": 0,
+ "selection_rule": "hyper-parameters and the candidate are chosen on VALIDATION only (PR-AUC, ties by Brier); probabilities calibrated on validation (isotonic) ; the decision threshold maximises F1 on validation and is then frozen",
+ "cpu_seconds": 300.0,
+ "wall_seconds": 98.0,
+ "peak_rss_mib": 364.8
+}
