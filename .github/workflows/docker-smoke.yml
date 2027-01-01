@@ -42,8 +42,8 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h / | tail -1
-      - name: Build the images needed without model artifacts (ms07, ms04, ms01, portal)
-        run: python docker/net4/net4.py build vq360-ms07 vq360-ms04-tracking vq360-ms04-registry vq360-ms01 vq360-frontend
+      - name: Build the images needed without model artifacts (ms07, ms04, data engineering, ms01, portal)
+        run: python docker/net4/net4.py build vq360-ms07 vq360-ms04-tracking vq360-ms04-registry visionquality360-data-engineering vq360-ms01 vq360-frontend
       - name: Start the demo (no model artifacts)
         run: python deploy/vq360.py start --profile demo --allow-missing-artifacts --no-build --force
       - name: Status
