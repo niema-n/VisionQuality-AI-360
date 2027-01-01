@@ -96,7 +96,8 @@ MONITORING_REPOSITORIES = ("vq360-ms05",)
 HARDENING = os.environ.get("L15C_HARDENING", "on") != "off" and IMAGE_TAG != "legacy"
 HARDENING_TAG = "net14"
 HARDENING_REPOSITORIES = ("vq360-ms02", "vq360-ms06")
-# L16.F.C: MS02 (configurable stream limit, explicit saturation errors), MS06 (precompiled bytecode, classified PDF errors)
+# L16.F.C: MS02 (configurable stream limit, explicit saturation errors), MS06 (precompiled bytecode,
+# classified PDF errors)
 # and the portal (operational default source, labels, catalogue states) ship in :net15.
 # L16.F.E: MS02 and MS06 lose system pip
 # and the portal gets the BusyBox fix in :net16; L15C_FINISH_TAG=net15 is the exact rollback to the previous tag, and

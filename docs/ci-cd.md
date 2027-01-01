@@ -49,3 +49,7 @@ Voir `docs/refactoring/l16-2-report.md` pour les résultats mesurés. **Non vér
 ## Étiquettes de sauvegarde
 
 `docker/migration/backup_main.py` ne déplace plus l'étiquette `:pre-net5`. Il crée désormais une étiquette **immuable** `pre-<nom du dossier de sauvegarde>` pour chaque image sauvegardée, et ne remplace jamais une étiquette existante.
+
+## Candidat PostgreSQL (L17.A.2)
+
+Le workflow manuel `postgres-candidate.yml` télécharge une image `postgres:17-bookworm` par digest, la scanne avec la politique bloquante (aucune exception nouvelle) et rejoue la suite MS07 sur PostgreSQL réel. Un run vert est la preuve requise avant d'épingler le digest dans les fichiers Compose ; l'épinglage reste un changement séparé et relu.

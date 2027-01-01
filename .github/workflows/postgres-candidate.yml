@@ -1,0 +1,58 @@
+# VisionQuality AI 360 - qualification of a PostgreSQL 17 image candidate (L17.A.2). Manual only: it changes nothing in the repository.
+# It pulls the image by digest, scans it with the blocking policy and runs the MS07 integration suite on it. A green run is the
+# evidence needed before pinning the digest in the Compose files; the pin itself is a separate, reviewed change.
+name: postgres-candidate
+on:
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: "Digest of the official postgres:17-bookworm candidate (sha256:...)"
+        required: true
+        default: "sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8"
+permissions: {}
+concurrency:
+  group: postgres-candidate
+  cancel-in-progress: false
+jobs:
+  candidate:
+    name: Scan and test the candidate image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      CANDIDATE: ${{ inputs.digest }}
+      IMAGE: postgres@${{ inputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Pull by digest and record the image
+        run: |
+          case "$CANDIDATE" in sha256:[0-9a-f][0-9a-f]*) ;; *) echo "not a sha256 digest"; exit 1;; esac
+          docker pull "$IMAGE"
+          docker image inspect "$IMAGE" --format 'id={{.Id}} created={{.Created}} os={{.Os}}/{{.Architecture}}' | tee candidate.txt
+          docker run --rm --entrypoint postgres "$IMAGE" --version | tee -a candidate.txt
+      - name: Scan the candidate (Trivy pinned by digest)
+        run: |
+          mkdir -p trivy-images
+          docker save "$IMAGE" -o "$RUNNER_TEMP/postgres-candidate.tar"
+          docker run --rm -v "$RUNNER_TEMP:/in:ro" -v "$PWD/trivy-images:/out" aquasec/trivy@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08 image --quiet --input /in/postgres-candidate.tar --scanners vuln --severity HIGH,CRITICAL --format json --output /out/postgres-candidate.json
+      - name: Blocking policy (no new exception)
+        run: python tools/ci/trivy_policy.py trivy-images
+      - name: MS07 integration tests on the candidate (real PostgreSQL, no skip accepted)
+        # The Compose file names postgres:17-bookworm: the candidate is given that local name on this runner only.
+        run: |
+          docker tag "$IMAGE" postgres:17-bookworm
+          python tools/ci/ms07_postgres.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: postgres-candidate
+          path: |
+            candidate.txt
+            trivy-images
+          retention-days: 30

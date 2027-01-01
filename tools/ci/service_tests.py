@@ -15,8 +15,10 @@ No volume, model, secret or network of a running stack is used; images are tagge
 # ruff: noqa: E501
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +44,7 @@ SERVICES: dict[str, dict[str, Any]] = {
     "ms06": {"context": "services/ms06-assistant", "mode": "runtime", "pip": ["pytest", "httpx"], "service_mount": True},
     "ms07": {"context": "services/ms07-authentication", "mode": "target"},
 }
+TEST_BASE = "python:3.13-slim-bookworm"  # same base as the MS06 runtime; only used to fetch the test packages
 PIP = "P=pip; [ -x /usr/local/bin/pip ] && P=/usr/local/bin/pip; $P"  # POSIX sh (dash): no command substitution tricks
 
 
@@ -87,7 +90,19 @@ def service(name: str) -> int:
     else:
         mounts = ["-v", f"{(REPO / spec['context']).as_posix()}:/svc:ro"]
         workdir, python = "/svc", 'PYTHONPATH="$PYTHONPATH:/tmp/pt:/svc"' + extra
-    script = f"{PIP} install -q --target /tmp/pt {packages} >/dev/null && {python} PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider {selected}"
+    if run(["docker", "run", "--rm", "--entrypoint", "sh", image, "-c", "command -v pip >/dev/null"]) == 0:
+        install = f"{PIP} install -q --target /tmp/pt {packages} >/dev/null && "
+    else:
+        # L16.F.E: the runtime images have no pip: fetch the test packages with a throw-away pip into a host folder.
+        folder = tempfile.mkdtemp(prefix="vq360-pt-")
+        os.chmod(folder, 0o777)
+        fetch = f"pip install -q --no-cache-dir --target /tmp/pt {packages} >/dev/null"
+        code = run(["docker", "run", "--rm", "--entrypoint", "sh", "-v", f"{Path(folder).as_posix()}:/tmp/pt", TEST_BASE, "-c", fetch])
+        if code:
+            return code
+        mounts = [*mounts, "-v", f"{Path(folder).as_posix()}:/tmp/pt:ro"]
+        install = ""
+    script = f"{install}{python} PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider {selected}"
     return run(["docker", "run", "--rm", "--entrypoint", "sh", *mounts, "-w", workdir, image, "-c", script])
 
 

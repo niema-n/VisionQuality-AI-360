@@ -128,6 +128,14 @@ def mlops():
         panel("Part de colonnes en dérive", "timeseries", [(f"max by (product, family, data_origin) (vq360_quality_drift_share{{{ORIGIN}}})", "{{product}} {{family}} {{data_origin}}")], 12, 21, 12, 7, "percentunit"),
         panel("Enregistrements par origine", "timeseries", [(f"sum by (product, data_origin) (vq360_quality_records{{{ORIGIN}}})", "{{product}} {{data_origin}}")], 0, 28, 12, 7),
         panel("Rapports prédictifs (expérimentaux)", "timeseries", [("sum by (status) (vq360_quality_predictive_reports_recorded)", "{{status}}")], 12, 28, 12, 7),
+        panel("Couverture des labels humains", "timeseries", [(f"max by (product, data_origin) (vq360_quality_label_coverage_ratio{{{ORIGIN}}})", "{{product}} {{data_origin}}")], 0, 35, 12, 7, "percentunit",
+              "Part des faits portant un label définitif. Les labels de qualification ne sont pas des revues humaines."),
+        panel("États de labellisation", "timeseries", [(f"sum by (product, state, data_origin) (vq360_quality_labelled_records{{{ORIGIN}}})", "{{product}} {{state}} {{data_origin}}")], 12, 35, 12, 7, "short",
+              "reviewed / pending / unresolved ; abstained compte tous les cas renvoyés à l'humain."),
+        panel("Matrice de confusion (décisions du modèle contre labels)", "timeseries", [(f"sum by (product, cell, data_origin) (vq360_quality_confusion_records{{{ORIGIN}}})", "{{product}} {{cell}} {{data_origin}}")], 0, 42, 12, 7, "short",
+              "Les abstentions sont des cellules séparées, jamais des prédictions."),
+        panel("Précision, rappel, FPR, exactitude (cas décidés et labellisés)", "timeseries", [(f"max by (product, metric, data_origin) (vq360_quality_performance_ratio{{{ORIGIN}}})", "{{product}} {{metric}} {{data_origin}}")], 12, 42, 12, 7, "percentunit",
+              "Absent tant qu'aucun cas décidé n'est labellisé. Aucun seuil de modèle n'est modifié."),
     ], origin_var=True, tags=("mlops",))
 
 
