@@ -55,7 +55,8 @@ EVIDENCE_DIR = Path(os.environ.get("VQ360_EVIDENCE_DIR", REPO / "evidence"))
 DATASETS_DIR = Path(os.environ.get("VQ360_DATASETS_DIR", REPO / "datasets"))
 REPORTS_DIR = Path(os.environ.get("VQ360_REPORTS_DIR", REPO / "evidence/ms03-l06/reports"))
 EXCLUDED_HASHES = Path(os.environ.get("VQ360_EXCLUDED_HASHES", REPO / "evidence/ms01-l11/excluded-sha256.txt"))
-IDENTITIES = REPO / "evidence" / "ms00-l15" / "isolated-bundle" / "technical-identities.json"
+# Tracked copy next to this tool (no secret value inside): the evidence/ folder is not part of the delivery snapshot.
+IDENTITIES = Path(__file__).resolve().parent / "technical-identities.json"
 
 # L16.1: with VQ360_OBSERVABILITY=1 every API container reads the Prometheus scrape token (a bearer secret, never the
 # users' JWT) from a read-only file; without it /metrics answers 404 (fail-closed). Project key -> API service names.

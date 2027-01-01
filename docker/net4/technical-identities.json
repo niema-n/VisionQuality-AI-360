@@ -1,0 +1,21 @@
+{
+  "stack": "vq360-l15b-verify",
+  "ms07_api": "http://127.0.0.1:9234",
+  "auth_network": "vq360-l15b-verify-auth",
+  "secret_directory": "services/visionquality-frontend/deploy/.state/vq360-l15b-verify/secrets",
+  "secret_values_included": false,
+  "identities": [
+    {"client_id": "svc-ms01-workflow", "audience": "vq360-ms07-ms01-introspection", "scopes": ["sessions:introspect:ms01"], "secret_file": "svc-ms01-workflow", "token_endpoint": "authority"},
+    {"client_id": "svc-ms01-vision", "audience": "vq360-ms02", "scopes": ["inspections:create"], "secret_file": "svc-ms01-vision", "token_endpoint": "public"},
+    {"client_id": "svc-ms01-models", "audience": "vq360-ms04", "scopes": ["models:read"], "secret_file": "svc-ms01-models", "token_endpoint": "public"},
+    {"client_id": "svc-ms02-registry", "audience": "vq360-ms04", "scopes": ["models:read"], "secret_file": "svc-ms02-registry", "token_endpoint": "public"},
+    {"client_id": "svc-ms03-publication", "audience": "vq360-ms07-ms03-introspection", "scopes": ["sessions:introspect:ms03"], "secret_file": "svc-ms03-publication", "token_endpoint": "authority"},
+    {"client_id": "svc-ms04-governance", "audience": "vq360-ms07-ms04-introspection", "scopes": ["sessions:introspect:ms04"], "secret_file": "svc-ms04-governance", "token_endpoint": "authority"},
+    {"client_id": "svc-ms05-quality", "audience": "vq360-ms07-ms05-introspection", "scopes": ["sessions:introspect:ms05"], "secret_file": "svc-ms05-quality", "token_endpoint": "authority"},
+    {"client_id": "svc-ms05-analytics", "audience": "vq360-ms01", "scopes": ["inspections:analytics"], "secret_file": "svc-ms05-analytics", "token_endpoint": "public"}
+  ],
+  "prefect": {"credential_file": "prefect-auth", "format": "username:password", "value_included": false},
+  "authority_listener": "healthy",
+  "result": "GO for isolated technical identity bundle; eight JWT signatures, audiences, permissions, and TTLs verified; Prefect credential generated",
+  "generated_on": "2026-12-21"
+}

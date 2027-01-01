@@ -4,7 +4,7 @@ Checkpoint resumed from `5d03c18e` on 2026-12-21. This is a local restore bundle
 
 ## Technical identities
 
-Eight least-privilege service identities are provisioned in the isolated `vq360-l15b-verify` MS07 authority. Public and internal authority paths verified JWT signatures, issuer, audiences, permission scopes and TTLs for all eight. The non-secret identity map is in `evidence/ms00-l15/isolated-bundle/technical-identities.json`; token-check receipts are in the ignored local `evidence/ms00-l15/isolated-bundle/identity-token-checks.json`.
+Eight least-privilege service identities are provisioned in the isolated `vq360-l15b-verify` MS07 authority. Public and internal authority paths verified JWT signatures, issuer, audiences, permission scopes and TTLs for all eight. The non-secret identity map is in `docker/net4/technical-identities.json (copy of the L15 evidence manifest, which is not delivered)`; token-check receipts are in the ignored local `evidence/ms00-l15/isolated-bundle/identity-token-checks.json`.
 
 Credential files and session CA material remain under `services/visionquality-frontend/deploy/.state/vq360-l15b-verify/`, with restrictive Windows ACLs. No values are recorded in Git. The Prefect bootstrap credential is also generated in this private state.
 
