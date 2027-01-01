@@ -22,8 +22,8 @@ def test_destination_must_be_outside_the_project_and_empty(tmp_path):
 
 def test_provenance_states_the_snapshot_and_the_third_party_parts():
     text = pd.provenance("abc1234", 700)
-    assert "abc1234" in text and "new history" in text and "anomalib==2.9.0" in text and "third_party/anomalib" in text
-    assert "not claim" in text
+    assert "abc1234" in text and "new history" in text and "anomalib==2.9.0" in text and "not in this" in text
+    assert "not claim" in text and "third_party" not in text
 
 
 def test_refresh_replaces_only_an_uncommitted_snapshot_of_the_tool(tmp_path):

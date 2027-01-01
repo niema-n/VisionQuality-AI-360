@@ -57,7 +57,7 @@ Tout ce qui suit a été écrit pour ce projet (voir le code sous `services/`, `
 
 ## Composants tiers
 
-- **Anomalib** (Apache-2.0, © Intel Corporation et contributeurs) fournit le moteur d'anomalie (PatchCore, PaDiM) comme **bibliothèque externe figée** (`anomalib==2.9.0`, image `docker/ms02-base`). Son code source n'est plus dans ce dépôt (l'historique Git le conserve). Voir [NOTICE](NOTICE) et `third-party-programs.txt`.
+- **Anomalib** (Apache-2.0, © Intel Corporation et contributeurs) fournit le moteur d'anomalie (PatchCore, PaDiM) comme **bibliothèque externe figée** (`anomalib==2.9.0`, image `docker/ms02-base`). Son code source n'est pas dans ce dépôt : il est installé depuis PyPI dans l'image de base. Voir [NOTICE](NOTICE) et [PROVENANCE.md](PROVENANCE.md).
 - PyTorch, OpenVINO, scikit-learn, FastAPI, MLflow, CVAT, Ultralytics (AGPL-3.0, usage exploratoire académique), Ollama, etc. Leurs licences restent les leurs.
 
 ## Prérequis
@@ -203,7 +203,7 @@ Conteneurs: 1,7 Gio de RAM; lanceur: 4 Go libres exigés (profil full: 6 Go), 15
 - **Validé (Windows 11, Docker Desktop, CPU)** : profils `demo` et `full` démarrés depuis un clone vierge local avec artefacts importés ; 7 microservices, MLflow, Prefect, DVC, rollback positif sur un produit de qualification, assistant MS06 avec Qwen3-VL ; inspections Bottle/Metal Nut avec provenance du registre, Screw en revue humaine ; 150 scores de référence identiques à chaque migration. Détail : `docs/refactoring/dep2b-report.md`.
 - **Non validé** : Linux natif et macOS (seul Ubuntu 24.04 sous WSL2 est qualifié), catalogue MS03 peuplé avec des données réelles, livraison à un tiers (les poids PatchCore dérivés de MVTec AD ne sont pas redistribuables tant que MVTec n'a pas répondu).
 - Aucune reconnaissance mécanique qualifiée ; l'entraînement du détecteur de fixations est exploratoire et académique (arbitrage Bolt/Screw par IA, non indépendant) ; les workflows GitHub Actions ont été exécutés sur GitHub (dépôt privé de livraison) : `ci`, `security`, `docker-smoke`, `ci-heavy` et `release-manual` verts après correction de défauts de portabilité, `postgres-candidate` rouge à dessein (CVE `gosu` corrigeable, non exempté) (`docs/ci-cd.md`) ; Kubernetes, kind et Terraform ont été qualifiés avec réserves documentées (profil léger, puis profil complet par étapes : `docs/kubernetes.md`, `docs/refactoring/dep3b2c-report.md`) ; Feast n'est pas réalisé ; Prometheus, Alertmanager et Grafana sont déployés en option dans la pile principale (`docs/observability/README.md`, Grafana sur `http://127.0.0.1:3300`, démarrage portable avec `--with-observability`) ; matrice : `docs/pedagogical-compliance.md`.
-- **Matériel tiers dans le dépôt** : `third_party/anomalib/` (tests de compatibilité d'Anomalib, Apache-2.0) est isolé du produit ; voir [NOTICE](NOTICE).
+- **Provenance** : ce dépôt est un instantané de livraison à historique propre ; aucun fichier d'Anomalib n'y est embarqué. Voir [PROVENANCE.md](PROVENANCE.md).
 
 ## Documentation
 

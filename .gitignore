@@ -12,7 +12,6 @@ tmp*
 
 # VENV
 .python-version
-.anomalib
 .toxbase
 
 # IDE (the portable VS Code settings are tracked; everything else in .vscode stays local)
@@ -255,7 +254,6 @@ kubeconfig
 
 # --- Test fixtures: small SYNTHETIC structured data only, and only under test trees
 # Re-included types: parquet, npy/npz, h5, pkl/joblib, db/sqlite, onnx (tiny models).
-!third_party/anomalib/tests/**/fixtures/**
 # ...but never real model weights, real footage or archives, even inside fixtures
 **/fixtures/**/*.ckpt
 **/fixtures/**/*.pt

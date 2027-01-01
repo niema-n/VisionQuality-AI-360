@@ -39,10 +39,5 @@ target-version = "py313"
 [tool.ruff.lint]
 select = ["B", "E", "F", "I", "UP", "W"]
 
-[tool.ruff.lint.per-file-ignores]
-# Upstream Anomalib compatibility tests keep their original style (Apache-2.0, Intel Corporation).
-"third_party/anomalib/tests/**" = ["B", "E", "I", "UP", "W"]
-
 [tool.pytest.ini_options]
-# Upstream compatibility tests run in docker via docker/ms02-base/run_library_tests.sh.
 addopts = ""
