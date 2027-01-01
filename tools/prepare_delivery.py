@@ -128,6 +128,33 @@ DELIVERY_EDITS: dict[str, list[tuple[str, str]]] = {
     ],
 }
 
+# L17.B.2quinquies: the public README points to the public repository and no longer speaks of the private repository or of the
+# former Anomalib virtual environment of the author's machine.
+DELIVERY_EDITS["README.md"] += [
+    (
+        "git clone <url-du-dépôt-privé>\ncd VisionQuality-AI-360\n.\\start.ps1",
+        "git clone https://github.com/niema-n/VisionQuality-AI-360.git\ncd VisionQuality-AI-360\n.\\start.ps1",
+    ),
+    (
+        "git clone <url-du-dépôt-privé>\ncd VisionQuality-AI-360\nbash start.sh",
+        "git clone https://github.com/niema-n/VisionQuality-AI-360.git\ncd VisionQuality-AI-360\nbash start.sh",
+    ),
+    (
+        "3. **Ancien `.venv` (Anomalib)** : hérité, vide de paquets, **à ne plus utiliser** ; il peut être supprimé par son propriétaire une fois le nouvel environnement validé.",
+        "3. **Un dossier `.venv` préexistant** n'est pas utilisé par le projet : n'utilisez que `.venv-vq360`.",
+    ),
+    (
+        "Poetry réutiliserait un dossier `.venv` (l'ancien environnement Anomalib s'il existe).",
+        "Poetry réutiliserait un éventuel dossier `.venv` existant.",
+    ),
+    (
+        "si un ancien choix `anomalib` est mémorisé par votre espace de travail.",
+        "si un ancien choix est mémorisé par votre espace de travail.",
+    ),
+    ("exécutés sur GitHub dans le dépôt privé de livraison :", "exécutés sur GitHub dans le dépôt de livraison :"),
+    ("(dépôt privé de livraison)", "(dépôt de livraison)"),
+]
+
 
 def remove(path: Path) -> None:
     if path.is_dir():

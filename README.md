@@ -78,7 +78,7 @@ Tout ce qui suit a été écrit pour ce projet (voir le code sous `services/`, `
 Windows (PowerShell) :
 
 ```powershell
-git clone <url-du-dépôt-privé>
+git clone https://github.com/niema-n/VisionQuality-AI-360.git
 cd VisionQuality-AI-360
 .\start.ps1            # profil demo ; .\start.ps1 -Profile full ; .\start.ps1 -Doctor pour vérifier seulement
 .\stop.ps1             # arrêt propre, sans supprimer les volumes
@@ -89,7 +89,7 @@ Si PowerShell refuse le script : `powershell -NoProfile -ExecutionPolicy RemoteS
 Linux / macOS :
 
 ```bash
-git clone <url-du-dépôt-privé>
+git clone https://github.com/niema-n/VisionQuality-AI-360.git
 cd VisionQuality-AI-360
 bash start.sh            # profil demo ; bash start.sh --profile full ; bash start.sh doctor
 bash stop.sh
@@ -141,7 +141,7 @@ Trois niveaux distincts :
 
 1. **Environnements Docker** : chaque service construit son propre environnement à partir de son `pyproject.toml` et de son `uv.lock` (versions qualifiées, non modifiées). `uv` y est l'outil de verrouillage ; Poetry n'y est pas utilisé.
 2. **Environnement local** (outils du dépôt : lint, tests ciblés des outils de déploiement, parcours navigateur facultatifs) : `.venv-vq360`, nommé `visionquality-ai-360`, déclaré une seule fois dans le `pyproject.toml` racine (`[dependency-groups]`).
-3. **Ancien `.venv` (Anomalib)** : hérité, vide de paquets, **à ne plus utiliser** ; il peut être supprimé par son propriétaire une fois le nouvel environnement validé.
+3. **Un dossier `.venv` préexistant** n'est pas utilisé par le projet : n'utilisez que `.venv-vq360`.
 
 Avec `venv` (Python 3.12 ou 3.13 ; sous Windows préférez un Python installé depuis python.org, dont l'exécutable est signé : voir Dépannage) :
 
@@ -161,9 +161,9 @@ python3.12 -m venv .venv-poetry && .venv-poetry/bin/pip install "poetry>=2.2,<3"
 python tools/check_local_locks.py                             # échoue si poetry.lock et requirements-local.lock.txt divergent
 ```
 
-Ne configurez pas `virtualenvs.in-project` : Poetry réutiliserait un dossier `.venv` (l'ancien environnement Anomalib s'il existe). Poetry crée son environnement dans son cache ; `.venv-vq360` reste l'environnement `venv`.
+Ne configurez pas `virtualenvs.in-project` : Poetry réutiliserait un éventuel dossier `.venv` existant. Poetry crée son environnement dans son cache ; `.venv-vq360` reste l'environnement `venv`.
 
-VS Code : le dépôt fournit `.vscode/settings.json` (interpréteur `.venv-vq360`) ; choisissez une fois « Python: Select Interpreter » → `visionquality-ai-360` si un ancien choix `anomalib` est mémorisé par votre espace de travail. Les scripts de démarrage n'ont besoin d'aucun environnement virtuel.
+VS Code : le dépôt fournit `.vscode/settings.json` (interpréteur `.venv-vq360`) ; choisissez une fois « Python: Select Interpreter » → `visionquality-ai-360` si un ancien choix est mémorisé par votre espace de travail. Les scripts de démarrage n'ont besoin d'aucun environnement virtuel.
 
 ## Tests ciblés
 
@@ -174,7 +174,7 @@ python tools/ci/service_tests.py ms05                                 # tests d'
 python tools/ci/check_workflows.py                                    # politique des workflows GitHub Actions
 ```
 
-Intégration continue : `docs/ci-cd.md` (six workflows, exécutés sur GitHub dans le dépôt privé de livraison : `docs/refactoring/l17a2-github-ci-qualification.md`). Kubernetes, kind et Terraform : `docs/kubernetes.md`.
+Intégration continue : `docs/ci-cd.md` (six workflows, exécutés sur GitHub dans le dépôt de livraison : `docs/refactoring/l17a2-github-ci-qualification.md`). Kubernetes, kind et Terraform : `docs/kubernetes.md`.
 
 ## Résolution des erreurs courantes
 
@@ -202,7 +202,7 @@ Conteneurs: 1,7 Gio de RAM; lanceur: 4 Go libres exigés (profil full: 6 Go), 15
 
 - **Validé (Windows 11, Docker Desktop, CPU)** : profils `demo` et `full` démarrés depuis un clone vierge local avec artefacts importés ; 7 microservices, MLflow, Prefect, DVC, rollback positif sur un produit de qualification, assistant MS06 avec Qwen3-VL ; inspections Bottle/Metal Nut avec provenance du registre, Screw en revue humaine ; 150 scores de référence identiques à chaque migration. Détail : `docs/refactoring/dep2b-report.md`.
 - **Non validé** : Linux natif et macOS (seul Ubuntu 24.04 sous WSL2 est qualifié), catalogue MS03 peuplé avec des données réelles, livraison à un tiers (les poids PatchCore dérivés de MVTec AD ne sont pas redistribuables tant que MVTec n'a pas répondu).
-- Aucune reconnaissance mécanique qualifiée ; l'entraînement du détecteur de fixations est exploratoire et académique (arbitrage Bolt/Screw par IA, non indépendant) ; les workflows GitHub Actions ont été exécutés sur GitHub (dépôt privé de livraison) : `ci`, `security`, `docker-smoke`, `ci-heavy` et `release-manual` verts après correction de défauts de portabilité, `postgres-candidate` rouge à dessein (CVE `gosu` corrigeable, non exempté) (`docs/ci-cd.md`) ; Kubernetes, kind et Terraform ont été qualifiés avec réserves documentées (profil léger, puis profil complet par étapes : `docs/kubernetes.md`, `docs/refactoring/dep3b2c-report.md`) ; Feast n'est pas réalisé ; Prometheus, Alertmanager et Grafana sont déployés en option dans la pile principale (`docs/observability/README.md`, Grafana sur `http://127.0.0.1:3300`, démarrage portable avec `--with-observability`) ; matrice : `docs/pedagogical-compliance.md`.
+- Aucune reconnaissance mécanique qualifiée ; l'entraînement du détecteur de fixations est exploratoire et académique (arbitrage Bolt/Screw par IA, non indépendant) ; les workflows GitHub Actions ont été exécutés sur GitHub (dépôt de livraison) : `ci`, `security`, `docker-smoke`, `ci-heavy` et `release-manual` verts après correction de défauts de portabilité, `postgres-candidate` rouge à dessein (CVE `gosu` corrigeable, non exempté) (`docs/ci-cd.md`) ; Kubernetes, kind et Terraform ont été qualifiés avec réserves documentées (profil léger, puis profil complet par étapes : `docs/kubernetes.md`, `docs/refactoring/dep3b2c-report.md`) ; Feast n'est pas réalisé ; Prometheus, Alertmanager et Grafana sont déployés en option dans la pile principale (`docs/observability/README.md`, Grafana sur `http://127.0.0.1:3300`, démarrage portable avec `--with-observability`) ; matrice : `docs/pedagogical-compliance.md`.
 - **Provenance** : ce dépôt est un instantané de livraison à historique propre ; aucun fichier d'Anomalib n'y est embarqué. Voir [PROVENANCE.md](PROVENANCE.md).
 
 ## Documentation
