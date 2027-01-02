@@ -195,7 +195,12 @@ def derived_overrides(key: str, spec: dict) -> list[str]:
             if repository == WORKBENCH_REPOSITORY:
                 wanted = WORKBENCH_TAG
             elif FINISH and repository in FINISH_REPOSITORIES:
-                wanted = PORTAL_TAG if repository == "vq360-frontend" else ASSISTANT_TAG if repository == "vq360-ms06" else FINISH_TAG
+                if repository == "vq360-frontend":
+                    wanted = PORTAL_TAG
+                elif repository == "vq360-ms06":
+                    wanted = ASSISTANT_TAG
+                else:
+                    wanted = FINISH_TAG
             elif MONITORING and repository in MONITORING_REPOSITORIES:
                 wanted = MONITORING_TAG
             elif HARDENING and repository in HARDENING_REPOSITORIES:
