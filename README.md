@@ -2,7 +2,7 @@
 
 Plateforme d'inspection visuelle industrielle à sept microservices, avec un portail web, une gouvernance des modèles et une revue humaine obligatoire pour les décisions à risque. Projet académique.
 
-> **État honnête du projet.** Les fonctions marquées « opérationnel » ont été qualifiées sur le poste de l'auteur (Windows 11, Docker Desktop, CPU). La pile principale tourne sur des images `:net11` à `:net17` selon le service (portail `:net17`, détail dans [`docs/technical/`](docs/technical/01-architecture.md)) construites depuis les fichiers suivis. Les profils `demo` et `full` ont été démarrés depuis un **clone vierge sous Windows** ; Ubuntu 24.04 sous WSL2 et la validation TLS stricte du navigateur sont qualifiés ; l'entraînement du détecteur de fixations est **exploratoire** et non qualifié scientifiquement ; Linux natif et macOS ne sont pas validés (voir [Limites](#limites-et-état-de-validation)).
+> **État honnête du projet.** Les fonctions marquées « opérationnel » ont été qualifiées sur le poste de l'auteur (Windows 11, Docker Desktop, CPU). La pile principale tourne sur des images `:net7` à `:net22` selon le service (portail `:net21`, assistant MS06 `:net22`, détail dans [`docs/technical/`](docs/technical/01-architecture.md)) construites depuis les fichiers suivis. Les profils `demo` et `full` ont été démarrés depuis un **clone vierge sous Windows** ; Ubuntu 24.04 sous WSL2 et la validation TLS stricte du navigateur sont qualifiés ; l'entraînement du détecteur de fixations est **exploratoire** et non qualifié scientifiquement ; Linux natif et macOS ne sont pas validés (voir [Limites](#limites-et-état-de-validation)).
 
 ## Vue d'ensemble
 
@@ -194,9 +194,30 @@ Intégration continue : `docs/ci-cd.md` (six workflows, exécutés sur GitHub da
 
 ## Mesures de qualification (profil demo, Windows, hôte chargé)
 
-Pile principale du poste de l'auteur (24 conteneurs sains, 11 cibles Prometheus sur 11, 150 scores de référence et 35 fichiers gelés identiques à chaque migration) : portail `:net17`, MS02 et MS06 `:net16`, MS05 `:net13`, MS07 `:net12`, MS01, MS03 et registre MS04 `:net11`. Retour arrière exercé pour chaque migration (dernier : portail `net17` vers `net16`, `docs/refactoring/l16fg-final-closure.md`).
+Pile principale du poste de l'auteur (24 conteneurs sains, 11 cibles Prometheus sur 11 et 35 fichiers gelés identiques ; 150 scores de référence identiques à chaque migration jusqu'à la version précédente, **non rejoués pour la version finale**) : portail `:net21`, assistant MS06 `:net22`, MS02 `:net16`, MS05 `:net13`, MS07 `:net12`, MS01, MS03 et registre MS04 `:net11`, suivi MS04 `:net7`, atelier Data Studio `:net18`. Retour arrière : `L15C_PORTAL_TAG=net20 L15C_ASSISTANT_TAG=net20 python services/visionquality-frontend/deploy/l15c_stack.py up ms06 portal` (`docs/refactoring/final-go-report.md`).
 
 Conteneurs: 1,7 Gio de RAM; lanceur: 4 Go libres exigés (profil full: 6 Go), 15 Go de disque; inférence via la passerelle p50 0,8 à 1,2 s, p95 1,7 à 3,8 s sous charge; 5 campagnes consécutives sans erreur (`docs/refactoring/dep2b-report.md`). Les parcours navigateur de la pile principale sont joués dans Chrome en TLS strict, avec le CA local importé dans le magasin de l'utilisateur (procédure et retrait : `docs/refactoring/dep3a3-report.md`) ; sur une autre machine ce CA doit être importé de la même façon. Linux : profil `demo` démarré, arrêté, redémarré et vérifié sous Ubuntu 24.04 WSL2 (`docs/linux-wsl.md`). Profil full (clone vierge, hôte avec ~4 Go libres, `-Force`): 19 conteneurs sains, 2,6 à 2,8 Gio de RAM de conteneurs (+2 Go pour Ollama), démarrage 6 à 8 min (images en cache), 7 microservices et assistant qualifiés; catalogue MS03 sans donnée tant que rien n'est publié ; la pile principale contient une seule publication, un jeu **synthétique** CC0 (`synthetic-disc`, sans valeur scientifique), faite par le publisher (voir ci-dessous).
+
+## Modules du portail validés (version finale)
+
+Douze modules sont **fonctionnellement validés, chacun dans son périmètre** (`docs/refactoring/final-go-report.md`). Une validation fonctionnelle n'est ni une qualification scientifique ni une validation physique.
+
+| # | Module | Verdict fonctionnel | Limite |
+|---|---|---|---|
+| 1 | Vue d'ensemble | GO | provenance des inspections historiques non séparable |
+| 2 | Catalogue produits | GO | fixtures de qualification séparées des produits métier |
+| 3 | Inspection image | GO | Screw : revue humaine obligatoire ; un score sous le seuil n'est jamais une conformité |
+| 4 | Inspection en direct | **GO en simulation mono-flux** | capacité multi-clients partiellement qualifiée : à trois clients simultanés la poignée de main WebSocket échoue parfois, cause non démontrée ; aucune validation physique |
+| 5 | Historique et révisions | GO | étiquettes de qualification distinctes des revues humaines |
+| 6 | Active Learning (export d'annotations) | GO | |
+| 7 | Quality Intelligence | GO | prévision évaluée seulement en simulation |
+| 8 | Qualité prédictive | GO fonctionnel | **NO-GO scientifique conservé**, modèle expérimental non promu |
+| 9 | Data Studio | GO | couches Bronze et Silver non exposées par l'API MS03 |
+| 10 | ML Studio | GO | approbation d'une version non approuvée non rejouée |
+| 11 | Assistant IA | GO | modèle Qwen3-VL 2B local, réponses rédigées depuis des outils en lecture seule |
+| 12 | Administration | GO | cycle complet des clés d'API prouvé en pile isolée |
+
+Réserves de la version finale : 150 scores de référence non rejoués (RAM insuffisante, script de rejeu non suivi), reprise des sessions vidéo après redémarrage non rejouée dans cette phase, script `l16fg_browser.py` corrigé mais non réexécuté, collecte webcam physique en attente.
 
 ## Limites et état de validation
 

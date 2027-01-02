@@ -1,0 +1,157 @@
+{
+ "import_valid_archive": {
+  "notice": "Pandera validé\nVersion DVC\n3d089aa4057e5c70",
+  "version_prefix": "3d089aa4057e5c70",
+  "row_text": "qa_l16ff_import\tSynthétique\tevaluation 10 · train 5 · validation 5\t3d089aa4057e5c70\t2b5234bfa67a916a997361d582c8303d.dir",
+  "synthetic_badge": true
+ },
+ "import_invalid_archive": {
+  "error_shown": true,
+  "text": "La demande contient des valeurs non conformes. (release_validation_failed)",
+  "bad_row_present": false
+ },
+ "publication_from_portal": {
+  "dataset": "synthetic-disc",
+  "gold_prefix": "5a0c219f",
+  "visible_messages": [
+   "La demande a échoué. (HTTP 502)"
+  ]
+ },
+ "data_role_faults": {
+  "faults": []
+ },
+ "data_studio_visibility": {
+  "viewer": {
+   "page": false
+  },
+  "operator": {
+   "page": false
+  },
+  "quality": {
+   "page": false
+  },
+  "ml": {
+   "page": true,
+   "import_form": false,
+   "publish_form": false
+  },
+  "admin": {
+   "page": true,
+   "import_form": true,
+   "publish_form": true
+  }
+ },
+ "annotation_export": {
+  "viewer": {
+   "page": true,
+   "button": false
+  },
+  "operator": {
+   "page": true,
+   "button": false
+  },
+  "quality": {
+   "page": true,
+   "button": true,
+   "filename": "annotations-vq360.json",
+   "bytes": 5105,
+   "top_level": "dict",
+   "keys": [
+    "annotations",
+    "format"
+   ],
+   "count": 7,
+   "has_secret_like": false
+  },
+  "ml": {
+   "page": false
+  },
+  "data": {
+   "page": false
+  },
+  "admin": {
+   "page": true,
+   "button": true,
+   "filename": "annotations-vq360.json",
+   "bytes": 5105,
+   "top_level": "dict",
+   "keys": [
+    "annotations",
+    "format"
+   ],
+   "count": 7,
+   "has_secret_like": false
+  }
+ },
+ "ml_studio_controls": {
+  "controls_viewer": {
+   "page": false
+  },
+  "controls_operator": {
+   "page": false
+  },
+  "controls_data": {
+   "page": false
+  },
+  "controls_ml": {
+   "page": true,
+   "deploy": false,
+   "rollback": false,
+   "approve": false
+  },
+  "controls_quality": {
+   "page": true,
+   "deploy": false,
+   "rollback": false,
+   "approve": true
+  },
+  "controls_admin": {
+   "page": true,
+   "deploy": true,
+   "rollback": true,
+   "approve": false
+  }
+ },
+ "ml_studio_quality_approval": {
+  "versions_offered": [
+   "Sélectionner",
+   "PatchCore v1 · Approuvé",
+   "PatchCore v2 · Approuvé"
+  ],
+  "generation_after": null,
+  "messages": [
+   "Fixture QA\nCe produit a été créé par les essais automatiques : ses modèles sont entraînés sur des données synthétiques et n’appartiennent pas au périmètre métier.",
+   "Petit jeu synthétique de qualification (— images) : il valide la chaîne technique, pas une performance industrielle.",
+   "L’opération est en conflit avec l’état actuel. Actualisez les données. (invalid_transition)"
+  ]
+ },
+ "ml_studio_ui_flow": {
+  "product": "qa_l15_323265",
+  "steps": [
+   [
+    "start",
+    null,
+    ""
+   ],
+   [
+    "deploy v1",
+    "1",
+    "Génération 1 · Déploiement → PatchCore v1 02/01/2027 02:02  L16.F.F qu"
+   ],
+   [
+    "deploy v2",
+    "2",
+    "Génération 2 · Déploiement → PatchCore v2 02/01/2027 02:02 · précédent"
+   ],
+   [
+    "rollback",
+    "3",
+    "Génération 3 · Retour arrière → PatchCore v1 02/01/2027 02:02 · précéd"
+   ]
+  ]
+ },
+ "ml_studio_screw": {
+  "nogo_badge": true,
+  "deploy_button": 0
+ }
+}

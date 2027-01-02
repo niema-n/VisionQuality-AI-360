@@ -1,0 +1,97 @@
+{
+ "Q1": {
+  "latency_s": 5.2,
+  "chars": 3595,
+  "tables": 3,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | 5 produits métier sont disponibles : Bouteille (bottle), Capsule en céramique (ceramic_cap), Écrou métallique (metal_nut), Vis (screw), Brosse à dents (toothbrush). |  | Sans modèle enregistré : Capsule en céramique, Brosse à dents. |  | Bouteille : AUROC officiel : PatchCore 1,000 · PaDiM 0,981 · Baseline classique 0,967. PatchCore est le modèle déployé en environnement expérimental pour Bouteille et le registre le désigne comme candidat ; il obtient le meilleur AUROC officiel. Les objectifs du registre (AUROC, rappel, FPR, latence) sont atteints sur l’évaluation officielle. Cette co",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (3 jeux de données, 3 sources)"
+ },
+ "Q2": {
+  "latency_s": 14.6,
+  "chars": 1374,
+  "tables": 1,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | 3 modèles du registre concernent les produits demandés. |  | Bouteille : AUROC officiel : PatchCore 1,000 · PaDiM 0,981 · Baseline classique 0,967. PatchCore est le modèle déployé en environnement expérimental pour Bouteille et le registre le désigne comme candidat ; il obtient le meilleur AUROC officiel. Les objectifs du registre (AUROC, rappel, FPR, latence) sont atteints sur l’évaluation officielle. Cette consultation ne contient pas le motif rédigé du déploiement : il figure dans l’historique de déploiement de ML Studio. Qualification scientifique : preuves rétrospectives, con",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (1 jeu de données, 1 source)"
+ },
+ "Q4": {
+  "latency_s": 7.2,
+  "chars": 965,
+  "tables": 1,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | 3 alertes ouvertes (Retard de revue humaine). Aucune action automatique n’est déclenchée : chaque alerte attend une décision humaine. |  | 4 alertes résolues ou acquittées non détaillées. |  | Alertes ouvertes | Produit\tGravité\tType\tCause\tOuverte depuis | Bouteille\tAvertissement\tRetard de revue humaine\t73 inspections attendent une révision humaine, la plus ancienne depuis 156 h (limites : 50 inspections ou 72 h).\t6 j | Écrou métallique\tAvertissement\tRetard de revue humaine\t75 inspections attendent une révision humaine, la plus ancienne depuis 155 h (limites : 50 inspections ou 72 h).\t6 j | Vi",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (1 jeu de données, 1 source)"
+ },
+ "Q5": {
+  "latency_s": 3.1,
+  "chars": 1804,
+  "tables": 1,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | Sur les 40 dernières inspections métier, 0 ont un verdict humain : aucune n’est encore validée, toutes attendent une révision. 16 sont à réviser en priorité (Vis 15, Bouteille 1) : Screw, revue obligatoire ou score au-dessus du seuil. Un score sous le seuil n’est jamais une conformité confirmée. |  | Dernières inspections | Date\tProduit\tScore\tSeuil\tDécision du modèle\tRévision\tPriorité | 2026-12-31 16:34\tVis\t1,835\t2,042\tRevue humaine obligatoire\tEn attente\tPrioritaire | 2026-12-31 14:20\tVis\t1,835\t2,042\tRevue humaine obligatoire\tEn attente\tPrioritaire | 2026-12-26 13:08\tVis\t1,835\t2,042\tRevu",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (1 jeu de données, 1 source)"
+ },
+ "Q3a": {
+  "latency_s": 70.9,
+  "chars": 917,
+  "tables": 0,
+  "badge": "Observation visuelle",
+  "sections": [
+   "Observations visuelles",
+   "Recommandations",
+   "Limites"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Observation visuelle |  | Observations visuelles : le modèle de vision local décrit une forme arrondie de couleur noir au centre. Ces observations sont indicatives : elles ne permettent ni d’identifier le produit ni de conclure à un défaut. |  | Aucun produit n’est indiqué : je ne lance aucun modèle spécialisé et je ne devine pas le produit. Aucune anomalie n’est donc établie ; indiquez le produit pour obtenir un score et un seuil. |  | Observations visuelles | Couleur au centre estimée par le VLM · noir | Couleur du fond estimée par le VLM · blanc | Forme générale estimée par le VLM · arrondie | Marque candidate",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (0 jeu de données, 1 source)"
+ },
+ "Q3b": {
+  "latency_s": 5.3,
+  "chars": 997,
+  "tables": 1,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Observations visuelles",
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | Observations visuelles : le modèle de vision local décrit une forme arrondie de couleur noir au centre. Ces observations sont indicatives : elles ne permettent ni d’identifier le produit ni de conclure à un défaut. |  | Le modèle spécialisé de Bouteille donne un score de 3,3128 pour un seuil de 1,7146, au-dessus du seuil : une anomalie est possible, à faire vérifier. |  | Résultat du modèle spécialisé (MS02) | Produit\tModèle\tScore\tSeuil\tRelation\tDécision\tQualification | Bouteille\tpatchcore\t3,3128\t1,7146\tau-dessus\tAnomalie signalée (expérimental)\texperimental_candidate | Observations visuell",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (1 jeu de données, 2 sources)"
+ },
+ "console_errors": [],
+ "http5xx": []
+}

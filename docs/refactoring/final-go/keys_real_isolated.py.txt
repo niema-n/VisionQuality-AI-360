@@ -1,0 +1,44 @@
+import json,re,sys,urllib.request,urllib.error
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+SPKI=sys.argv[1]; S=Path("evidence/q17/state/secrets"); OUT=Path("docs/refactoring/final-go")
+R={}; logs=[]
+def exch(key):
+    r=urllib.request.Request("http://127.0.0.1:9334/v1/auth/api-key-tokens",method="POST",data=json.dumps({"api_key":key}).encode(),headers={"Content-Type":"application/json"})
+    try:
+        with urllib.request.urlopen(r,timeout=20) as x: b=json.loads(x.read()); return x.status,{"expires_in":b.get("expires_in"),"has_refresh":"refresh_token" in b}
+    except urllib.error.HTTPError as e: return e.code,None
+def login(b,role):
+    c=b.new_context(viewport={"width":1440,"height":1000}); pg=c.new_page(); pg.set_default_timeout(40000)
+    pg.on("console",lambda m: logs.append(m.text) if m.type=="error" else None)
+    pg.goto("https://127.0.0.1:9643/",wait_until="load"); pg.get_by_label("Identifiant",exact=True).fill("vq-"+role); pg.get_by_label("Mot de passe",exact=True).fill((S/f"vq-{role}-password").read_text().strip())
+    pg.get_by_role("button",name="Se connecter").click(); pg.wait_for_selector("nav"); return pg
+with sync_playwright() as p:
+    b=p.chromium.launch(channel="chrome",args=[f"--ignore-certificate-errors-spki-list={SPKI}"])
+    pg=login(b,"admin"); pg.on("dialog",lambda d:d.accept())
+    pg.get_by_role("link",name="Administration",exact=True).click(); pg.wait_for_timeout(3000)
+    ids=pg.get_by_label("Identité technique").locator("option").all_inner_texts(); R["identities"]=ids
+    pg.get_by_label("Identité technique").select_option(index=0); pg.wait_for_timeout(300)
+    R["scopes_offered"]=pg.locator("input[name=scope]").evaluate_all("e=>e.map(x=>x.value)")
+    pg.get_by_role("button",name="Créer une clé").click(); pg.wait_for_selector("[data-testid=issued-secret]")
+    title=pg.get_by_test_id("issued-key").locator("strong").inner_text(); prefix=re.search(r"\((\S+?)…\)",title).group(1); key1=pg.get_by_test_id("issued-secret").inner_text()
+    R["create"]={"prefix":prefix,"secret_len":len(key1)}; R["exchange_created"]=exch(key1)
+    pg.get_by_role("button",name="J’ai copié le secret").click(); pg.wait_for_timeout(400)
+    R["secret_in_dom_after_dismiss"]=key1 in pg.content()
+    row=pg.locator("tr",has_text=prefix); R["row_after_create"]=row.first.inner_text().replace("\n"," | ")
+    row.get_by_role("button",name="Remplacer").click(); pg.wait_for_selector("[data-testid=issued-secret]")
+    title2=pg.get_by_test_id("issued-key").locator("strong").inner_text(); prefix2=re.search(r"\((\S+?)…\)",title2).group(1); key2=pg.get_by_test_id("issued-secret").inner_text()
+    R["rotation"]={"new_prefix":prefix2,"new_secret_differs":key2!=key1,"exchange_new":exch(key2),"exchange_old_in_grace":exch(key1)}
+    pg.get_by_role("button",name="J’ai copié le secret").click(); pg.wait_for_timeout(1500)
+    pg.screenshot(path=str(OUT/"api-keys-real-isolated.png"))
+    pg.locator("tr",has_text=prefix2).get_by_role("button",name="Révoquer").click(); pg.wait_for_timeout(2500)
+    R["after_revoke_row"]=pg.locator("tr",has_text=prefix2).first.inner_text().replace("\n"," | ")
+    R["exchange_revoked"]=exch(key2)
+    R["secret_in_console"]=any((key1 in l or key2 in l) for l in logs)
+    pg.context.close()
+    for role in ("viewer","quality"):
+        g=login(b,role); g.get_by_role("link",name=re.compile("Administration")).first.click() if g.get_by_role("link",name=re.compile("Administration")).count() else None; g.wait_for_timeout(2000)
+        R["panel_visible_"+role]=g.get_by_text("Clés d’API des identités techniques").count()>0; g.context.close()
+    R["console_errors"]=[l for l in logs if "Failed to load resource" not in l][:3]
+    b.close()
+print(json.dumps(R,ensure_ascii=False,indent=1))

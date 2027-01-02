@@ -1,0 +1,73 @@
+{
+ "catalogue": {
+  "cards": 11,
+  "text_has_restrictions": true
+ },
+ "inspection_image": {
+  "latency_s": 1.1,
+  "score_shown": true,
+  "threshold_shown": true,
+  "conforme_claimed": 1
+ },
+ "history": {
+  "rows": 100,
+  "reserve": 1
+ },
+ "active_learning": {
+  "cases": 1,
+  "alert": 0
+ },
+ "admin_create": {
+  "notice": [
+   "EXPÉRIMENTAL — modèle non promu et non qualifié. Une pièce détectée n’est pas une pièce conforme : cette détection ne dit rien de la conformité, de la qualité ni des défauts.",
+   "EXPÉRIMENTAL — historique de suivi vidéo. Les pistes ne sont pas des pièces conformes : les modèles non qualifiés s’abstiennent et aucune conformité n’est jamais déclarée. Les sessions de simulation ne valent pas validation physique ; une session « physique non vérifiée » n’est pas qualifiée."
+  ],
+  "row_visible": 1
+ },
+ "admin_role": {
+  "notice": [
+   "EXPÉRIMENTAL — modèle non promu et non qualifié. Une pièce détectée n’est pas une pièce conforme : cette détection ne dit rien de la conformité, de la qualité ni des défauts."
+  ],
+  "dialogs": [
+   "Attribuer le rôle « Opérateur » à qa-final-20270102 ?"
+  ]
+ },
+ "qa_user": {
+  "role_pages": [
+   "Vue d’ensemble",
+   "Inspection image",
+   "Inspection en direct",
+   "Historique & révisions",
+   "Assistant IA",
+   "Administration"
+  ],
+  "matrix_visible": 0,
+  "session_revoked": {
+   "active_before": 4,
+   "active_after": 3,
+   "revoked_cells": 1,
+   "dialog": [
+    "Révoquer la session vq360-ms06 ? Elle cessera de fonctionner immédiatement."
+   ]
+  },
+  "apikeys_panel": 0,
+  "rbac_matrix": 0
+ },
+ "admin_disable": {
+  "notice": [
+   "EXPÉRIMENTAL — modèle non promu et non qualifié. Une pièce détectée n’est pas une pièce conforme : cette détection ne dit rien de la conformité, de la qualité ni des défauts."
+  ],
+  "dialog": [
+   "Désactiver le compte qa-final-20270102 et révoquer ses sessions ?"
+  ]
+ },
+ "operational_accounts_active": [
+  "vq-admin",
+  "vq-quality",
+  "vq-ml",
+  "vq-data",
+  "vq-operator",
+  "vq-viewer"
+ ],
+ "console_errors": []
+}

@@ -54,10 +54,10 @@ def run(o):
     assert manifest["simulation"] is True
     files = [str(p) for p in sorted(o.pack.iterdir()) if p.suffix.lower() in {".png", ".json"} and p.name.startswith(("TRK-", "simulation_pack"))]
     o.output.mkdir(parents=True, exist_ok=True)
-    report = {"simulation": True, "physical_camera": False, "images_saved": False, "url": o.url, "pack_frames": manifest["frames"], "source_fps": o.fps, "sampler_fps": o.sampler, "tls_note": "Chrome ran with --ignore-certificate-errors (strict CA trust is deferred to DEP.3)"}
+    report = {"simulation": True, "physical_camera": False, "images_saved": False, "url": o.url, "pack_frames": manifest["frames"], "source_fps": o.fps, "sampler_fps": o.sampler, "tls_note": "Chrome strict TLS, no certificate bypass" if o.strict else "Chrome ran with --ignore-certificate-errors on an isolated stack (its CA is not trusted by the machine)"}
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", args=["--ignore-certificate-errors"])
-        ctx = browser.new_context(ignore_https_errors=True, viewport={"width": 1440, "height": 1100})
+        browser = p.chromium.launch(channel="chrome", args=[] if o.strict else ["--ignore-certificate-errors"])
+        ctx = browser.new_context(ignore_https_errors=not o.strict, viewport={"width": 1440, "height": 1100})
         page = ctx.new_page()
         page.add_init_script(RECORD)
         page.set_default_timeout(60_000)
@@ -122,7 +122,7 @@ def run(o):
         # history (T5): the stopped session is persisted in MS01 and shown with its proofs
         expect(page.get_by_test_id("history-persisted")).to_contain_text("enregistrée", timeout=30_000)
         session_id = page.evaluate("window.__trk.events.find((e) => e.session)?.session")
-        page.get_by_role("button", name=session_id).click()
+        page.locator(f'button[title="{session_id}"]').click()  # the row button shows the short id; the full id is its title
         expect(page.get_by_test_id("history-detail")).to_be_visible(timeout=30_000)
         history = {"persisted_note": page.get_by_test_id("history-persisted").inner_text(), "notice": page.get_by_test_id("history-notice").inner_text(), "rows": page.get_by_test_id("history-row").count(),
                    "origin_badge_simulation": page.get_by_test_id("history-row").first.inner_text().count("SIMULATION") > 0, "abstentions": page.get_by_test_id("history-abstentions").inner_text(),
@@ -171,5 +171,6 @@ if __name__ == "__main__":
     ap.add_argument("--sampler", type=int, default=8, choices=(8,), help="the portal samples at a fixed 8 images/s")
     ap.add_argument("--frames", type=int, default=60)
     ap.add_argument("--timeout", type=int, default=240)
+    ap.add_argument("--strict", action="store_true", help="main stack: the local CA is trusted by the machine, no certificate bypass")
     ap.add_argument("--expect-recoverable", action="store_true", help="a closed, unpersisted session of this account exists: check the recovery notice and recover it")
     raise SystemExit(run(ap.parse_args()))

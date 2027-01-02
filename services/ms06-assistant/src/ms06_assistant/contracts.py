@@ -54,11 +54,20 @@ class Fact(BaseModel):
     data: dict | list
 
 
+class Table(BaseModel):
+    title: str
+    columns: list[str]
+    rows: list[list[str]]
+    note: str | None = None
+
+
 class TurnResult(BaseModel):
     answer: str
     status: Literal["evidence", "observation", "abstention"]
     facts: list[Fact] = Field(default_factory=list)
     sources: list[Source] = Field(default_factory=list)
+    tables: list[Table] = Field(default_factory=list)
+    observations: list[str] = Field(default_factory=list)
     hypotheses: list[str] = Field(default_factory=list)
     recommendations: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)

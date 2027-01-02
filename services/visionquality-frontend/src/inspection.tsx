@@ -4,8 +4,10 @@ import { ApiError, message, type Client } from './api';
 import { config, mebibytes } from './config';
 import { cleanName, count, outcome, pngUrl, type Analysis, type Inspection, type Product, type Recognition } from './domain';
 import { CLASS_COLOURS, CLASS_LABELS, DETECTION_LIMITS, DETECTION_NOTICE, boxPercent, classCounts, confidenceLabel, containedRect, parseDetectionReply, type DetectionReply } from './detection';
+import { productChoices, productLabel } from './catalogue';
+import { ProductOptions } from './product-options';
 import { FPS_RANGE, SIMULATION_BANNER, buildPack, clampFps } from './simulation';
-import { REAUTH_EVERY_MS, TARGET_FPS, TRACKING_NOTICE, TRACKING_PATH, TRACKING_SIMULATION_NOTICE, adaptFps, endMessage, handshake, nextDelay, parseTrackingReply, percentile, renewalMessage, rollingFps, routeText, statusText, trackLabel, type TrackingReply } from './tracking';
+import { COUNTERS_NOTE, REAUTH_EVERY_MS, TARGET_FPS, TRACKING_NOTICE, TRACKING_PATH, TRACKING_SIMULATION_NOTICE, adaptFps, dropRateLabel, endMessage, handshake, nextDelay, parseTrackingReply, percentile, renewalMessage, rollingFps, routeText, statusText, trackLabel, type TrackingReply } from './tracking';
 import { VIDEO_PATH, closedRefusedText, liveErrorText, persistBody } from './video';
 import { VideoHistory } from './video-history';
 import { useResource, useWorkspace } from './state';
@@ -42,23 +44,57 @@ function objectUrl(blob?: Blob) {
   return blob ? URL.createObjectURL(blob) : undefined;
 }
 
-export function AnalysisView({ analysis }: { analysis: Analysis }) {
+type Dimensions = { width: number; height: number };
+const sameSize = (left?: Dimensions, right?: Dimensions) => !!left && !!right && left.width === right.width && left.height === right.height;
+const sizeOf = (image: HTMLImageElement): Dimensions => ({ width: image.naturalWidth, height: image.naturalHeight });
+
+/** Original, heatmap (superimposed only when the three sizes match exactly) and mask. The MS02 maps are produced at the size of the analysed image. */
+function Visuals({ analysis, original, heatmap, mask }: { analysis: Analysis; original?: string; heatmap?: string; mask?: string }) {
+  const [originalSize, setOriginalSize] = useState<Dimensions>();
+  const [heatmapSize, setHeatmapSize] = useState<Dimensions>();
+  const [opacity, setOpacity] = useState(55);
+  const reported = analysis.width && analysis.height ? { width: analysis.width, height: analysis.height } : undefined;
+  const aligned = !!original && !!heatmap && sameSize(originalSize, heatmapSize) && sameSize(heatmapSize, reported);
+  return <div className="inspection-visuals" data-testid="analysis-visuals">
+    {original && <figure><div className="overlay-stack"><img src={original} alt="Image originale analysée" onLoad={(event) => setOriginalSize(sizeOf(event.currentTarget))} />
+      {aligned && heatmap && <img className="overlay-layer" src={heatmap} alt="" aria-hidden="true" style={{ opacity: opacity / 100 }} data-testid="heatmap-overlay" />}</div>
+      <figcaption>{aligned ? 'Image originale + heatmap superposée' : 'Image originale'}</figcaption></figure>}
+    {heatmap && <figure><img src={heatmap} alt="Carte thermique calculée par MS02" onLoad={(event) => setHeatmapSize(sizeOf(event.currentTarget))} /><figcaption>Heatmap MS02</figcaption></figure>}
+    {mask && <figure><img src={mask} alt="Masque expérimental calculé par MS02" /><figcaption>Masque expérimental</figcaption></figure>}
+    {!mask && <span className="inline-note">Masque non disponible pour ce résultat.</span>}
+    {original && heatmap && <div className="overlay-control" data-testid="overlay-control">
+      {aligned ? <label>Transparence de la heatmap <input type="range" min={0} max={100} value={opacity} aria-label="Opacité de la heatmap" onChange={(event) => setOpacity(Number(event.target.value))} /> {opacity} %</label>
+        : <span className="inline-note">{originalSize && heatmapSize ? `Superposition désactivée : l’image (${originalSize.width}×${originalSize.height}) et la heatmap (${heatmapSize.width}×${heatmapSize.height}) n’ont pas la même taille.` : 'Vérification de l’alignement…'}</span>}
+    </div>}
+  </div>;
+}
+
+function Timings({ analysis, roundTripMs }: { analysis: Analysis; roundTripMs?: number }) {
+  const megapixels = analysis.width && analysis.height ? analysis.width * analysis.height / 1e6 : undefined;
+  return <>
+    <div className="mini-metrics"><div><span>Inférence du modèle</span><strong>{count(Math.round(analysis.inference_ms))} ms</strong></div>
+      {analysis.analysis_ms != null && <div><span>Analyse MS02 (avec cartes)</span><strong>{count(Math.round(analysis.analysis_ms))} ms</strong></div>}
+      {roundTripMs != null && <div><span>Aller-retour portail</span><strong>{count(Math.round(roundTripMs))} ms</strong></div>}
+      {megapixels != null && <div><span>Taille de l’image</span><strong>{megapixels.toFixed(2).replace('.', ',')} Mpx</strong></div>}</div>
+    {roundTripMs != null && megapixels != null && (roundTripMs > 2500 || megapixels > 1.5) && <p className="inline-note" data-testid="latency-note">La durée totale dépend surtout de la taille de l’image : elle est relue, convertie en PNG, envoyée, puis trois cartes (heatmap, masque, superposition) sont générées à la même taille. L’inférence du modèle, elle, reste de l’ordre de 100 à 400 ms ; la première requête après une période d’inactivité est plus lente (chargement du modèle).</p>}
+  </>;
+}
+
+export function AnalysisView({ analysis, original, roundTripMs }: { analysis: Analysis; original?: string; roundTripMs?: number }) {
   const heatmap = analysis.heatmap_png_base64 ? pngUrl(analysis.heatmap_png_base64) : undefined;
   const mask = analysis.mask_png_base64 ? pngUrl(analysis.mask_png_base64) : undefined;
   const reviewed = analysis.product === 'screw' || analysis.decision === 'human_review_required';
   return <div className="stack compact">
     <div className="flex flex-wrap items-center gap-2"><Badge tone={reviewed || analysis.above_threshold ? 'amber' : 'green'}>{outcome(analysis)}</Badge>
       <Badge>{analysis.product}</Badge><Badge>{analysis.qualification === 'predictive_no_go' ? 'NO-GO scientifique' : 'Expérimental'}</Badge></div>
+    {reviewed && <p className="notice" data-testid="review-required-note">Revue humaine obligatoire : ce modèle n’est pas qualifié, le résultat ci-dessous est un signal à vérifier, jamais une conformité ni un défaut confirmé.</p>}
     <div className="mini-metrics"><div><span>Score expérimental</span><strong>{analysis.raw_score?.toFixed(4) ?? '—'}</strong></div>
-      <div><span>Seuil</span><strong>{analysis.image_threshold?.toFixed(4) ?? '—'}</strong></div>
-      <div><span>Inférence</span><strong>{count(analysis.inference_ms)} ms</strong></div></div>
+      <div><span>Seuil de l’image</span><strong>{analysis.image_threshold?.toFixed(4) ?? '—'}</strong></div>
+      <div><span>Écart au seuil</span><strong>{analysis.raw_score != null && analysis.image_threshold ? `${analysis.raw_score >= analysis.image_threshold ? '+' : '−'}${Math.abs((analysis.raw_score - analysis.image_threshold) / analysis.image_threshold * 100).toFixed(1).replace('.', ',')} %` : '—'}</strong></div></div>
+    <Timings analysis={analysis} roundTripMs={roundTripMs} />
     <p className="muted">{cleanName(analysis.model)} · version {analysis.registry_version ?? 'gelée'} · sévérité {analysis.business_severity === 'undetermined' ? 'indéterminée' : analysis.business_severity}</p>
-    <p className="inline-note" data-testid="analysis-limits">Limites connues : le score est sensible au flou et à l’éclairage (des variantes floues, sombres ou claires de pièces saines ont été signalées). Un score sous le seuil n’est pas une conformité.</p>
-    <div className="inspection-visuals">
-      {heatmap && <figure><img src={heatmap} alt="Carte thermique calculée par MS02" /><figcaption>Heatmap MS02</figcaption></figure>}
-      {mask && <figure><img src={mask} alt="Masque expérimental calculé par MS02" /><figcaption>Masque expérimental</figcaption></figure>}
-      {!mask && <span className="inline-note">Masque non disponible pour ce résultat.</span>}
-    </div>
+    <p className="inline-note" data-testid="analysis-limits">Limites connues : le score est sensible au flou et à l’éclairage (des variantes floues, sombres ou claires de pièces saines ont été signalées). Un score sous le seuil n’est pas une conformité confirmée.</p>
+    <Visuals analysis={analysis} original={original} heatmap={heatmap} mask={mask} />
   </div>;
 }
 
@@ -75,6 +111,7 @@ export function ImageInspection() {
   const [analysis, setAnalysis] = useState<Analysis>();
   const [identification, setIdentification] = useState<Recognition>();
   const [persisted, setPersisted] = useState<Inspection>();
+  const [roundTrip, setRoundTrip] = useState<number>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const png = useRef<Blob | undefined>(undefined);
@@ -82,21 +119,25 @@ export function ImageInspection() {
     const next = objectUrl(file); setUrl(next);
     return () => { if (next) URL.revokeObjectURL(next); };
   }, [file]);
-  async function run(event: FormEvent) {
-    event.preventDefault();
+  const recognitionEnrolled = products.value?.some((product) => product.recognition);
+  const business = products.value ? productChoices(products.value).business : [];
+  async function analyse(chosen: string) {
     if (!file) return;
-    setBusy(true); setError(''); setAnalysis(undefined); setPersisted(undefined); setIdentification(undefined);
+    setBusy(true); setError(''); setAnalysis(undefined); setPersisted(undefined); setIdentification(undefined); setRoundTrip(undefined);
+    const started = performance.now();
     try {
       png.current = await normalizeImage(file);
-      const guess = selected ? undefined : await recognize(client, png.current);
+      const guess = chosen ? undefined : await recognize(client, png.current);
       setIdentification(guess);
-      const product = selected || guess?.product;
+      const product = chosen || guess?.product;
       if (!product) return;
-      setAnalysis(await client.get<Analysis>('ms02', `/v1/products/${encodeURIComponent(product)}/analyses?visuals=true`,
-        { method: 'POST', body: png.current, headers: { 'Content-Type': 'image/png' } }));
+      const result = await client.get<Analysis>('ms02', `/v1/products/${encodeURIComponent(product)}/analyses?visuals=true`,
+        { method: 'POST', body: png.current, headers: { 'Content-Type': 'image/png' } });
+      setAnalysis(result); setRoundTrip(performance.now() - started);
     } catch (failure) { setError(message(failure)); }
     finally { setBusy(false); }
   }
+  function run(event: FormEvent) { event.preventDefault(); void analyse(selected); }
   async function persist() {
     if (!png.current || !analysis) return;
     setBusy(true); setError('');
@@ -115,16 +156,21 @@ export function ImageInspection() {
       <form className="stack" onSubmit={run}>
         <label className="dropzone">{url ? <img src={url} alt="Image fournie" /> : <><span><Upload size={24} /></span><strong>Choisir une image</strong><small>PNG ou JPEG · jusqu’à {mebibytes(config.image.maxBytes)}</small></>}
           <input type="file" accept="image/png,image/jpeg" aria-label="Image à inspecter" disabled={busy}
-            onChange={(event) => { setFile(event.target.files?.[0]); setAnalysis(undefined); setIdentification(undefined); setPersisted(undefined); }} /></label>
+            onChange={(event) => { setFile(event.target.files?.[0]); setAnalysis(undefined); setIdentification(undefined); setPersisted(undefined); setError(''); }} /></label>
         <label>Produit{products.value ? <select value={selected} onChange={(event) => select(event.target.value)} disabled={busy}>
-          <option value="">Reconnaissance automatique</option>{products.value.map((product) => <option key={product.code} value={product.code}>{product.name}</option>)}
+          <ProductOptions products={products.value} blank={recognitionEnrolled === false ? 'Reconnaissance automatique (indisponible : aucune signature enregistrée)' : 'Reconnaissance automatique'} />
         </select> : <input placeholder="Automatique si vide" value={selected} pattern="[a-z0-9][a-z0-9_\-]{0,39}" onChange={(event) => select(event.target.value)} disabled={busy} />}</label>
+        {recognitionEnrolled === false && !selected && <p className="inline-note" data-testid="recognition-unavailable">La reconnaissance compare la couleur moyenne de l’image à une signature enregistrée par produit ; aucun produit n’en possède encore. Choisissez le produit pour analyser.</p>}
         <Status error={error} /><button className="button primary" disabled={!file || busy}><ScanLine size={17} />{busy ? 'Traitement en cours…' : 'Analyser l’image'}</button>
       </form>
     </Panel><Panel title="Résultat MS02">
-      {identification?.decision === 'unknown' && <div className="notice" role="status"><Badge tone="amber">unknown</Badge> Produit inconnu. Indiquez le produit pour poursuivre.</div>}
+      {identification?.decision === 'unknown' && <div className="notice" role="status" data-testid="recognition-unknown"><div><Badge tone="amber">Produit non reconnu</Badge> {recognitionEnrolled === false
+        ? 'Aucune signature de reconnaissance n’est enregistrée dans le registre : la reconnaissance automatique ne peut pas conclure, quelle que soit l’image.'
+        : 'Cette image ne ressemble suffisamment à aucune signature enregistrée.'} Indiquez le produit pour poursuivre.</div>
+        {!!business.length && <div className="quick-products">{business.map((product) => <button type="button" key={product.code} className="button secondary" disabled={busy}
+          onClick={() => { select(product.code); void analyse(product.code); }}>Analyser comme {productLabel(product)}</button>)}</div>}</div>}
       {identification?.product && <p className="inline-note">Produit reconnu · {identification.product}</p>}
-      {analysis ? <><AnalysisView analysis={analysis} />{can('inspections:create') &&
+      {analysis ? <><AnalysisView analysis={analysis} original={url} roundTripMs={roundTrip} />{can('inspections:create') &&
         <div className="panel-footer"><button className="button secondary" disabled={busy || !!persisted} onClick={() => void persist()}>{persisted ? 'Inspection enregistrée' : 'Enregistrer dans l’historique'}</button></div>}
         {persisted && <p className="notice"><Badge tone="green">MS01</Badge> Référence <code>{persisted.id}</code></p>}</> :
         identification?.decision !== 'unknown' && <Status loading={busy} empty={!busy ? 'Lancez une analyse pour afficher le score et les cartes disponibles.' : undefined} />}
@@ -342,6 +388,10 @@ export function LiveInspection({ hidden = false }: { hidden?: boolean }) {
         const result = JSON.parse(event.data as string) as LiveReply;
         if (trackingMode.current && result.status !== 'error') {
           const raw = result as unknown as { status: string; dropped_frames?: number; session_id?: string };
+          // CORR.4: only the handshake and the reply to a frame (result or drop notice) release the next frame. Control messages (renewal request,
+          // renewal acknowledgement, summary) used to schedule one more frame each, so the number of frames in flight grew with every renewal and
+          // the server shed the surplus as "stale" frames.
+          const releasesFrame = raw.status === 'ready' || raw.status === 'dropped' || raw.status === 'tracking';
           if (raw.status === 'ready') {
             trackSession.current = raw.session_id;
             window.clearInterval(renewTimer.current);
@@ -366,10 +416,12 @@ export function LiveInspection({ hidden = false }: { hidden?: boolean }) {
               setFps(tracked.server_fps); setRoundTripMs(roundTrip); setRoundTripP95Ms(percentile(trackRoundTrips.current, 0.95));
             } catch (failure) { setError(message(failure)); stop(); return; }
           }
-          setWaiting(false); timer.current = window.setTimeout(frame, nextDelay(effectiveFps.current, performance.now() - frameSentAt.current)); return;
+          if (!releasesFrame) return;
+          setWaiting(false); window.clearTimeout(timer.current); timer.current = window.setTimeout(frame, nextDelay(effectiveFps.current, performance.now() - frameSentAt.current)); return;
         }
         if (result.status === 'error') {
           setError(liveErrorText(result.code));
+          if (result.code === 'stale_token') return; // answer to a renewal, not to a frame: nothing to schedule
           if (result.code !== 'analysis_capacity_reached') { stop(); return; }
         } else if (result.status !== 'ready') {
           const roundTrip = performance.now() - frameSentAt.current;
@@ -389,7 +441,7 @@ export function LiveInspection({ hidden = false }: { hidden?: boolean }) {
             }
           }
         }
-        setWaiting(false); timer.current = window.setTimeout(frame, config.live.intervalMs);
+        setWaiting(false); window.clearTimeout(timer.current); timer.current = window.setTimeout(frame, config.live.intervalMs);
       };
       connection.onerror = () => { if (socket.current === connection) { setError('Connexion WebSocket indisponible.'); stop(); } };
       connection.onclose = (event) => {
@@ -456,21 +508,23 @@ export function LiveInspection({ hidden = false }: { hidden?: boolean }) {
         <label className="inline-note">Images/s simulées <input type="number" min={FPS_RANGE.min} max={FPS_RANGE.max} value={simulationFps} disabled={running}
           aria-label="Images par seconde simulées" onChange={(event) => setSimulationFps(clampFps(Number(event.target.value)))} /></label>
         <button className="button secondary" disabled={!running} onClick={() => void endAndStop()}><Square size={15} />Arrêter</button>
-        <button className="button secondary" disabled={!running || detecting} onClick={() => void detect()}><Boxes size={16} />Détecter les pièces (expérimental)</button></div>
+        <button className="button secondary" disabled={!running || detecting || trackingEnabled} title={trackingEnabled ? 'Le suivi multi-objets détecte déjà les pièces à chaque image.' : 'Détection ponctuelle sur l’image courante.'} onClick={() => void detect()}><Boxes size={16} />Détecter les pièces (expérimental)</button></div>
       <Status error={error} />
-    </Panel><div className="stack"><Panel title="Analyse du flux" aside={waiting && <Badge>Image en traitement</Badge>}>
+    </Panel><div className="stack">{!trackingEnabled && <Panel title="Analyse du flux" aside={waiting && <Badge>Image en traitement</Badge>}>
       <div className="mini-metrics"><div><span>Images traitées</span><strong>{frames}</strong></div><div><span>FPS analysés</span><strong>{fps.toFixed(2)}</strong></div>
         <div><span>Latence aller-retour</span><strong>{roundTripMs ? `${Math.round(roundTripMs)} ms` : '—'}</strong></div>
         <div><span>Latence aller-retour p95</span><strong>{roundTripP95Ms ? `${Math.round(roundTripP95Ms)} ms` : '—'}</strong></div></div>
       {reply?.status === 'unknown' && <div className="notice"><Badge tone="amber">unknown</Badge> Produit inconnu</div>}
       {reply?.analysis && <AnalysisView analysis={reply.analysis} />}
-    </Panel><Panel title="Détection des pièces" aside={<span className="flex gap-2"><Badge tone="amber">EXPÉRIMENTAL</Badge>{detection?.simulated && <Badge tone="amber">SIMULATION</Badge>}</span>}>
+    </Panel>}<Panel title={trackingEnabled ? 'Détection ponctuelle (inactive pendant le suivi)' : 'Détection des pièces'} aside={<span className="flex gap-2"><Badge tone="amber">EXPÉRIMENTAL</Badge>{detection?.simulated && <Badge tone="amber">SIMULATION</Badge>}</span>}>
       <div className="notice" role="status" data-testid="detection-notice">{DETECTION_NOTICE}</div>
       <p className="inline-note" data-testid="detection-limits">{DETECTION_LIMITS}</p>
+      {trackingEnabled && <p className="inline-note">Le suivi multi-objets détecte déjà chaque image : ses pistes remplacent cet instantané, qui est désactivé pour ne pas afficher deux lectures différentes de la même scène.</p>}
       {detection ? <div data-testid="detection-result">
         <div className="mini-metrics"><div><span>Pièces détectées</span><strong>{detection.reply.detections.length}</strong></div>
           <div><span>Inférence MS02</span><strong>{Math.round(detection.reply.inference_ms)} ms</strong></div>
           <div><span>Aller-retour</span><strong>{Math.round(detection.roundTripMs)} ms</strong></div></div>
+        <p className="inline-note muted">Instantané de l’image courante au moment du clic : il ne se met pas à jour avec le flux.</p>
         <p className="inline-note" data-testid="detection-counts">{Object.entries(classCounts(detection.reply.detections)).map(([label, n]) => `${CLASS_LABELS[label]} : ${n}`).join(' · ') || 'Aucune pièce détectée à ce seuil.'}</p>
         <p className="inline-note">Poids SHA-256 {detection.reply.weights_sha256.slice(0, 12)}… · statut {detection.reply.status} · non promu.</p>
       </div> : <Status empty="Démarrez une source puis lancez la détection sur l’image courante." />}
@@ -478,20 +532,22 @@ export function LiveInspection({ hidden = false }: { hidden?: boolean }) {
       <div className="notice" role="status" data-testid="tracking-notice">{TRACKING_NOTICE}</div>
       {trackStats.simulated && <div className="notice" role="status" data-testid="tracking-simulation-notice"><Badge tone="amber">SIMULATION</Badge> {TRACKING_SIMULATION_NOTICE}</div>}
       {trackReply ? <div data-testid="tracking-result">
-        <div className="mini-metrics"><div><span>Pistes visibles</span><strong data-testid="tracks-visible">{trackReply.counts.visible}</strong></div>
-          <div><span>Pistes masquées</span><strong>{trackReply.counts.occluded}</strong></div>
-          <div><span>Pistes uniques</span><strong data-testid="tracks-unique">{trackReply.counts.unique_tracks_confirmed}</strong></div>
-          <div><span>Sorties</span><strong>{trackReply.counts.exits}</strong></div>
-          <div><span>FPS serveur</span><strong>{trackReply.server_fps.toFixed(1)}</strong></div>
-          <div><span>FPS reçus</span><strong data-testid="tracking-fps">{trackStats.clientFps.toFixed(1)}</strong></div>
-          <div><span>Latence image</span><strong>{Math.round(trackReply.timing_ms.total)} ms</strong></div>
+        <div className="mini-metrics"><div><span>Pistes visibles (image courante)</span><strong data-testid="tracks-visible">{trackReply.counts.visible}</strong></div>
+          <div><span>Pistes masquées (position prédite)</span><strong>{trackReply.counts.occluded}</strong></div>
+          <div><span>Pistes confirmées (cumul)</span><strong data-testid="tracks-unique">{trackReply.counts.unique_tracks_confirmed}</strong></div>
+          <div><span>Sorties du champ (cumul)</span><strong>{trackReply.counts.exits}</strong></div>
+          <div><span>FPS analysés (serveur)</span><strong>{trackReply.server_fps.toFixed(1)}</strong></div>
+          <div><span>FPS reçus (portail)</span><strong data-testid="tracking-fps">{trackStats.clientFps.toFixed(1)}</strong></div>
+          <div><span>Latence serveur (dernière image)</span><strong>{Math.round(trackReply.timing_ms.total)} ms</strong></div>
           <div><span>Détection · suivi</span><strong>{Math.round(trackReply.timing_ms.detect)} · {trackReply.timing_ms.track.toFixed(1)} ms</strong></div>
           <div><span>Aller-retour p95</span><strong>{trackStats.p95 ? `${Math.round(trackStats.p95)} ms` : '—'}</strong></div>
-          <div><span>Images abandonnées</span><strong data-testid="tracking-dropped">{trackStats.dropped}</strong></div></div>
+          <div><span>Images abandonnées (cumul)</span><strong data-testid="tracking-dropped">{trackStats.dropped}</strong></div>
+          <div><span>Part d’images abandonnées</span><strong data-testid="tracking-drop-rate">{dropRateLabel(trackStats.dropped, trackReply.frame_index)}</strong></div></div>
+        <p className="inline-note" data-testid="tracking-counters-note">{COUNTERS_NOTE}</p>
         <p className="inline-note" data-testid="tracking-counts">{Object.entries(trackReply.counts.by_class_at_confirmation).map(([label, n]) => `${CLASS_LABELS[label]} : ${n}`).join(' · ') || 'Aucune piste confirmée.'}
           {trackReply.counts.line_crossings ? ` · franchissements ${trackReply.counts.line_crossings.positive}/${trackReply.counts.line_crossings.negative}` : ''}</p>
         <table className="data-table" data-testid="tracking-table"><thead><tr><th>Id</th><th>Classe</th><th>Confiance</th><th>Statut</th><th>Routage</th></tr></thead><tbody>
-          {trackReply.tracks.map((item) => <tr key={item.id} data-testid="tracking-row"><td>#{item.id}</td><td>{CLASS_LABELS[item.label]}</td><td>{confidenceLabel(item.confidence)}</td><td>{statusText(item)}</td><td>{routeText(item)}</td></tr>)}
+          {trackReply.tracks.map((item) => <tr key={item.id} data-testid="tracking-row"><td>#{item.id}</td><td>{CLASS_LABELS[item.label]}{item.label_switches > 0 && <small className="class-switch" title="La classe de cette piste a changé pendant le suivi (souvent Boulon et Vis : frontière de la règle de taxonomie v2)."> ⟲ {item.label_switches}</small>}</td><td>{confidenceLabel(item.confidence)}</td><td>{statusText(item)}</td><td>{routeText(item)}</td></tr>)}
         </tbody></table>
         <p className="inline-note">Session <code>{trackReply.session_id}</code> · trace {trackReply.trace.chain.slice(0, 12)}… · image {trackReply.frame_index} · conformité jamais déclarée.</p>
       </div> : <Status empty="Cochez le suivi, démarrez une source : les pistes apparaissent ici." />}

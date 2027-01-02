@@ -91,3 +91,12 @@ export const LIVE_ERRORS: Record<string, string> = {
 export const closedRefusedText = 'Flux refusé : origine non autorisée ou nombre maximal de flux simultanés atteint.';
 export const liveErrorText = (code?: string) => (code && LIVE_ERRORS[code]) || `MS02 · ${code ?? 'flux interrompu'}`;
 
+// CORR.4: readable history. End reasons are MS02 codes; an unknown code stays visible as it is.
+const END_REASONS: Record<string, string> = { client_end: 'Arrêt demandé', disconnect: 'Connexion perdue', protocol_error: 'Erreur de protocole',
+  reauth_identity_mismatch: 'Identité changée', reauth_overdue: 'Renouvellement en retard', token_rejected: 'Jeton refusé' };
+export const endReasonLabel = (reason: string) => END_REASONS[reason] ?? reason;
+/** Frames abandoned among all the frames the server received, as a percentage (null when nothing was received). */
+export const droppedShare = (item: Pick<VideoSession, 'frames_processed' | 'frames_dropped'>) => {
+  const total = item.frames_processed + item.frames_dropped;
+  return total > 0 ? item.frames_dropped * 100 / total : null;
+};

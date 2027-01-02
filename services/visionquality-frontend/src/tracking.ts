@@ -101,3 +101,12 @@ export function adaptFps(effective: number, target: number, event: { dropped?: b
 export const REAUTH_EVERY_MS = 2_000; // well under the server's 6 s deadline: a revoked session cannot get a token and the stream ends within 10 s
 export const renewalMessage = (token: string) => JSON.stringify({ action: 'refresh', token });
 export const endMessage = () => JSON.stringify({ action: 'end' });
+
+/** Share of frames the server shed among all frames it received (processed + abandoned). */
+export function dropRateLabel(dropped: number, processed: number) {
+  const total = dropped + processed;
+  if (!Number.isFinite(total) || total <= 0) return '—';
+  return `${(dropped * 100 / total).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %`;
+}
+export const COUNTERS_NOTE = 'Compteurs cumulés depuis le démarrage du flux, sauf « image courante ». Une image est abandonnée quand le serveur est occupé ou que la cadence '
+  + 'dépasse sa capacité : le portail ralentit alors automatiquement. Une image abandonnée n’est pas une pièce perdue, mais une observation de moins.';

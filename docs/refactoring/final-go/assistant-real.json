@@ -1,0 +1,109 @@
+{
+ "Q6": {
+  "latency_s": 4.1,
+  "chars": 3839,
+  "tables": 5,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | État des lieux de Bouteille : le modèle déployé en environnement expérimental est PatchCore (AUROC officiel 1,000) ; 73 inspections sur 168 h, dont 73 en attente de révision humaine ; 1 alerte ouverte. Un score sous le seuil n’est jamais une conformité confirmée. |  | Produit concerné : Bouteille (bottle). |  | Bouteille : AUROC officiel : PatchCore 1,000 · PaDiM 0,981 · Baseline classique 0,967. PatchCore est le modèle déployé en environnement expérimental pour Bouteille et le registre le désigne comme candidat ; il obtient le meilleur AUROC officiel. Les objectifs du registre (AUROC",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (5 jeux de données, 5 sources)"
+ },
+ "Q7": {
+  "latency_s": 12.4,
+  "chars": 3727,
+  "tables": 5,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | État des lieux de Vis : 3 modèles sont enregistrés, aucun n’est déployé ; 75 inspections sur 168 h, dont 75 en attente de révision humaine ; 1 alerte ouverte. Screw exige une révision humaine. La qualification prédictive reste NO-GO. Un score sous le seuil n’est jamais une conformité confirmée. |  | Produit concerné : Vis (screw). |  | Vis : AUROC officiel : PatchCore 0,894 · PaDiM 0,618 · Baseline classique 0,214. Qualification scientifique : diagnostic seulement, aucune décision automatique. Limite déclarée : confirmation indépendante et critères industriels absents; revue humaine o",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (5 jeux de données, 5 sources)"
+ },
+ "Q8": {
+  "latency_s": 8.3,
+  "chars": 3975,
+  "tables": 5,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | État des lieux de Écrou métallique : le modèle déployé en environnement expérimental est PatchCore (AUROC officiel 0,994) ; 75 inspections sur 168 h, dont 75 en attente de révision humaine ; 1 alerte ouverte. Un score sous le seuil n’est jamais une conformité confirmée. |  | Produit concerné : Écrou métallique (metal_nut). |  | Écrou métallique : AUROC officiel : PatchCore 0,994 · PaDiM 0,909 · Baseline classique 0,693. PatchCore est le modèle déployé en environnement expérimental pour Écrou métallique et le registre le désigne comme candidat ; il obtient le meilleur AUROC officiel. L",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (5 jeux de données, 5 sources)"
+ },
+ "Q1": {
+  "latency_s": 4.3,
+  "chars": 3595,
+  "tables": 3,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | 5 produits métier sont disponibles : Bouteille (bottle), Capsule en céramique (ceramic_cap), Écrou métallique (metal_nut), Vis (screw), Brosse à dents (toothbrush). |  | Sans modèle enregistré : Capsule en céramique, Brosse à dents. |  | Bouteille : AUROC officiel : PatchCore 1,000 · PaDiM 0,981 · Baseline classique 0,967. PatchCore est le modèle déployé en environnement expérimental pour Bouteille et le registre le désigne comme candidat ; il obtient le meilleur AUROC officiel. Les objectifs du registre (AUROC, rappel, FPR, latence) sont atteints sur l’évaluation officielle. Cette co",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (3 jeux de données, 3 sources)"
+ },
+ "Q2": {
+  "latency_s": 12.4,
+  "chars": 1574,
+  "tables": 2,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | 3 modèles du registre concernent les produits demandés. |  | Bouteille : AUROC officiel : PatchCore 1,000 · PaDiM 0,981 · Baseline classique 0,967. PatchCore est le modèle déployé en environnement expérimental pour Bouteille et le registre le désigne comme candidat ; il obtient le meilleur AUROC officiel. Les objectifs du registre (AUROC, rappel, FPR, latence) sont atteints sur l’évaluation officielle. Cette consultation ne contient pas le motif rédigé du déploiement : il figure dans l’historique de déploiement de ML Studio. Qualification scientifique : preuves rétrospectives, con",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (2 jeux de données, 2 sources)"
+ },
+ "Q4": {
+  "latency_s": 5.5,
+  "chars": 589,
+  "tables": 1,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | 1 alerte ouverte (Retard de revue humaine). Aucune action automatique n’est déclenchée : chaque alerte attend une décision humaine. |  | Alertes ouvertes | Produit\tGravité\tType\tCause\tOuverte depuis | Écrou métallique\tAvertissement\tRetard de revue humaine\t75 inspections attendent une révision humaine, la plus ancienne depuis 156 h (limites : 50 inspections ou 72 h).\t6 j | Recommandations | Réviser les inspections en attente dans « Historique & révisions ». | Faire vérifier les observations et leur contexte par une personne habilitée. | Preuves techniques (1 jeu de données, 1 source)",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (1 jeu de données, 1 source)"
+ },
+ "Q5": {
+  "latency_s": 3.1,
+  "chars": 1804,
+  "tables": 1,
+  "badge": "Réponse sourcée",
+  "sections": [
+   "Recommandations"
+  ],
+  "has_evidence_block": 1,
+  "qa_leak": 0,
+  "raw_json": 0,
+  "head": "Réponse sourcée |  | Sur les 40 dernières inspections métier, 0 ont un verdict humain : aucune n’est encore validée, toutes attendent une révision. 16 sont à réviser en priorité (Vis 15, Bouteille 1) : Screw, revue obligatoire ou score au-dessus du seuil. Un score sous le seuil n’est jamais une conformité confirmée. |  | Dernières inspections | Date\tProduit\tScore\tSeuil\tDécision du modèle\tRévision\tPriorité | 2026-12-31 16:34\tVis\t1,835\t2,042\tRevue humaine obligatoire\tEn attente\tPrioritaire | 2026-12-31 14:20\tVis\t1,835\t2,042\tRevue humaine obligatoire\tEn attente\tPrioritaire | 2026-12-26 13:08\tVis\t1,835\t2,042\tRevu",
+  "sha256_listed": 0,
+  "evidence_summary": "Preuves techniques (1 jeu de données, 1 source)"
+ },
+ "console_errors": [],
+ "http5xx": []
+}

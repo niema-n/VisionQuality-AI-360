@@ -110,7 +110,12 @@ PUBLISHER = os.environ.get("L15C_PUBLISHER", "off") == "on"
 FINISH_TAG = os.environ.get("L15C_FINISH_TAG", "net16")
 # L16.F.G: the portal alone moves to :net17 (limit notes, publication route).
 # L15C_PORTAL_TAG=net16 is its exact rollback.
-PORTAL_TAG = os.environ.get("L15C_PORTAL_TAG", "net17")
+# CORR.1bis: the portal moves to :net19 (new overview dashboard). L15C_PORTAL_TAG=net17 is its exact rollback
+# (also kept under the tag pre-corr1bis-20270101).
+# FINAL: the portal (LOT A-C) and MS06 (LOT C assistant) move alone to :net20. Exact rollbacks:
+# L15C_PORTAL_TAG=net19 and L15C_ASSISTANT_TAG=net16 (also kept under the tags pre-final-20270101).
+PORTAL_TAG = os.environ.get("L15C_PORTAL_TAG", "net21")
+ASSISTANT_TAG = os.environ.get("L15C_ASSISTANT_TAG", "net22")
 FINISH_REPOSITORIES = ("vq360-ms02", "vq360-ms06", "vq360-frontend")
 OBSERVABILITY_REPOSITORIES = (
     "vq360-ms01", "vq360-ms02", "visionquality360-data-engineering", "vq360-ms04-registry", "vq360-ms05", "vq360-ms06",
@@ -190,7 +195,7 @@ def derived_overrides(key: str, spec: dict) -> list[str]:
             if repository == WORKBENCH_REPOSITORY:
                 wanted = WORKBENCH_TAG
             elif FINISH and repository in FINISH_REPOSITORIES:
-                wanted = PORTAL_TAG if repository == "vq360-frontend" else FINISH_TAG
+                wanted = PORTAL_TAG if repository == "vq360-frontend" else ASSISTANT_TAG if repository == "vq360-ms06" else FINISH_TAG
             elif MONITORING and repository in MONITORING_REPOSITORIES:
                 wanted = MONITORING_TAG
             elif HARDENING and repository in HARDENING_REPOSITORIES:

@@ -133,7 +133,7 @@ def qualify(options):
         open_page("Inspection image")
         page.get_by_label("Image à inspecter").set_input_files(options.unknown)
         page.get_by_role("button", name="Analyser l’image").click()
-        expect(page.get_by_text("unknown", exact=True)).to_be_visible()
+        expect(page.get_by_test_id("recognition-unknown")).to_be_visible()
         capture("06-image-unknown")
         page.get_by_label("Image à inspecter").set_input_files(options.frame)
         page.get_by_role("button", name="Analyser l’image").click()

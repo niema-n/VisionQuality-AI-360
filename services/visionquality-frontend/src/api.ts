@@ -1,6 +1,7 @@
 export type Service = 'ms01' | 'ms02' | 'ms03' | 'ms04' | 'ms05' | 'ms06' | 'ms07';
 export type Profile = { account: Account; permissions: string[] };
-export type Account = { id: string; username: string; role: string | null; kind: string; disabled_at: string | null };
+export type Account = { id: string; username: string; role: string | null; kind: string; disabled_at: string | null;
+  service_scopes?: string[] | null };
 export type Session = { id: string; audience: string; expires_at: string; revoked_at: string | null };
 type Pair = { access_token: string; refresh_token: string; expires_in: number; refresh_expires_in?: number };
 type Credential = Pair & { deadline: number; until: number };
@@ -31,6 +32,9 @@ const codes: Record<string, string> = {
   image_too_large: 'Une image dépasse la taille autorisée après conversion en PNG.',
   archive_too_large: 'L’archive dépasse la taille autorisée.',
   intake_busy: 'Un import est déjà en cours. Réessayez dans un instant.',
+  // CORR.3: the protection is kept; the message says what it means for the user instead of an internal code.
+  evaluation_image_excluded: 'Cette image appartient au jeu d’évaluation du modèle : elle peut être analysée, mais pas enregistrée dans l’historique. '
+    + 'L’enregistrer la rendrait candidate à la révision puis à l’entraînement, et l’évaluation ne serait plus indépendante. Utilisez une autre image pour l’historique.',
 };
 
 const friendly: Record<number, string> = {

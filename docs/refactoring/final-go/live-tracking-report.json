@@ -1,0 +1,1033 @@
+{
+  "simulation": true,
+  "physical_camera": false,
+  "images_saved": false,
+  "url": "https://127.0.0.1:9543/",
+  "pack_frames": 100,
+  "source_fps": 15,
+  "sampler_fps": 8,
+  "tls_note": "Chrome strict TLS, no certificate bypass",
+  "classic_live": {
+    "ws": [
+      "wss://127.0.0.1:9543/ms02/v1/live"
+    ],
+    "statuses": [
+      "ready",
+      "unknown"
+    ],
+    "tracking_panel_visible": false
+  },
+  "tracking_notice": "EXP\u00c9RIMENTAL \u2014 suivi de pi\u00e8ces non qualifi\u00e9. Un identifiant suivi n\u2019est pas une pi\u00e8ce conforme : le suivi ne dit rien de la conformit\u00e9, et les mod\u00e8les d\u2019anomalie non qualifi\u00e9s s\u2019abstiennent. Le comptage est celui des pistes uniques, pas des pi\u00e8ces physiques (une pi\u00e8ce qui ressort puis revient re\u00e7oit un nouvel identifiant).",
+  "simulation_notice": "SIMULATION\nSIMULATION \u2014 images locales rejou\u00e9es comme un flux vid\u00e9o. Ce n\u2019est pas une validation physique : aucune cam\u00e9ra, aucun convoyeur ni aucune pi\u00e8ce r\u00e9elle.",
+  "after_stop": {
+    "overlay_gone": true,
+    "tracking_result_gone": true
+  },
+  "history": {
+    "persisted_note": "Session 27b04ce31e88bfac enregistr\u00e9e dans MS01 (rejouable sans doublon).",
+    "notice": "EXP\u00c9RIMENTAL \u2014 historique de suivi vid\u00e9o. Les pistes ne sont pas des pi\u00e8ces conformes : les mod\u00e8les non qualifi\u00e9s s\u2019abstiennent et aucune conformit\u00e9 n\u2019est jamais d\u00e9clar\u00e9e. Les sessions de simulation ne valent pas validation physique ; une session \u00ab physique non v\u00e9rifi\u00e9e \u00bb n\u2019est pas qualifi\u00e9e.",
+    "rows": 10,
+    "origin_badge_simulation": true,
+    "abstentions": "pi\u00e8ce trop petite : 12",
+    "classes": "Vis : 12",
+    "events": "enter #5 (image 7) \u00b7 enter #27 (image 20) \u00b7 enter #32 (image 21) \u00b7 enter #34 (image 22) \u00b7 enter #39 (image 24) \u00b7 enter #57 (image 39) \u00b7 exit #5 (image 40) \u00b7 enter #67 (image 42) \u00b7 exit #27 (image 54) \u00b7 exit #39 (image 55) \u00b7 exit #34 (image 56) \u00b7 enter #87 (image 57)",
+    "proofs": "Preuves disponibles : empreinte SHA-256 de l\u2019enregistrement, t\u00eate de cha\u00eene de hachage des images, d\u00e9tecteur et suivi versionn\u00e9s, politique de routage. Aucune image n\u2019est conserv\u00e9e.",
+    "detail_tracks": 12,
+    "detail_text_conforme": false
+  },
+  "ws_opened": [
+    "wss://127.0.0.1:9543/ms02/v1/live/tracking"
+  ],
+  "handshake": [
+    {
+      "source": "simulation",
+      "has_token": true,
+      "keys": [
+        "source",
+        "token"
+      ]
+    }
+  ],
+  "tracking_replies": 60,
+  "other_statuses": [
+    "ready",
+    "reauth_ok"
+  ],
+  "errors": [],
+  "seconds": 24.22,
+  "fps_received": 2.44,
+  "round_trip_ms": {
+    "p50": 271,
+    "p95": 661,
+    "max": 792
+  },
+  "server_total_ms_median": 227.5,
+  "server_detect_ms_median": 188.6,
+  "single_session": true,
+  "conformity_ever_claimed": false,
+  "scope_values": [
+    "experimental_not_qualified"
+  ],
+  "unique_tracks_final": 12,
+  "distinct_ids_seen": 12,
+  "ids_seen": [
+    5,
+    27,
+    32,
+    34,
+    39,
+    57,
+    67,
+    87,
+    89,
+    91,
+    94,
+    95
+  ],
+  "ids_monotonic_unique": true,
+  "outcomes_seen": [
+    "abstained"
+  ],
+  "route_reasons_seen": [
+    "crop_too_small",
+    "part_identity_unconfirmed"
+  ],
+  "timeline": [
+    {
+      "frame": 1,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 2,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 3,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 4,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 5,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 6,
+      "unique": 0,
+      "ids": [],
+      "states": []
+    },
+    {
+      "frame": 7,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "visible"
+      ]
+    },
+    {
+      "frame": 8,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "visible"
+      ]
+    },
+    {
+      "frame": 9,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "visible"
+      ]
+    },
+    {
+      "frame": 10,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 11,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 12,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 13,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 14,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 15,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 16,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 17,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 18,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 19,
+      "unique": 1,
+      "ids": [
+        5
+      ],
+      "states": [
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 20,
+      "unique": 2,
+      "ids": [
+        5,
+        27
+      ],
+      "states": [
+        "occluded_predicted",
+        "visible"
+      ]
+    },
+    {
+      "frame": 21,
+      "unique": 3,
+      "ids": [
+        5,
+        27,
+        32
+      ],
+      "states": [
+        "occluded_predicted",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 22,
+      "unique": 4,
+      "ids": [
+        5,
+        27,
+        32,
+        34
+      ],
+      "states": [
+        "occluded_predicted",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 23,
+      "unique": 4,
+      "ids": [
+        5,
+        27,
+        32,
+        34
+      ],
+      "states": [
+        "occluded_predicted",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 24,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 25,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible",
+        "visible",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 26,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 27,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 28,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 29,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 30,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 31,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 32,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 33,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 34,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 35,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 36,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 37,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 38,
+      "unique": 5,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 39,
+      "unique": 6,
+      "ids": [
+        5,
+        27,
+        32,
+        34,
+        39,
+        57
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible"
+      ]
+    },
+    {
+      "frame": 40,
+      "unique": 6,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible"
+      ]
+    },
+    {
+      "frame": 41,
+      "unique": 6,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible"
+      ]
+    },
+    {
+      "frame": 42,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible"
+      ]
+    },
+    {
+      "frame": 43,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible"
+      ]
+    },
+    {
+      "frame": 44,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 45,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 46,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 47,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 48,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 49,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 50,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 51,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 52,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 53,
+      "unique": 7,
+      "ids": [
+        27,
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 54,
+      "unique": 7,
+      "ids": [
+        32,
+        34,
+        39,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 55,
+      "unique": 7,
+      "ids": [
+        32,
+        34,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 56,
+      "unique": 7,
+      "ids": [
+        32,
+        57,
+        67
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "occluded_predicted"
+      ]
+    },
+    {
+      "frame": 57,
+      "unique": 8,
+      "ids": [
+        57,
+        67,
+        87
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible"
+      ]
+    },
+    {
+      "frame": 58,
+      "unique": 9,
+      "ids": [
+        57,
+        67,
+        87,
+        89
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 59,
+      "unique": 10,
+      "ids": [
+        57,
+        67,
+        87,
+        89,
+        91
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "frame": 60,
+      "unique": 12,
+      "ids": [
+        57,
+        67,
+        87,
+        89,
+        91,
+        94,
+        95
+      ],
+      "states": [
+        "occluded_predicted",
+        "occluded_predicted",
+        "visible",
+        "visible",
+        "visible",
+        "visible",
+        "visible"
+      ]
+    }
+  ],
+  "pack_duration_s": 6.7,
+  "within_first_pass": false,
+  "ui": {
+    "tracks_visible": "5",
+    "tracks_unique": "12",
+    "fps_received": "2.9",
+    "dropped": "0",
+    "counts_line": "Vis : 12"
+  },
+  "ui_rows": 7,
+  "ui_row_sample": [
+    "#57\tVis\t71 %\tmasqu\u00e9e (position pr\u00e9dite)\tabstention \u2014 pi\u00e8ce trop petite",
+    "#67\tVis\t84 %\tmasqu\u00e9e (position pr\u00e9dite)\tabstention \u2014 pi\u00e8ce trop petite",
+    "#87\tVis\t80 %\tvisible\tabstention \u2014 identit\u00e9 de la pi\u00e8ce non confirm\u00e9e"
+  ],
+  "ui_overlay_box_ids": [
+    "57",
+    "67",
+    "87",
+    "89",
+    "91",
+    "94",
+    "95"
+  ],
+  "ui_text_mentions_conforme_positively": false,
+  "ui_every_row_abstains_or_flags": true,
+  "sampler_fps_selected": 8,
+  "history_ok": true
+}

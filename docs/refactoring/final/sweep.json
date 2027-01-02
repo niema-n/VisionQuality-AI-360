@@ -1,0 +1,228 @@
+{
+ "admin": {
+  "pages": {
+   "Vue d’ensemble": {
+    "h1": "Vue d’ensemble",
+    "overflow": false,
+    "alerts": []
+   },
+   "Catalogue produits": {
+    "h1": "Catalogue produits",
+    "overflow": false,
+    "alerts": []
+   },
+   "Inspection image": {
+    "h1": "Inspection image",
+    "overflow": false,
+    "alerts": []
+   },
+   "Inspection en direct": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "Historique & révisions": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "Quality Intelligence": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "Qualité prédictive": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "Data Studio": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "ML Studio": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "Assistant IA": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "Administration": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   }
+  },
+  "console_errors": [],
+  "http_errors": []
+ },
+ "quality": {
+  "pages": {
+   "Vue d’ensemble": {
+    "h1": "Vue d’ensemble",
+    "overflow": false,
+    "alerts": []
+   },
+   "Catalogue produits": {
+    "h1": "Catalogue produits",
+    "overflow": false,
+    "alerts": []
+   },
+   "Historique & révisions": {
+    "h1": "Historique & révisions",
+    "overflow": false,
+    "alerts": []
+   },
+   "Quality Intelligence": {
+    "h1": "Quality Intelligence",
+    "overflow": false,
+    "alerts": []
+   },
+   "Qualité prédictive": {
+    "h1": "Qualité prédictive",
+    "overflow": false,
+    "alerts": []
+   },
+   "ML Studio": {
+    "h1": "ML Studio",
+    "overflow": false,
+    "alerts": []
+   },
+   "Assistant IA": {
+    "h1": "Assistant IA",
+    "overflow": false,
+    "alerts": []
+   },
+   "Administration": {
+    "h1": "Assistant IA",
+    "overflow": false,
+    "alerts": []
+   }
+  },
+  "console_errors": [],
+  "http_errors": []
+ },
+ "ml": {
+  "pages": {
+   "Vue d’ensemble": {
+    "h1": "Vue d’ensemble",
+    "overflow": false,
+    "alerts": []
+   },
+   "Catalogue produits": {
+    "h1": "Catalogue produits",
+    "overflow": false,
+    "alerts": []
+   },
+   "Quality Intelligence": {
+    "h1": "Quality Intelligence",
+    "overflow": false,
+    "alerts": []
+   },
+   "Qualité prédictive": {
+    "h1": "Qualité prédictive",
+    "overflow": false,
+    "alerts": []
+   },
+   "Data Studio": {
+    "h1": "Data Studio",
+    "overflow": false,
+    "alerts": []
+   },
+   "ML Studio": {
+    "h1": "ML Studio",
+    "overflow": false,
+    "alerts": []
+   },
+   "Administration": {
+    "h1": "Administration",
+    "overflow": false,
+    "alerts": []
+   }
+  },
+  "console_errors": [],
+  "http_errors": []
+ },
+ "data": {
+  "pages": {
+   "Vue d’ensemble": {
+    "h1": "Vue d’ensemble",
+    "overflow": false,
+    "alerts": []
+   },
+   "Data Studio": {
+    "h1": "Data Studio",
+    "overflow": false,
+    "alerts": []
+   },
+   "Administration": {
+    "h1": "Administration",
+    "overflow": false,
+    "alerts": []
+   }
+  },
+  "console_errors": [],
+  "http_errors": []
+ },
+ "operator": {
+  "pages": {
+   "Vue d’ensemble": {
+    "h1": "Vue d’ensemble",
+    "overflow": false,
+    "alerts": []
+   },
+   "Inspection image": {
+    "h1": "Inspection image",
+    "overflow": false,
+    "alerts": []
+   },
+   "Inspection en direct": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "Historique & révisions": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "Assistant IA": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   },
+   "Administration": {
+    "h1": "Inspection en direct",
+    "overflow": false,
+    "alerts": []
+   }
+  },
+  "console_errors": [],
+  "http_errors": []
+ },
+ "viewer": {
+  "pages": {
+   "Vue d’ensemble": {
+    "h1": "Vue d’ensemble",
+    "overflow": false,
+    "alerts": []
+   },
+   "Historique & révisions": {
+    "h1": "Historique & révisions",
+    "overflow": false,
+    "alerts": []
+   },
+   "Administration": {
+    "h1": "Administration",
+    "overflow": false,
+    "alerts": []
+   }
+  },
+  "console_errors": [],
+  "http_errors": []
+ }
+}

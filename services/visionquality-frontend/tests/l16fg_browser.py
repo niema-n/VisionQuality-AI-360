@@ -25,6 +25,13 @@ def record(name, **data):
         DESTINATION[0].write_text(json.dumps(RESULT, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
+def versions_text(page):
+    """Since LOT B the published versions are a lineage timeline plus a "Résultat de la publication" block (no "Versions publiées" panel)."""
+    parts = [t.replace("\n", " | ") for t in page.locator(".timeline").all_inner_texts()[:1]]
+    parts += [t.replace("\n", " | ")[:300] for t in page.locator("details.explain").all_inner_texts()[-1:]]
+    return " || ".join(parts) or "(aucune version ni résultat affiché)"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", required=True)
@@ -58,14 +65,14 @@ def main():
             page.on("response", lambda r: responses.append((r.request.method, r.status)) if r.request.method == "POST" and "publications" in r.url else None)
             page.get_by_label("Version Gold qualifiée").fill(GOLD)
             page.get_by_role("button", name="Publier").click(); page.wait_for_timeout(9000)
-            panel = page.locator("section, .panel").filter(has_text="Versions publiées").last.inner_text().replace("\n", " | ")
+            panel = versions_text(page)
             record(label, http=responses, panel=panel[:700])
             page.screenshot(path=str(options.out / f"publish-{options.tag}-{label}.png"), full_page=True)
 
         context, page = session("data"); open_data(page)
         publish(page, "first_publication"); publish(page, "second_publication_idempotent")
         page.reload(); page.wait_for_timeout(1500); open_data(page)
-        record("versions_after", panel=page.locator("section, .panel").filter(has_text="Versions publiées").last.inner_text().replace("\n", " | ")[:500]); context.close()
+        record("versions_after", panel=versions_text(page)[:500]); context.close()
 
         for role in ("viewer", "operator", "quality", "ml"):
             context, page = session(role)

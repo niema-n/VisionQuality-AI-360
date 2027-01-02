@@ -1,6 +1,7 @@
 import { Activity, AlertCircle, ChevronRight, CircleDashed, LoaderCircle } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { frDecimal, keyLabel, valueLabel } from './labels';
+import { PROVENANCE_RESERVE } from './notes';
 
 export function Brand() {
   return <span className="brand"><img src="/assets/vq-mark.svg" width="40" height="40" alt="" />
@@ -17,6 +18,12 @@ export function Heading({ title, subtitle, actions }: { title: string; subtitle:
 
 export function Panel({ title, aside, children, className = '' }: PropsWithChildren<{ title: string; aside?: ReactNode; className?: string }>) {
   return <section className={`panel ${className}`}><div className="panel-title"><h2>{title}</h2>{aside}</div>{children}</section>;
+}
+
+/** Collapsed by default: one line says the reserve exists, the details explain it. */
+export function ProvenanceReserve() {
+  return <details className="reserve"><summary><AlertCircle size={15} />{PROVENANCE_RESERVE.title}</summary>
+    <ul>{PROVENANCE_RESERVE.points.map((point) => <li key={point}>{point}</li>)}</ul></details>;
 }
 
 export function Status({ loading, error, empty }: { loading?: boolean; error?: string; empty?: string }) {

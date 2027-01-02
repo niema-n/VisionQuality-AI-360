@@ -11,3 +11,9 @@ Décision du 2027-01-01 : CLEAN.3bis et CLEAN.4 sont **reportés après la soute
 | Convention de nommage des futures images | Proposée, non adoptée | `docker-organization-plan.md` §4 |
 
 Reprise : revérifier l'état avec un nouvel inventaire par identifiant SHA-256 avant toute suppression, car les listes peuvent avoir changé.
+
+## Backlog transversal (hors maintenance Docker)
+
+| Élément | Détail | Référence |
+|---|---|---|
+| **Provenance des inspections historiques** | MS01 contient 228 inspections, toutes en source `operational`, dont environ 190 sont des ré-analyses d'environ 38 images distinctes, issues des campagnes de QA et de recette du 26/12 (aucun marqueur `qualification` ni `simulation`). Elles comptent dans les KPI opérationnels de MS05. **Aucune donnée n'a été supprimée ni reclassée.** Solution à étudier : un marqueur de campagne à l'enregistrement et un filtre d'affichage, sans réécrire l'historique. À décider avec l'encadrant avant la soutenance. | `docs/refactoring/corr1-report.md` (Cohérence des données) |

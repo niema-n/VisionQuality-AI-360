@@ -10,7 +10,8 @@ export type DetectionReply = {
 export const DETECTION_NOTICE = 'EXPÉRIMENTAL — modèle non promu et non qualifié. Une pièce détectée n’est pas une pièce conforme : '
   + 'cette détection ne dit rien de la conformité, de la qualité ni des défauts.';
 export const DETECTION_LIMITS = 'Limites connues : les comptages sont fiables surtout pour des pièces isolées ; des écarts ont été mesurés sur les scènes '
-  + 'à plusieurs pièces proches. Les annotations de référence ont été revues avec une assistance par IA.';
+  + 'à plusieurs pièces proches. Les annotations de référence ont été revues avec une assistance par IA. Boulon et Vis se ressemblent : la règle v2 classe '
+  + 'en Boulon toute pièce à tête hexagonale, même entièrement filetée, et aucune confusion entre ces deux classes n’a pu être mesurée sur des données indépendantes.';
 export const CLASS_NAMES = ['Bolt', 'Nut', 'Screw', 'Washer'] as const;
 export const CLASS_LABELS: Record<string, string> = { Bolt: 'Boulon', Nut: 'Écrou', Screw: 'Vis', Washer: 'Rondelle' };
 export const CLASS_COLOURS: Record<string, string> = { Bolt: '#f59e0b', Nut: '#22d3ee', Screw: '#a78bfa', Washer: '#34d399' };

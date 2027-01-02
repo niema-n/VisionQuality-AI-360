@@ -1,0 +1,42 @@
+import json,os,sys,time
+from pathlib import Path
+sys.path.insert(0,"/g")
+from websockets.sync.client import connect
+from gw import CONTEXT, SECRETS, call
+URL="wss://127.0.0.1:8443/ms02/v1/live/tracking"; ORIGIN={"Origin":"https://127.0.0.1:9543"}
+PACK=Path("/ds/external/_simulation/tracking_pack"); FR=[(PACK/f"TRK-{i:04d}.png").read_bytes() for i in range(2,30)]
+def login():
+    pw=(SECRETS/"vq-operator-password").read_text().strip()
+    s,p,_=call("POST","/ms07/v1/auth/login",{"username":"vq-operator","password":pw,"audience":"vq360-ms02"}); assert s==200,s; return p
+def stream(pair,revoke_at=None,n=120,renew=True):
+    r={"frames_ok":0,"close":None,"revoked_at_frame":None}
+    ws=connect(URL,ssl=CONTEXT,additional_headers=ORIGIN,open_timeout=15,max_size=2**22); ws.send(json.dumps({"token":pair["access_token"],"source":"simulation"}))
+    assert json.loads(ws.recv(timeout=15))["status"]=="ready"
+    refresh=pair["refresh_token"]; t_rev=None; start=time.perf_counter()
+    try:
+        for i in range(n):
+            time.sleep(0.2)
+            if revoke_at is not None and t_rev is None and time.perf_counter()-start>=revoke_at:
+                pw=(SECRETS/"vq-operator-password").read_text().strip(); _s,adm,_=call("POST","/ms07/v1/auth/login",{"username":"vq-operator","password":pw,"audience":"vq360-ms07"}); atok=adm["access_token"]
+                s,ss,_=call("GET","/ms07/v1/sessions",token=atok)
+                mine=[x for x in ss if x["audience"]=="vq360-ms02" and not x["revoked_at"]]; r["sessions_listed"]=len(mine)
+                sid=sorted(mine,key=lambda x:x["expires_at"])[-1]["id"]
+                sc,_,_=call("DELETE",f"/ms07/v1/sessions/{sid}",token=atok); r["revoke_http"]=sc; t_rev=time.perf_counter(); r["revoked_at_frame"]=i
+            ws.send(FR[i%len(FR)])
+            while True:
+                rep=json.loads(ws.recv(timeout=20))
+                if rep["status"]=="reauth_requested" and renew and t_rev is None:
+                    sc,np_,_=call("POST","/ms07/v1/auth/refresh",{"refresh_token":refresh}); r["refresh_http"]=sc
+                    if sc!=200: r["renew_refused"]=time.perf_counter()-(t_rev or start); raise RuntimeError(f"refresh {sc}")
+                    refresh=np_["refresh_token"]; ws.send(json.dumps({"action":"refresh","token":np_["access_token"]})); continue
+                if rep["status"]=="reauth_ok": continue
+                break
+            if rep["status"]=="tracking": r["frames_ok"]+=1
+    except Exception as e:
+        r["close"]=type(e).__name__+": "+str(e)[:110]; r["after_revoke_s"]=round(time.perf_counter()-t_rev,2) if t_rev else None
+    return r
+print(json.dumps({"revocation":stream(login(),revoke_at=3.0)}))
+sys.exit(print(json.dumps({"x":0})) or 0) if 0 else None
+print(json.dumps({"reconnect_after_revocation":stream(login(),n=15)}))
+abrupt=login(); ws=connect(URL,ssl=CONTEXT,additional_headers=ORIGIN,open_timeout=15); ws.send(json.dumps({"token":abrupt["access_token"],"source":"simulation"})); ok=json.loads(ws.recv(timeout=15))["status"]; ws.send(FR[0]); ws.recv(timeout=20); ws.socket.close()
+print(json.dumps({"abrupt_interruption":{"ready":ok}, "reconnect_after_abrupt":stream(login(),n=10)}))

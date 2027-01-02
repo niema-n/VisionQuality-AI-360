@@ -1,0 +1,42 @@
+import json,re
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+S=Path(r"C:/Users/nassi/Projects/VisionQuality-AI/services/visionquality-frontend/deploy/.state/vq360-l15b-verify/secrets"); URL="https://127.0.0.1:9543/"
+OUT=Path(r"C:/Users/nassi/Projects/VisionQuality-AI/docs/refactoring/final-go")
+MOCKVAL="vqk_mock_value_not_real"
+svc={"id":"mock-svc-1","username":"qa-mock-service","role":None,"kind":"service","disabled_at":None,"service_scopes":["ms02:inference","ms01:read"]}
+keys=[]; calls=[]; logs=[]
+def users(route):
+    route.fulfill(json=[{'id':'mock-admin','username':'vq-admin','role':'admin','kind':'human','disabled_at':None,'service_scopes':None},svc])
+def apikeys(route):
+    req=route.request; path=req.url.split("/ms07")[1]; calls.append((req.method,path))
+    if req.method=="GET": return route.fulfill(json=keys)
+    if req.method=="POST" and path.endswith("/rotation"):
+        for k in keys: k["revoked_at"]="x" if False else k["revoked_at"]
+        return route.fulfill(json={"api_key":MOCKVAL+"_ROT","prefix":"vqk_rot","expires_at":"2027-02-01T00:00:00Z"})
+    if req.method=="POST":
+        keys.append({"id":"k1","account_id":"mock-svc-1","prefix":"vqk_new","scopes":json.loads(req.post_data)["scopes"],"expires_at":"2027-02-01T00:00:00Z","revoked_at":None,"rotated_from":None,"last_used_at":None})
+        return route.fulfill(json={"api_key":MOCKVAL,"prefix":"vqk_new","expires_at":"2027-02-01T00:00:00Z"})
+    if req.method=="DELETE": keys[0]["revoked_at"]="2027-01-02T00:00:00Z"; return route.fulfill(status=204,body="")
+    route.continue_()
+with sync_playwright() as p:
+    b=p.chromium.launch(channel="chrome"); pg=b.new_context(viewport={"width":1440,"height":900}).new_page()
+    pg.on("console",lambda m: logs.append(m.text) if m.type=="error" else None)
+    pg.route("**/ms07/v1/users",users); pg.route(re.compile(r".*/ms07/v1/api-keys.*"),apikeys)
+    pg.on("dialog",lambda d:(logs.append("DIALOG:"+d.message[:60]) or d.accept()))
+    pg.goto(URL,wait_until="networkidle"); pg.get_by_label("Identifiant",exact=True).fill("vq-admin"); pg.get_by_label("Mot de passe",exact=True).fill((S/"vq-admin-password").read_text().strip())
+    pg.get_by_role("button",name="Se connecter").click(); pg.wait_for_selector("nav a"); pg.wait_for_load_state("networkidle")
+    pg.get_by_role("link",name="Administration",exact=True).click(); pg.wait_for_timeout(2500)
+    print("form identities:",pg.get_by_label("Identité technique").locator("option").all_inner_texts(), "scopes:",pg.locator("input[name=scope]").count())
+    pg.get_by_role("button",name="Créer une clé").click(); pg.wait_for_timeout(1200)
+    print("banner:",pg.get_by_test_id("issued-key").count(), MOCKVAL in pg.get_by_test_id("issued-secret").inner_text())
+    pg.screenshot(path=str(OUT/"api-keys-created-MOCK.png"),full_page=False)
+    pg.get_by_role("button",name="J’ai copié le secret").click(); pg.wait_for_timeout(500)
+    print("banner after dismiss:",pg.get_by_test_id("issued-key").count(), "secret in DOM:",MOCKVAL in pg.content())
+    print("row:",pg.locator("tr",has_text="vqk_new").first.inner_text().replace("\n"," | "))
+    pg.locator("tr",has_text="vqk_new").get_by_role("button",name="Remplacer").click(); pg.wait_for_timeout(1200); print("rotate banner:",pg.get_by_test_id("issued-key").count(), pg.get_by_test_id("issued-secret").inner_text()==MOCKVAL+"_ROT")
+    pg.get_by_role("button",name="J’ai copié le secret").click(); pg.wait_for_timeout(300)
+    pg.wait_for_timeout(1500); print("revoke btn enabled:",pg.locator("tr",has_text="vqk_new").get_by_role("button",name="Révoquer").is_enabled()); pg.locator("tr",has_text="vqk_new").get_by_role("button",name="Révoquer").click(); pg.wait_for_timeout(2500)
+    print("row after revoke:",pg.locator("tr",has_text="vqk_new").first.inner_text().replace("\n"," | "))
+    print("calls:",calls); print([l for l in logs if l.startswith("DIALOG")]); print("console errors:",[l for l in logs if "Failed to load resource" not in l][:3]); print("secret in console:",any(MOCKVAL in l for l in logs))
+    b.close()

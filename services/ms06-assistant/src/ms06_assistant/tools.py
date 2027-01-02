@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from uuid import UUID
@@ -38,6 +39,7 @@ class Tool:
     args: type[Strict] = Strict
     fields: tuple[str, ...] = ()
     rooted_list: str | None = None
+    rows: int = 12
 
     def schema(self, name):
         return {"type": "function", "function": {"name": name, "description": self.description,
@@ -50,7 +52,7 @@ VISION_FIELDS = ("product", "model", "model_version", "registry_name", "registry
                  "available", "image_threshold", "pixel_threshold", "l07_run_id", "gold_version")
 TOOLS = {
     "inspections": Tool(Audience.INSPECTIONS, "inspections:read", "/v1/inspections",
-                        "Liste les inspections récentes visibles par la personne", fields=INSPECTION_FIELDS),
+                        "Liste les inspections récentes visibles par la personne", fields=INSPECTION_FIELDS, rows=40),
     "inspection": Tool(Audience.INSPECTIONS, "inspections:read", "/v1/inspections/{inspection_id}",
                        "Consulte une inspection précise avec son UUID", InspectionArgs, INSPECTION_FIELDS),
     "vision_models": Tool(Audience.VISION, "inspections:read", "/v1/models",
@@ -58,13 +60,14 @@ TOOLS = {
     "datasets": Tool(Audience.DATASETS, "datasets:read", "/api/v1/datasets",
                       "Liste les jeux de données du catalogue MS03", rooted_list="datasets"),
     "models": Tool(Audience.MODELS, "models:read", "/v1/models",
-                   "Liste les versions de modèles du registre MS04", fields=MODEL_FIELDS),
+                   "Liste les versions de modèles du registre MS04", fields=MODEL_FIELDS, rows=40),
     "products": Tool(Audience.MODELS, "models:read", "/v1/products",
-                     "Liste les produits enregistrés dans le catalogue", fields=("code", "name", "mode", "origin")),
+                     "Liste les produits enregistrés dans le catalogue", fields=("code", "name", "mode", "origin"),
+                     rows=40),
     "kpis": Tool(Audience.QUALITY, "quality:read", "/v1/kpis",
                  "Consulte les indicateurs qualité et KPI, avec un produit facultatif", FilterArgs),
     "alerts": Tool(Audience.QUALITY, "quality:read", "/v1/alerts",
-                   "Liste les alertes qualité, avec un produit facultatif", FilterArgs),
+                   "Liste les alertes qualité, avec un produit facultatif", FilterArgs, rows=40),
     "forecast": Tool(Audience.QUALITY, "quality:read", "/v1/forecasts",
                       "Consulte la prévision qualité opérationnelle du produit demandé", ProductArgs),
 }
@@ -116,7 +119,10 @@ class BusinessTools:
                 tool = TOOLS[name]
                 if not self.allowed(tool, grants):
                     raise Problem(403, "tool_permission_required")
-                args = tool.args.model_validate(function["arguments"]).model_dump(mode="json", exclude_none=True)
+                arguments = function["arguments"]
+                if isinstance(arguments, dict) and isinstance(arguments.get("product"), str):
+                    arguments = {**arguments, "product": arguments["product"].strip().lower()}  # "Bottle" means bottle
+                args = tool.args.model_validate(arguments).model_dump(mode="json", exclude_none=True)
             except (KeyError, TypeError, ValidationError):
                 raise Problem(422, "tool_plan_rejected") from None
             result.append((name, tool, args))
@@ -128,7 +134,7 @@ class BusinessTools:
         route = tool.path.format(**args)
         query = {key: value for key, value in args.items() if "{" + key + "}" not in tool.path}
         if name in {"inspections", "alerts"}:
-            query["limit"] = 12
+            query["limit"] = 40
         if name == "forecast":
             query["source"] = "operational"
         headers = {"Authorization": "Bearer " + grants[tool.audience][0]}
@@ -161,12 +167,41 @@ class BusinessTools:
         return Fact(source=source, data=public)
 
 
+COHORT_KEYS = ("auroc", "ap", "recall", "precision", "f1", "fpr", "p95_ms")
+
+
+def finite(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def evidence_summary(evidence):
+    """Registry evidence reduced to the figures a business answer needs; the raw evidence stays in the registry."""
+    if not isinstance(evidence, dict):
+        return None
+    metrics = evidence.get("metrics") if isinstance(evidence.get("metrics"), dict) else {}
+    cohorts = {}
+    for cohort in ("official", "primary", "evaluation"):
+        data = metrics.get(cohort)
+        if isinstance(data, dict):
+            cohorts[cohort] = {key: data[key] for key in COHORT_KEYS if finite(data.get(key))}
+    goals = evidence.get("objectives") if isinstance(evidence.get("objectives"), dict) else {}
+    summary = {"metrics": cohorts, "objectives": {key: value for key, value in goals.items() if finite(value)}}
+    if isinstance(evidence.get("candidate"), bool):
+        summary["candidate"] = evidence["candidate"]
+    for key in ("scientific_qualification", "limitations"):
+        if isinstance(evidence.get(key), str):
+            summary[key] = evidence[key][:300]
+    return summary
+
+
 def project(tool, value):
     if isinstance(value, list):
-        return [project(tool, row) for row in value[:12]]
+        return [project(tool, row) for row in value[:tool.rows]]
     if not isinstance(value, dict):
         raise ValueError("Invalid source response")
     fields = {key: val for key, val in value.items() if not tool.fields or key in tool.fields}
+    if tool.fields == MODEL_FIELDS:
+        fields["summary"] = evidence_summary(value.get("evidence"))
     if tool.fields == INSPECTION_FIELDS and isinstance(fields.get("result"), dict):
         fields["result"] = project(IMAGE_TOOL, fields["result"])
     return fields

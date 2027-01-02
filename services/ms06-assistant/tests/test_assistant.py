@@ -17,8 +17,9 @@ from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 from vq360_jwt_contract import Audience, InvalidAccessToken, Principal, PrincipalType
 
 from ms06_assistant.api import create_app
+from ms06_assistant.assistant import Assistant
 from ms06_assistant.settings import Settings
-from ms06_assistant.tools import BusinessTools
+from ms06_assistant.tools import TOOLS, BusinessTools
 from ms06_assistant.transport import Cancellation, Cancelled, current, fetch
 
 OWNER = UUID("ffb7bb37-c436-4ff8-80c9-7ee036fc2175")
@@ -64,7 +65,8 @@ class Model:
         if self.error:
             raise self.error
         if output:
-            payload = {"indices": [0]} if output.__name__ == "Excerpts" else {"center_color": "red", "feature": "line"}
+            visual = {"center_color": "red", "background": "white", "shape": "elongated", "feature": "line"}
+            payload = {"indices": [0]} if output.__name__ == "Excerpts" else visual
             return {"content": json.dumps(payload)}
         return {"tool_calls": self.calls if self.calls is not None else call("products")}
 
@@ -209,7 +211,7 @@ def test_image_inference_is_ephemeral_and_screw_requires_review(client, componen
     }}, **{"x-ms02-authorization": "Bearer access-vq360-ms02"}).json()
     assert outcome["status"] == "evidence" and "NO-GO" in " ".join(outcome["recommendations"])
     assert outcome["facts"][0]["data"]["model_version"] == "a" * 64
-    assert "rouge" in " ".join(outcome["hypotheses"])
+    assert "rouge" in " ".join(outcome["observations"]) and outcome["tables"]
     assert components[-1][0][2]["method"] == "POST"
     assert components[-2].prompts[0][1] is None
 
@@ -232,7 +234,8 @@ def test_forecast_never_requests_simulation_and_abstains_if_insufficient(client,
 
 def test_source_outage_does_not_invent_results(client, components):
     components[-2].calls = call("models")
-    outcome = send(client, new(client), **{"x-ms04-authorization": "Bearer access-vq360-ms04"}).json()
+    outcome = send(client, new(client), {"message": "Consulte les modèles"},
+                   **{"x-ms04-authorization": "Bearer access-vq360-ms04"}).json()
     assert outcome["limitations"] == ["source_unavailable"] and outcome["facts"] == []
     assert "internals" not in str(outcome)
 
@@ -326,3 +329,28 @@ def test_turn_cancellation_is_owner_scoped_and_keeps_history_clean(client, compo
     assert client.get(path, headers=AUTH).json()["turns"] == []
     model.chat = lambda *args, **kwargs: {"tool_calls": call("products")}
     assert send(client, path, **grant).status_code == 201
+
+
+def test_open_question_completes_the_plan_with_every_business_source_of_the_named_product():
+    class Business:
+        def allowed(self, tool, grants):
+            return True
+
+    assistant = object.__new__(Assistant)
+    assistant.business = Business()
+    question = "Fais-moi un état des lieux du produit Bottle"
+    calls = assistant.complete([("products", TOOLS["products"], {})], question, {})
+    by_name = {name: args for name, _, args in calls}
+    assert list(by_name) == ["products", "models", "kpis", "alerts", "inspections"]
+    assert by_name["kpis"] == {"product": "bottle"} and by_name["alerts"] == {"product": "bottle"}
+    assert assistant.complete([], "Bonjour", {}) == []
+
+
+def test_model_product_names_are_normalised_before_validation_but_bad_ones_stay_rejected():
+    tools = BusinessTools({}, {})
+    grants = {Audience.QUALITY: ("token", {"quality:read"})}
+    planned = tools.plan([{"function": {"name": "kpis", "arguments": {"product": " Bottle "}}}], grants)
+    assert planned[0][2] == {"product": "bottle"}
+    with pytest.raises(Exception) as rejected:
+        tools.plan([{"function": {"name": "kpis", "arguments": {"product": "not a product!"}}}], grants)
+    assert getattr(rejected.value, "code", "") == "tool_plan_rejected"

@@ -2,8 +2,9 @@ import { ChevronLeft, ChevronRight, Copy, History } from 'lucide-react';
 import { useState } from 'react';
 import { CLASS_LABELS } from './detection';
 import { ROUTE_REASONS } from './tracking';
+import { dateTime } from './domain';
 import { useResource, useWorkspace } from './state';
-import { HISTORY_NOTICE, HISTORY_PAGE_SIZE, ORIGIN_FILTERS, PROOFS_NOTE, RECOVER_NOTE, VIDEO_PATH, abstentionLines, durationSeconds, historyQuery, originLabel, pageOf, parseRecoverReport, parseRecoverable, parseVideoSession, parseVideoSessions, recoverText, shortHash, shortId, type OriginFilter } from './video';
+import { HISTORY_NOTICE, HISTORY_PAGE_SIZE, ORIGIN_FILTERS, PROOFS_NOTE, RECOVER_NOTE, VIDEO_PATH, abstentionLines, droppedShare, durationSeconds, endReasonLabel, historyQuery, originLabel, pageOf, parseRecoverReport, parseRecoverable, parseVideoSession, parseVideoSessions, recoverText, shortHash, shortId, type OriginFilter } from './video';
 import { Badge, Panel, Status } from './ui';
 
 /** History of the persisted video sessions (MS01): counters, abstention reasons, tracks, events and the proofs that exist. `refresh` reloads the list. */
@@ -33,17 +34,19 @@ export function VideoHistory({ refresh, persistedNote }: { refresh: number; pers
       {ORIGIN_FILTERS.map((entry) => <option key={entry.value} value={entry.value}>{entry.label}</option>)}</select></label>
       <span className="muted">Aucune session n’est « opérationnelle » : la simulation relève de la qualification et le physique reste non vérifié.</span></div>
     {list.error ? <Status error={list.error} /> : list.loading ? <Status loading /> : shown.rows.length ? <div className="table-scroll"><table className="data-table" data-testid="history-table"><thead><tr>
-      <th>Session</th><th>Origine</th><th>Images</th><th>Pistes</th><th>Sorties</th><th>Durée</th><th>Fin</th></tr></thead><tbody>
+      <th>Session</th><th>Début</th><th>Origine</th><th>Images traitées</th><th>Abandonnées</th><th>Pistes confirmées</th><th>Sorties</th><th>Durée</th><th>Fin</th></tr></thead><tbody>
       {shown.rows.map((item) => <tr key={item.session_id} data-testid="history-row" className={selected === item.session_id ? 'selected' : ''}>
         <td className="id-cell"><button className="button secondary" title={item.session_id} onClick={() => setSelected(item.session_id)}><code>{shortId(item.session_id)}</code></button>
           <button className="icon-button" aria-label={`Copier l’identifiant complet ${item.session_id}`} title="Copier l’identifiant complet" onClick={() => copy(item.session_id)}><Copy size={14} />{copied === item.session_id && <small>copié</small>}</button></td>
+        <td>{dateTime(item.started_at)}</td>
         <td>{item.origin === 'simulation' ? <Badge tone="amber">SIMULATION</Badge> : <Badge>{originLabel(item.origin)}</Badge>}</td>
-        <td>{item.frames_processed}{item.frames_dropped ? ` (+${item.frames_dropped} abandonnées)` : ''}</td><td>{item.unique_tracks}</td><td>{item.exits}</td><td>{durationSeconds(item)} s</td><td>{item.end_reason}</td></tr>)}
+        <td>{item.frames_processed}</td><td title="Images que le serveur a abandonnées faute de capacité ; le portail ralentit alors sa cadence.">{item.frames_dropped}{droppedShare(item) !== null && item.frames_dropped > 0 ? ` (${droppedShare(item)!.toFixed(0)} %)` : ''}</td>
+        <td>{item.unique_tracks}</td><td>{item.exits}</td><td>{durationSeconds(item)} s</td><td>{endReasonLabel(item.end_reason)}</td></tr>)}
     </tbody></table></div> : <Status empty={origin === 'all' ? 'Aucune session de suivi enregistrée.' : 'Aucune session pour cette origine.'} />}
     {(page > 0 || shown.hasNext) && <div className="toolbar inline-note" data-testid="history-pager"><button className="button secondary" disabled={page === 0} onClick={() => { setPage(page - 1); setSelected(undefined); }}><ChevronLeft size={15} />Précédent</button>
       <span className="muted">Page {page + 1} · {HISTORY_PAGE_SIZE} sessions par page</span><button className="button secondary" disabled={!shown.hasNext} onClick={() => { setPage(page + 1); setSelected(undefined); }}>Suivant<ChevronRight size={15} /></button></div>}
     {selected && (detail.error ? <Status error={detail.error} /> : detail.loading || !detail.value ? <Status loading /> : <div data-testid="history-detail">
-      <div className="mini-metrics"><div><span>Pistes uniques</span><strong>{detail.value.unique_tracks}</strong></div><div><span>Images traitées</span><strong>{detail.value.frames_processed}</strong></div>
+      <div className="mini-metrics"><div><span>Pistes confirmées</span><strong>{detail.value.unique_tracks}</strong></div><div><span>Images traitées</span><strong>{detail.value.frames_processed}</strong></div>
         <div><span>Analyses terminées</span><strong>{detail.value.analyses.done}</strong></div><div><span>Origine</span><strong>{originLabel(detail.value.origin)}</strong></div></div>
       <p className="inline-note" data-testid="history-classes">{Object.entries(detail.value.counts.by_class_at_confirmation).map(([label, n]) => `${CLASS_LABELS[label] ?? label} : ${n}`).join(' · ') || 'Aucune piste confirmée.'}</p>
       <h4>Motifs d’abstention</h4>
